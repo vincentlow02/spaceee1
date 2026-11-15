@@ -1,7 +1,13 @@
-import { getMaterialById, resolveMaterial } from '../../lib/materials/materials.js';
+import { getMaterialById, isGenerationCandidateMaterial, resolveMaterial } from '../../lib/materials/materials.js';
 import { DISK_POSITIONS, createExplorationSnapshot, getDiscoverEligibility } from '../recognition/positionRecognition.js';
 
 export const MATERIAL_DRAG_TYPE = 'application/x-spacee-material-id';
+
+// Retired canonical identities remain readable but cannot re-enter a new snapshot.
+function resolveSelectableMaterial(id) {
+  if (getMaterialById(id) && !isGenerationCandidateMaterial(id)) return null;
+  return resolveMaterial(id);
+}
 
 export function emptyMaterialSelection() {
   return DISK_POSITIONS.map(() => ({ materialId: null, source: 'camera' }));
@@ -10,7 +16,7 @@ export function emptyMaterialSelection() {
 /** Only manual overrides need storage. Camera-owned slots always read the latest frame. */
 export function selectLibraryMaterial(selection, position, materialId) {
   const material = getMaterialById(materialId);
-  if (!DISK_POSITIONS.includes(position) || !material) return selection;
+  if (!DISK_POSITIONS.includes(position) || !material || !material.generationCandidate) return selection;
   return selection.map((slot, index) => index === position - 1
     ? { materialId: material.id, source: 'library' } : slot);
 }
@@ -25,11 +31,11 @@ export function resolveMaterialSelection(selection, liveState, cameraAvailable =
   return DISK_POSITIONS.map((position, index) => {
     const slot = selection[index];
     if (slot?.source === 'library') {
-      return { materialId: getMaterialById(slot.materialId)?.id ?? null, source: 'library' };
+      return { materialId: isGenerationCandidateMaterial(slot.materialId) ? getMaterialById(slot.materialId).id : null, source: 'library' };
     }
     const observation = liveState?.positions?.find(entry => entry.position === position);
     const material = cameraAvailable && observation?.status === 'recognized'
-      ? resolveMaterial(observation.materialId) : null;
+      ? resolveSelectableMaterial(observation.materialId) : null;
     return { materialId: material?.id ?? null, source: 'camera' };
   });
 }
@@ -39,7 +45,8 @@ export function selectionToPositionState(selection, liveState) {
   return { positions: DISK_POSITIONS.map((position, index) => {
     const slot = selection[index];
     const material = slot?.source === 'library'
-      ? getMaterialById(slot.materialId) : resolveMaterial(slot?.materialId);
+      ? (isGenerationCandidateMaterial(slot.materialId) ? getMaterialById(slot.materialId) : null)
+      : resolveSelectableMaterial(slot?.materialId);
     const observation = liveState?.positions?.find(entry => entry.position === position);
     return {
       position, priority: position, materialId: material?.id ?? null,

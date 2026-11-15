@@ -10,6 +10,7 @@ export function useMaterialSelection(liveState, cameraAvailable) {
     selection,
     selectLibrary: (position, id) => setOverrides(current => selectLibraryMaterial(current, position, id)),
     removeLibrary: position => setOverrides(current => removeLibraryMaterial(current, position)),
+    restoreSelection: materialIds => setOverrides(materialIds.reduce((current, id, index) => selectLibraryMaterial(current, index + 1, id), emptyMaterialSelection())),
     clearSelection: () => setOverrides(emptyMaterialSelection()),
   };
 }

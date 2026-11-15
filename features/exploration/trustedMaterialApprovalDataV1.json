@@ -1,0 +1,189 @@
+{
+  "version": "trusted-material-approval-data-v1",
+  "sourcePolicy": "Repository-controlled server data. Pending records are not allocation approval.",
+  "records": [
+    {
+      "recordId": "living-room.wool-felt-01.sofa-main-upholstery.v1",
+      "spaceType": "living-room",
+      "materialId": "wool-felt-01",
+      "slotId": "living-room.sofa.main_upholstery",
+      "slotFingerprint": "cafe6fd81de6020279a240afcefabcbecbd21a7e5a435cc9e741becf86e0f7d8",
+      "sourceField": "primary_candidates",
+      "sourceIndex": 0,
+      "ruleVersion": "v1.0",
+      "sourceFingerprint": "1b77a66cd0e37d39e96699472c4a3f11f419eb9277d81825f84d4591270a891b",
+      "candidateMappingApprovalStatus": "approved",
+      "slotApprovalStatus": "approved",
+      "visualApplicationApprovalStatus": "approved",
+      "conditionsReviewStatus": "satisfied",
+      "physicalPerformanceStatus": "unverified",
+      "referenceImage": {
+        "kind": "generation-reference",
+        "sourceKind": "material-library-image",
+        "imageIdentity": "public/materials/wool-felt-01.png",
+        "version": "sha256-ccef410b5296d34ff3839fb52a600cac119fe6671c3de90c39caa62c81e22011",
+        "mime": "image/png",
+        "sha256": "ccef410b5296d34ff3839fb52a600cac119fe6671c3de90c39caa62c81e22011",
+        "approvedScope": [
+          "living-room:universal"
+        ],
+        "scopeStatus": "approved",
+        "approvalStatus": "approved",
+        "approvalSource": "designer_confirmation",
+        "physicalVerified": false,
+        "approvalEvidence": {
+          "reviewer": "Spaceee designer",
+          "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:wool-felt-01:reference:0642af53-23e8-45b4-be0b-1a68373fbfa2"
+        }
+      },
+      "approvalVersion": "trusted-material-approval-data-v1",
+      "revocationStatus": "active",
+      "visualRiskLevel": "visual_low",
+      "mappingApprovalEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:wool-felt-01"
+      },
+      "slotApprovalEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:wool-felt-01"
+      },
+      "visualApplicationEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:wool-felt-01"
+      },
+      "materialIdentityEvidence": {
+        "imageIdentity": "public/materials/reference-samples/IMG_1786.jpeg",
+        "version": "sha256-89f52a230fc1f2f8c9a8b238c71a8bc1242366256672f880e5a4845e1da13103",
+        "mime": "image/jpeg",
+        "sha256": "89f52a230fc1f2f8c9a8b238c71a8bc1242366256672f880e5a4845e1da13103",
+        "approvedScope": [],
+        "scopeStatus": "not_declared_in_existing_whitelist",
+        "approvalStatus": "approved",
+        "approvalSource": "designer_confirmation",
+        "physicalVerified": false
+      }
+    },
+    {
+      "recordId": "living-room.cork.sideboard-front.v1",
+      "spaceType": "living-room",
+      "materialId": "cork",
+      "slotId": "living-room.sideboard.front",
+      "slotFingerprint": "5373b87523d551a96fa12931bab7688385fd9cb026697e370830ca2e57b20291",
+      "sourceField": "primary_candidates",
+      "sourceIndex": 0,
+      "ruleVersion": "v1.0",
+      "sourceFingerprint": "351c5d66a3840e181a76ee3d82e4fa06a347e360533dc083506199a29e9b92c3",
+      "candidateMappingApprovalStatus": "approved",
+      "slotApprovalStatus": "approved",
+      "visualApplicationApprovalStatus": "approved",
+      "conditionsReviewStatus": "satisfied",
+      "physicalPerformanceStatus": "unverified",
+      "referenceImage": {
+        "kind": "generation-reference",
+        "sourceKind": "material-library-image",
+        "imageIdentity": "public/materials/cork-01.jpg",
+        "version": "sha256-093f682b5597f50857f37d066da841e141597930e761fecb4c0bca817e62f666",
+        "mime": "image/jpeg",
+        "sha256": "093f682b5597f50857f37d066da841e141597930e761fecb4c0bca817e62f666",
+        "approvedScope": [
+          "living-room:universal"
+        ],
+        "scopeStatus": "approved",
+        "approvalStatus": "approved",
+        "approvalSource": "designer_confirmation",
+        "physicalVerified": false,
+        "approvalEvidence": {
+          "reviewer": "Spaceee designer",
+          "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:cork:reference:0642af53-23e8-45b4-be0b-1a68373fbfa2"
+        }
+      },
+      "approvalVersion": "trusted-material-approval-data-v1",
+      "revocationStatus": "active",
+      "visualRiskLevel": "visual_low",
+      "mappingApprovalEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:cork"
+      },
+      "slotApprovalEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:cork"
+      },
+      "visualApplicationEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:cork"
+      },
+      "materialIdentityEvidence": {
+        "imageIdentity": "public/materials/reference-samples/IMG_1723.jpeg",
+        "version": "sha256-7c87d3e305cbfa71dde7be38b6cd06d998fc408888aa0875b917e931ade251b5",
+        "mime": "image/jpeg",
+        "sha256": "7c87d3e305cbfa71dde7be38b6cd06d998fc408888aa0875b917e931ade251b5",
+        "approvedScope": [],
+        "scopeStatus": "not_declared_in_existing_whitelist",
+        "approvalStatus": "approved",
+        "approvalSource": "designer_confirmation",
+        "physicalVerified": false
+      }
+    },
+    {
+      "recordId": "living-room.jute.independent-cushion.v1",
+      "spaceType": "living-room",
+      "materialId": "jute",
+      "slotId": "living-room.sofa.independent_cushion",
+      "slotFingerprint": "542d270bddbd8fa0d10f647b8ec18d758560e4259847d4bce949cb2226dca5ed",
+      "sourceField": "detail_candidates",
+      "sourceIndex": 0,
+      "ruleVersion": "v1.0",
+      "sourceFingerprint": "6561d50524ad8f9055707e166250fac37bf6900cce1b4a87b029195cdf2c22fa",
+      "candidateMappingApprovalStatus": "approved",
+      "slotApprovalStatus": "approved",
+      "visualApplicationApprovalStatus": "approved",
+      "conditionsReviewStatus": "satisfied",
+      "physicalPerformanceStatus": "unverified",
+      "referenceImage": {
+        "kind": "generation-reference",
+        "sourceKind": "ai-generated-texture",
+        "imageIdentity": "public/materials/generation-reference-library/jute-user-texture.png",
+        "version": "sha256-a7120324e7bfd40b69d810ed6389814bfa57dd1c591e56436dcd3f827588b91d",
+        "mime": "image/png",
+        "sha256": "a7120324e7bfd40b69d810ed6389814bfa57dd1c591e56436dcd3f827588b91d",
+        "approvedScope": [
+          "living-room:universal"
+        ],
+        "scopeStatus": "approved",
+        "approvalStatus": "approved",
+        "approvalSource": "designer_confirmation",
+        "physicalVerified": false,
+        "approvalEvidence": {
+          "reviewer": "Spaceee designer",
+          "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:jute:reference:0642af53-23e8-45b4-be0b-1a68373fbfa2"
+        }
+      },
+      "approvalVersion": "trusted-material-approval-data-v1",
+      "revocationStatus": "active",
+      "visualRiskLevel": "visual_low",
+      "mappingApprovalEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:jute"
+      },
+      "slotApprovalEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:jute"
+      },
+      "visualApplicationEvidence": {
+        "reviewer": "Spaceee designer",
+        "evidenceId": "first-real-approval-and-allocation-dry-run:living-room:jute"
+      },
+      "materialIdentityEvidence": {
+        "imageIdentity": "public/materials/reference-samples/IMG_1629.jpeg",
+        "version": "sha256-01509443e621bbc8b62de7c34f9ab1de6b7a5f1efa9961ef111a698d86aa8834",
+        "mime": "image/jpeg",
+        "sha256": "01509443e621bbc8b62de7c34f9ab1de6b7a5f1efa9961ef111a698d86aa8834",
+        "approvedScope": [],
+        "scopeStatus": "not_declared_in_existing_whitelist",
+        "approvalStatus": "approved",
+        "approvalSource": "designer_confirmation",
+        "physicalVerified": false
+      }
+    }
+  ]
+}

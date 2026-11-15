@@ -1,0 +1,51 @@
+{
+  "generationIds": {
+    "current": "6d5abfd0-7864-4c0d-a479-550d84372c1c",
+    "legacy": "d230bafd-11f2-4c6a-9b25-5a6e2a72fe31"
+  },
+  "snapshots": {
+    "current": {
+      "sessionId": "compat-current",
+      "createdAt": "2026-11-05T00:00:00.000Z",
+      "status": "captured",
+      "materials": [
+        {"position": 1, "priority": 1, "materialId": "natural-rubber-01", "confidence": 0.94},
+        {"position": 2, "priority": 2, "materialId": "bamboo-slat-01", "confidence": 0.87},
+        {"position": 3, "priority": 3, "materialId": "wool-felt-01", "confidence": 0.91}
+      ]
+    },
+    "legacy": {
+      "status": "captured",
+      "materials": [
+        {"position": 3, "priority": 3, "materialId": "wool-felt-01", "confidence": 0.8, "legacyLabel": "Wool"},
+        {"position": 1, "priority": 1, "materialId": "natural-rubber-01", "confidence": 0.9},
+        {"position": 2, "priority": 2, "materialId": "bamboo-slat-01", "confidence": 0.85}
+      ],
+      "legacyClientMetadata": {"cameraName": "untrusted"}
+    }
+  },
+  "statuses": [
+    {"backend": "queued", "progress": null, "state": "queued", "display": "queued", "terminal": false},
+    {"backend": "running", "progress": "planning", "state": "running", "display": "planning", "terminal": false},
+    {"backend": "image_generated", "progress": null, "state": "image_generated", "display": "saving", "terminal": false},
+    {"backend": "succeeded", "progress": "completed", "result": {"serverPersisted": false}, "state": "image_generated", "display": "saving", "terminal": true},
+    {"backend": "saved", "progress": null, "state": "saved", "display": "completed", "terminal": true},
+    {"backend": "save_failed", "progress": null, "state": "save_failed", "display": "save_failed", "terminal": true},
+    {"backend": "failed", "progress": null, "state": "failed", "display": "failed", "terminal": true},
+    {"backend": "needs_review", "progress": null, "state": "needs_review", "display": "needs_review", "terminal": true}
+  ],
+  "savedVersions": [
+    {
+      "spaceId": "11111111-1111-4111-8111-111111111111",
+      "generationId": "6d5abfd0-7864-4c0d-a479-550d84372c1c",
+      "version": 1,
+      "snapshot": "current"
+    },
+    {
+      "spaceId": "33333333-3333-4333-8333-333333333333",
+      "generationId": "d230bafd-11f2-4c6a-9b25-5a6e2a72fe31",
+      "version": 4,
+      "snapshot": "legacy"
+    }
+  ]
+}

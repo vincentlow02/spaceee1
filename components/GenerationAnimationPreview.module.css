@@ -1,0 +1,74 @@
+.preview { position: fixed; inset: 0; z-index: 1000; overflow: hidden; container-type: size; background: #25221f; animation: arrive .6s ease both; }
+.base, .result { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ambient { position: absolute; inset: 0; background: rgba(22,19,16,.1); animation: breathe 12s ease-in-out infinite alternate; }
+.sunlight { position: absolute; inset: -8%; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 58% 45% at 83% 48%, rgba(255,224,166,.38), transparent 75%), linear-gradient(150deg, transparent 43%, rgba(255,218,151,.16) 55%, transparent 73%); mix-blend-mode: screen; animation: sunlightDrift 8s ease-in-out infinite alternate; }
+.sunlight[data-phase='revealing'] { animation: sunlightReveal 2s ease-out forwards; }
+.dust { position: absolute; inset: 0; pointer-events: none; transition: opacity .8s ease; }
+/* Follow the Tea Room photo's centered 3:2 cover crop. */
+.dust[data-tea-room='true'] {
+  inset: 50% auto auto 50%;
+  width: max(100cqw, 150cqh);
+  height: max(100cqh, 66.6667cqw);
+  translate: -50% -50%;
+}
+.dust[data-fading='true'] { opacity: 0; }
+.dust span {
+  --peak-opacity: .58;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff3dc;
+  opacity: calc(var(--peak-opacity) * .65);
+  animation: drift var(--duration) ease-in-out var(--delay) infinite alternate;
+}
+.dust span[data-near='true'] {
+  --peak-opacity: .82;
+  background: radial-gradient(circle, #fff9ec 32%, #ffe8ba70 70%, transparent);
+}
+.result { animation: reveal 1.5s ease-out .35s both; }
+.status { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; text-shadow: 0 1px 12px #0008; pointer-events: none; }
+.status p { font-size: clamp(18px, 2vw, 25px); margin: 0; }
+.status span { margin-top: 12px; font-size: 13px; }
+.status button { pointer-events: auto; margin-top: 28px; padding: 13px 24px; border: 1px solid #ffffffaa; border-radius: 99px; color: #25221f; background: #f9f8f5; cursor: pointer; }
+.label { position: absolute; top: 24px; right: 28px; color: white; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 8px #000; }
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+@keyframes breathe { from { opacity: .7; } to { opacity: 1; } }
+@keyframes sunlightDrift { from { opacity: .3; transform: translate(-3%, 2%); } to { opacity: .85; transform: translate(3%, -2%); } }
+@keyframes sunlightReveal { 0% { opacity: .65; } 18% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes drift {
+  0% { transform: translate(0, 0); opacity: calc(var(--peak-opacity) * .45); }
+  56% { opacity: var(--peak-opacity); }
+  100% { transform: translate(var(--drift-x), var(--drift-y)); opacity: calc(var(--peak-opacity) * .65); }
+}
+@keyframes reveal { from { opacity: 0; filter: blur(12px); } to { opacity: 1; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) { .preview, .ambient, .result, .dust span { animation: none; } .sunlight { animation: none !important; opacity: .25; } .sunlight[data-phase='revealing'] { opacity: 0; } .dust { transition: none; } }
+
+.resultPage { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: #fff; color: #292620; animation: arrive .5s ease both; }
+.resultHeader { display: flex; justify-content: space-between; align-items: center; padding: 24px clamp(24px, 4vw, 60px); }
+.resultHeader > span { font-size: 28px; }
+.previewLabel { margin-left: 8px; color: #77736d; font: 11px sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.resultActions { display: flex; gap: 12px; }
+.download { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #ded7cc; border-radius: 50%; background: #fff; color: inherit; cursor: pointer; }
+.resultMain { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 24px 28px; }
+.resultPhoto { display: block; width: min(100%, 1350px); max-height: 66svh; object-fit: contain; }
+.resultDock { display: flex; align-items: center; gap: 20px; padding: 12px 18px; border: 1px solid #e7e0d6; border-radius: 32px; background: rgba(255, 255, 255, .9); }
+.resultMaterials { display: flex; gap: 10px; }
+.materialWell { position: relative; width: 62px; height: 74px; border: 1px solid #e7e0d6; border-radius: 22px; background: #f4f0e9; box-shadow: inset 0 2px 5px #5747311c; }
+.materialWell > span { position: absolute; top: 4px; width: 100%; text-align: center; font-size: 10px; color: #77736d; }
+.materialFrame { position: absolute; inset: 21px 7px 8px; overflow: hidden; border-radius: 14px; box-shadow: 0 3px 4px #25252235; }
+.materialPhoto { display: block; width: 100%; height: 100%; object-fit: cover; }
+.materialFrame[data-jute='true'] .materialPhoto { transform: scale(2.1); }
+.resultSpace { display: flex; flex-direction: column; gap: 5px; padding-left: 20px; border-left: 1px solid #e7e0d6; }
+.resultSpace span { color: #77736d; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.resultSpace strong { font-size: 24px; font-weight: 400; white-space: nowrap; }
+.exploreButton, .exitExplore { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid #e7e0d6; border-radius: 999px; background: #292620; color: #fff; cursor: pointer; }
+.backButton { border: 0; background: transparent; color: #77736d; cursor: pointer; }
+.exitExplore { position: fixed; z-index: 2; top: 24px; right: 24px; }
+.qrOverlay { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; background: #29262080; }
+.qrDialog { position: relative; display: flex; flex-direction: column; align-items: center; width: min(360px, 100%); padding: 36px 24px 28px; border-radius: 24px; background: #fff; text-align: center; }
+.qrDialog h2 { margin: 0 0 16px; font-size: 25px; font-weight: 400; }
+.qrDialog p { margin: 12px 0 0; color: #77736d; font-size: 13px; line-height: 1.5; }
+.qrClose { position: absolute; right: 16px; top: 16px; padding: 6px; border: 0; background: transparent; color: #292620; cursor: pointer; }
+@media (max-width: 600px) { .resultDock { flex-wrap: wrap; justify-content: center; gap: 12px; } .resultSpace { padding-left: 12px; } .resultHeader { padding: 16px 20px; } .resultPhoto { max-height: 55svh; } }
+@media (prefers-reduced-motion: reduce) { .resultPage { animation: none; } }

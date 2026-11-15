@@ -10,6 +10,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar: var(--sidebar, #fff);
+  --color-sidebar-foreground: var(--sidebar-foreground, #303030);
+  --color-sidebar-accent: var(--sidebar-accent, #f7f7f7);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground, #303030);
+  --color-sidebar-border: var(--sidebar-border, #e8e8e8);
+  --color-sidebar-ring: var(--sidebar-ring, #303030);
   --color-spacee-ink: #171717;
   --color-spacee-muted: #8e8787;
   --color-spacee-line: #e8e5e1;
@@ -61,7 +67,8 @@ body {
 }
 .spacee-header p, .spacee-footer p { margin: 0; opacity: .62; }
 .spacee-header > :last-child, .spacee-footer > :last-child { justify-self: end; }
-.spacee-wordmark { color: inherit; font: 800 21px/1 var(--font-geist-sans), sans-serif; letter-spacing: -.06em; text-decoration: none; }
+.spacee-logo { font-family: var(--font-sora), sans-serif; font-weight: 400; }
+.spacee-wordmark { color: inherit; font: 400 21px/1 var(--font-sora), sans-serif; letter-spacing: -.06em; text-decoration: none; }
 
 .spacee-hero { min-height: 69vh; padding: clamp(70px, 10vw, 140px) 6vw 56px; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 1px solid var(--ink); }
 .spacee-kicker, .spacee-section-heading span { margin: 0 0 24px; font: 600 11px/1 var(--font-geist-mono), monospace; letter-spacing: .1em; text-transform: uppercase; }

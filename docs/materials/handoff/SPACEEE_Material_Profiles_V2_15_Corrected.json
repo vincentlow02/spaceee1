@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": "0.4.0-15item-review",
+  "documentPurpose": "15-item user-corrected review draft: White PVC excluded; Acrylic 4-finish composite sample restored; Suiren historic photo unresolved; DAISO provenance updated. NOT a runtime registry migration.",
+  "asOf": "2026-10-27",
+  "sourceInventory": {
+    "verifiedEarlierRegistryCount": 12,
+    "previouslyDiscussedAdditionalItems": [
+      "tilepark-prague-rf400",
+      "natsusobiku-ametsuchi-01"
+    ],
+    "userConfirmedSixteenthSample": "Cork",
+    "provisionalNewId": "cork-01",
+    "latestLocalRegistryUnverified": true,
+    "countingRule": "16 previous draft records - 1 user-excluded White PVC (koeido-eb-02) = 15. Acrylic four finishes are one item, not four; metal-look acrylic is NOT aluminum.",
+    "materialIdentityMappingWarnings": [
+      "Acrylic four-finish sample photo recovered from previous conversation: photo_6226773462269759778_y.jpg; four finishes are ONE material ID acrylic-sheet-01.",
+      "Silver metallic embossed LOOK within acrylic collage is acrylic, NOT aluminum. Standalone silver photos previously tagged koeido-al-03 are removed from the ID photo map pending physical product identity verification.",
+      "Suiren Tile sample photo was reported by user as previously uploaded, but exact matching source image has NOT been recovered, so do not substitute Prague photo or a manufacturer image.",
+      "Bamboo sample is DAISO bamboo chopsticks, NOT pre-fabricated bamboo wall slats; keep legacy material ID unchanged until approved runtime migration.",
+      "Stone photo tentatively maps to split-marble-gray; SKU still requires confirmation."
+    ],
+    "samplePhotoMapping": {
+      "wool-felt-01": [
+        "IMG_1786.jpeg",
+        "IMG_1804.jpeg"
+      ],
+      "jute": [
+        "IMG_1629.jpeg"
+      ],
+      "oak-knotty-e190": [
+        "IMG_7A50C04C-1BC5-4F1D-8E69-08F9F0742373.jpeg"
+      ],
+      "koeido-al-03": [],
+      "natural-rubber-01": [
+        "IMG_2070.jpeg"
+      ],
+      "tilepark-prague-rf400": [
+        "IMG_1996.jpeg"
+      ],
+      "split-marble-gray": [
+        "IMG_1721.jpeg"
+      ],
+      "cork-01": [
+        "IMG_1723.jpeg"
+      ],
+      "natsusobiku-ametsuchi-01": [
+        "IMG_1364.jpeg"
+      ],
+      "cement-02-ea6652k": [
+        "IMG_1472.jpeg"
+      ],
+      "acrylic-sheet-01": [
+        "photo_6226773462269759778_y.jpg"
+      ],
+      "suiren-sq-su1010-20": [],
+      "bamboo-slat-01": [
+        "photo_6226773462269759774_y.jpg"
+      ]
+    },
+    "legacyDeletedRegistryId": "koeido-eb-02"
+  },
+  "dataGovernance": {
+    "unknownPolicy": "Unknown is null, not inferred from generic material names.",
+    "evidencePolicy": "Manufacturer specs + physical sample can support production use. Earlier prompts and design candidates are non-binding hypotheses.",
+    "generationPolicy": "No material profile may be treated as 1:1 faithful before sample-based verification and testing.",
+    "softwarePolicy": "Do not change canonical material IDs or runtime behavior as part of this research draft.",
+    "photoPolicy": "All four user-provided photos are uncalibrated. Two new photo observations for Oak and silver metal (provisional Aluminum map) are qualitative. Do not treat pixel RGB as exact color or measured gloss/size; do not copy incidental dirt/marks or room reflections.",
+    "identityPolicy": "Source photos support observed appearance, not exact product SKU, substrate alloy, surface treatment or physical performance. The silver metal photo is NOT sufficient to confirm aluminum.",
+    "runtimePolicyNote": "All application candidates unapproved unless verifiedApplications explicitly supports the exact product. Camera photos are visual evidence, not color-calibrated. Do not promote to generationReady without explicit approval.",
+    "acrylicSamplePolicy": "Four finish variants are one acrylic material; surface-look metal is not aluminum. SpatialPlan must explicitly select a finish or use a documented variant strategy; do not conflate finishes or claim metal substrate.",
+    "suirenPhotoPolicy": "Reported as previously shared by user, exact old uploaded photo not reliably identified; sampleReferenceImage stays null pending exact photo match.",
+    "materialCountPolicy": "15 active candidate profiles; excluded White PVC is not selectable or used in prompt."
+  },
+  "profiles": [
+    {
+      "materialId": "japanese-igusa",
+      "displayName": "Japanese Igusa",
+      "nameJa": "国産い草",
+      "category": "Natural / Cultural",
+      "materialFamily": "woven-rush",
+      "inventoryPosition": 1,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "draft_needs_sample_review",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": null,
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "Verify the exact yellow/green/gray tone, weave pitch and orientation of the physical sample."
+      },
+      "visualAppearance": {
+        "baseColor": "muted natural yellow-green / gray-green",
+        "colorEvidence": "historical_prompt_unverified",
+        "secondaryColors": null,
+        "patternOrTexture": "fine, close linear interweaving of slender rush fibers",
+        "signatureFeatures": [
+          "fine, dense linear tatami-style weave rather than thick basket strands"
+        ],
+        "surfaceFinish": "dry, low-reflection matte",
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": null
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {},
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "tatami-like floor finish",
+          "decorative framed wall insert",
+          "partition insert"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "bamboo strips",
+        "synthetic grass",
+        "coarse jute or rattan basket weave",
+        "shiny or saturated green plastic surface"
+      ],
+      "promptDraft": "Render actual selected material Japanese Igusa on one clearly identifiable, compatible surface. fine, dense linear tatami-style weave rather than thick basket strands. Preserve the physical sample color and texture. Do not substitute generic material aesthetics. Exact color, finish and supported applications require review before production.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": false,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "jute",
+      "displayName": "Jute",
+      "nameJa": "黄麻",
+      "category": "Natural",
+      "materialFamily": "woven-plant-fiber",
+      "inventoryPosition": 2,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "photo_observed_needs_material_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_1629.jpeg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "User-confirmed real sample photo IMG_1629.jpeg. Appearance observed from the photo; actual tone and construction must be confirmed against the object. Small light lint/thread seen near center is incidental and should not be reproduced.",
+        "sampleImageStatus": "user_supplied_original_unedited",
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "photoCaptureLimitations": [
+          "ordinary indoor lighting",
+          "no neutral gray reference or white-balance calibration",
+          "no physical scale shown",
+          "photo includes contrasting pale oak-like background, not part of sample"
+        ]
+      },
+      "visualAppearance": {
+        "baseColor": "very dark charcoal / near-black",
+        "colorEvidence": "user_confirmed_sample_photo_2026-10-27_non_color_calibrated",
+        "secondaryColors": "subtle darker gaps between threads; tiny strand-to-strand gray variations",
+        "patternOrTexture": "visible repeating coarse interlaced woven grid, with distinct horizontal/vertical thread bundles and small dark interstices",
+        "signatureFeatures": [
+          "near-black charcoal woven fabric, not natural beige",
+          "coarse open-grid structure with individual strands visibly crossing",
+          "slight irregularity and loose fibers at cut edges",
+          "matte fibrous relief, not smooth flat black"
+        ],
+        "surfaceFinish": "predominantly matte; no strong specular shine observed",
+        "reflectance": "appears low under this photograph; not measured",
+        "textureScaleMm": null,
+        "patternDirection": "approximately orthogonal vertical/horizontal weave in pictured orientation",
+        "translucency": null,
+        "observedSampleNotes": "Flat roughly square dark textile swatch on a light wood surface. Coarse basket-like plain woven grid, exposed cut edges with some loose strands; photographed under indoor light. The wood underneath is NOT part of Jute. A stray pale lint near upper center is not a material design feature."
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {},
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "woven wall insert",
+          "furniture upholstery detail when suitable",
+          "decorative seating panel"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "carbon fiber",
+        "smooth black plastic",
+        "generic beige basket mat when sample is dark",
+        "glossy mesh",
+        "beige or straw-yellow jute",
+        "black painted wall without woven texture",
+        "reproduce incidental white speck or photo background wood"
+      ],
+      "promptDraft": "Use the selected Jute sample as a very dark charcoal / near-black matte woven textile with a visible coarse orthogonal interlaced grid, discernible strands and slight edge irregularity. Place it on an approved, clearly visible fabric-compatible interior surface. Keep its real dark hue; never substitute standard beige jute, a smooth black panel, synthetic mesh, or carbon fiber. Do not copy the wooden tabletop photographed beneath the swatch. Sample photo is uncalibrated; confirm color and application before production.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "split-marble-gray",
+      "displayName": "Split Marble Gray",
+      "nameJa": "スプリットマーブル75 グレー",
+      "category": "Natural",
+      "materialFamily": "natural-marble-stone",
+      "inventoryPosition": 3,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "photo_observed_pending_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [
+          "https://www.marushika.com/others/product/naturalstone/post_101.html"
+        ],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_1721.jpeg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "Confirm whether physical sample is Gray Flat75 or another size/finish and record cleavage depth. Photo observation: User identified this photo as Stone; correspondence with Split Marble Gray registry SKU is tentative until product label checked.",
+        "additionalSamplePhotos": [],
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": false,
+        "sampleImageStatus": "user_supplied_original_unedited"
+      },
+      "visualAppearance": {
+        "baseColor": "mid to dark cool gray, interspersed with pale gray and near-black minerals",
+        "colorEvidence": "user_sample_photo_uncalibrated",
+        "secondaryColors": null,
+        "patternOrTexture": "densely mottled irregular granular/crystalline mineral pattern with many small flecks",
+        "signatureFeatures": [
+          "irregular gray/charcoal/pale mineral mottling",
+          "stone-like mineral grain rather than uniform concrete",
+          "nonrepeating small flecks"
+        ],
+        "surfaceFinish": "rough-looking, mostly low sheen with occasional tiny local glints",
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": null
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "identified_series": "Marushika Split Marble 75 / Gray Flat75; confirm exact sample SKU"
+      },
+      "applicationRules": {
+        "verifiedApplications": [
+          "interior feature wall",
+          "stone cladding surface"
+        ],
+        "designCandidatesToReview": [],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "polished vein marble",
+        "terrazzo",
+        "smooth poured concrete",
+        "metallic glitter",
+        "smooth cement",
+        "large dramatic white marble veins",
+        "mirror-polished black granite",
+        "printed artificial terrazzo"
+      ],
+      "promptDraft": "Render actual selected material Split Marble Gray on one clearly identifiable, compatible surface. rough natural fractured marble rather than polished, heavily veined marble. Preserve the physical sample color and texture. Do not substitute generic material aesthetics. Exact color, finish and supported applications require review before production.",
+      "approval": {
+        "identityReviewed": false,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "oak-knotty-e190",
+      "displayName": "Oak Knotty E190",
+      "nameJa": "オークノッティE190",
+      "category": "Natural",
+      "materialFamily": "oak-wood-flooring",
+      "inventoryPosition": 4,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "photo_observed_needs_material_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [
+          "https://www.tokyokoei.com/itemlist/oakne190/"
+        ],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_7A50C04C-1BC5-4F1D-8E69-08F9F0742373.jpeg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "The user supplied this photo as their Oak sample. Exact manufacturer/SKU E190 identity cannot be independently verified from appearance alone. This sample is different from the pale tabletop background seen in prior Jute/Wool Felt photographs. Red surface marks appear incidental and must not be generated as wood grain.",
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "sampleImageStatus": "user_supplied_original_unedited",
+        "photoCaptureLimitations": [
+          "uncalibrated camera white balance and exposure",
+          "one front-facing photo with ambient light",
+          "no ruler or thickness reference",
+          "photographed against a white surface; exact timber hue/finish unknown"
+        ]
+      },
+      "visualAppearance": {
+        "baseColor": "muted light-to-medium warm tan oak-brown with slightly gray/neutral cast in supplied photo",
+        "colorEvidence": "user_supplied_sample_photo_2026-10-27_non_color_calibrated",
+        "secondaryColors": "subtle lighter warm beige wood bands and narrow darker brown grain lines; some irregular darker patches",
+        "patternOrTexture": "fine-to-moderate, closely spaced, mostly horizontal continuous linear wood grain across the sample with natural undulations; sparse small irregular darker features",
+        "signatureFeatures": [
+          "warm muted tan-oak base tone, not saturated orange",
+          "multiple fine, closely spaced horizontal dark grain lines",
+          "gentle long wavy grain variation and small irregular darker patches",
+          "natural variation rather than uniform digitally repeated wood pattern"
+        ],
+        "surfaceFinish": "visually low sheen or satin; no strong mirror-like highlight in the photograph (finish type unconfirmed)",
+        "reflectance": "diffuse to low-sheen in this photo; not measured",
+        "textureScaleMm": null,
+        "patternDirection": "predominantly horizontal left-to-right in photographed orientation (installation may rotate)",
+        "translucency": "appears opaque; not instrument measured",
+        "observedSampleNotes": "Rectangular/square-ish oak-colored wood panel shown against a white backdrop. Fine parallel linear grain extends across most of face, slightly wavy with some local irregular darker markings. Thin small red marks near upper-right-center should be considered incidental markings, not the wood pattern. No reliable sample dimensions, finish or surface hardness can be determined."
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "manufacturer": "Tokyo Koei",
+        "intended_application": "flooring",
+        "surface_veneer": "oak, 4 mm",
+        "board_dimension_mm": "15×190×1818 (current individual product page; older series list differs)",
+        "grade": "Natural (knots and stronger color variation)",
+        "available_finishes": [
+          "unfinished",
+          "clear coat",
+          "natural oil"
+        ]
+      },
+      "applicationRules": {
+        "verifiedApplications": [
+          "flooring (manufacturer confirmed)"
+        ],
+        "designCandidatesToReview": [
+          "accent cladding or cabinetry only after confirming exact product suitability and installation specification"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "Show one large unobstructed floor surface with visible fine linear grain; avoid generic uniform pale wood. Furniture/counter use requires separate suitability review."
+      },
+      "negativeVisualConstraints": [
+        "uniform laminate-like beige",
+        "walnut/teak character",
+        "orange synthetic sheen",
+        "knot-free generic oak",
+        "invented large, numerous high-contrast knots inconsistent with photographed piece",
+        "printing the incidental red marks seen on the sample",
+        "overly saturated orange or yellow wood",
+        "uniform horizontal stripes without natural grain irregularity",
+        "using the flooring SKU on an unsupported countertop without a product application check"
+      ],
+      "promptDraft": "Use Oak Knotty E190 in a manufacturer-supported flooring application. Match the supplied sample’s muted warm tan-oak tone and distinct fine, closely spaced linear brown grain with subtle wavy irregularities, rather than generic orange/pale wood or exaggerated high-contrast knot patterns. Keep the wood natural and low-sheen. Show a large enough visible section of floor for the grain to be identifiable. Do not reproduce incidental red pen/scuff marks visible on the physical sample. Exact SKU, finish and color calibration remain pending verification.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "cement-02-ea6652k",
+      "displayName": "Cement 02 / EA6652K",
+      "nameJa": "セメント02",
+      "category": "Artificial",
+      "materialFamily": "cementitious-facade-panel",
+      "inventoryPosition": 5,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "photo_observed_pending_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [
+          "https://www.kmew.co.jp/shouhin/solido/faq/"
+        ],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_1472.jpeg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "Confirm actual swatch shade and pattern; interior installation and fire requirements must be checked. Photo observation: Photo no.4 in 2026-10-27 sample batch, user confirmed as Cement. Exact code requires product label for final approval.",
+        "additionalSamplePhotos": [],
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "sampleImageStatus": "user_supplied_original_unedited"
+      },
+      "visualAppearance": {
+        "baseColor": "medium neutral cool gray (photograph under mixed light)",
+        "colorEvidence": "user_sample_photo_uncalibrated",
+        "secondaryColors": null,
+        "patternOrTexture": "fine, diffuse cementitious grain with slight mottling and tiny dark pores",
+        "signatureFeatures": [
+          "evenly small mineral pores/granulation",
+          "rather uniform gray appearance vs mottled stone",
+          "subtle tonal shifts without decorative veins"
+        ],
+        "surfaceFinish": "mostly matte and nonmirror",
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": null
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "manufacturer": "KMEW",
+        "series": "SOLIDO typeF facade",
+        "code": "EA6652K",
+        "material": "cement-based clear-finished siding",
+        "use": "exterior and interior wall subject to installation/regulatory checks"
+      },
+      "applicationRules": {
+        "verifiedApplications": [
+          "interior wall finish when suitability is verified"
+        ],
+        "designCandidatesToReview": [],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "polished marble",
+        "terrazzo",
+        "large aggregate concrete",
+        "deep artificial cracks",
+        "polished glossy concrete",
+        "rough cobblestone",
+        "sparkling stone aggregate",
+        "flat gray plastic",
+        "large cracked industrial concrete"
+      ],
+      "promptDraft": "Render actual selected material Cement 02 / EA6652K on one clearly identifiable, compatible surface. real cement base appearance, restrained natural variation; not large aggregates. Preserve the physical sample color and texture. Do not substitute generic material aesthetics. Exact color, finish and supported applications require review before production.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "koeido-al-03",
+      "displayName": "Aluminum",
+      "nameJa": "アルミニウム",
+      "category": "Artificial",
+      "materialFamily": "metal",
+      "inventoryPosition": 6,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "identity_conflict_prior_silver_photos_may_be_acrylic_finish",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": null,
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "Prior silver photo mapping to Aluminum is NOT reliable. User has confirmed a silver-metallic-looking acrylic finish within separate four-finish acrylic collection; it is NOT real Aluminum. Retain koeido-al-03 historical ID only as unresolved legacy entry; it must not reuse the acrylic collage as an Aluminum photo. Need separate physical aluminum evidence to approve.",
+        "sampleImageStatus": "user_supplied_original_unedited",
+        "photoObserved": false,
+        "sampleIdentityConfirmedByUser": false,
+        "photoCaptureLimitations": [
+          "uncalibrated exposure and white balance",
+          "single overhead photo under uneven ambient light",
+          "a reflected vertical darker band and bright regions are lighting/environment effects, not necessarily inherent alloy finish",
+          "small scratches/scuffs might be sample wear, not manufactured surface texture",
+          "metal/alloy and manufacturing finish cannot be identified by image alone"
+        ],
+        "priorPhotoMappingRevoked": [
+          "IMG_5331F03A-0D01-487B-92E4-88675961CDA8.jpeg",
+          "IMG_1902.jpeg"
+        ]
+      },
+      "visualAppearance": {
+        "baseColor": "cool neutral silver-gray metallic appearance, with soft bluish-gray shift from reflections",
+        "colorEvidence": "user_supplied_metal_sample_photo_2026-10-27_non_color_calibrated; exact alloy unknown",
+        "secondaryColors": "broad diffuse light silver highlights and darker gray reflective bands caused by surroundings",
+        "patternOrTexture": "mostly smooth flat metallic face with subtle hairline scratch/scuff marks; low-frequency broad changes in reflection rather than strong embossing, perforations or ornamental patterns",
+        "signatureFeatures": [
+          "natural cool silver-gray metallic appearance, not mirror chrome",
+          "softly reflective bright and shaded areas with diffuse edges",
+          "mostly smooth surface with sparse fine superficial scratch-like traces",
+          "straight manufactured sheet/plate edges with darker folded/seamed rim visible in this sample"
+        ],
+        "surfaceFinish": "satin / brushed-like in appearance but specific brushed/anodized/galvanized/coated finish unverified",
+        "reflectance": "moderate directional metallic reflection; not optically mirror-like in supplied photo; no quantitative gloss data",
+        "textureScaleMm": null,
+        "patternDirection": "no strongly verified manufactured directional grain; some incidental fine surface scratches",
+        "translucency": "visually opaque",
+        "observedSampleNotes": "Silver-gray square metal-faced sample against a white background. Brighter lower-left and right portions and a darker blurry central vertical band reflect ambient scene/lighting, not confirmed fixed patina. Fine handling scuffs/scratches visible; visible side edges appear metallic and folded/lipped. Cannot establish aluminum identity, surface treatment, alloy or thickness from this photo."
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "sample_ref": "KOEIDO AL-03 (unverified supplier product code)"
+      },
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "metal accent trim or wall/furniture detail only after verifying substrate, finish, attachment and suitability"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one clean unoccluded metallic accent surface with silver-gray satin highlights and realistic reflections, if intended installation is verified. Do not introduce exaggerated bright chrome mirrors."
+      },
+      "negativeVisualConstraints": [
+        "chrome mirror unless sample matches",
+        "stainless-steel substitution",
+        "fantasy embossed pattern",
+        "gold, brass or copper color",
+        "full mirror chrome finish",
+        "large ornamental hammered/perforated textures",
+        "treating ambient dark reflection band as fixed painted design",
+        "artificial high-gloss reflective metal everywhere",
+        "claiming galvanized or anodized process without vendor specification"
+      ],
+      "promptDraft": "HOLD FOR REVIEW: Legacy Aluminum material identity is not verified against an actual aluminum sample. Do not substitute the four-finish acrylic metal-look as real aluminum. Do not use this draft for certified material fidelity generation.",
+      "approval": {
+        "identityReviewed": false,
+        "appearanceReviewed": false,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "acrylic-sheet-01",
+      "displayName": "Acrylic Sheet",
+      "nameJa": "アクリル板",
+      "category": "Artificial",
+      "materialFamily": "pmma-acrylic",
+      "inventoryPosition": 7,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "photo_observed_four_finish_identity_user_confirmed_application_pending",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": true,
+        "sampleReferenceImage": "sample_photos/photo_6226773462269759778_y.jpg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "User confirmed four surfaces are variations of ONE acrylic material; photo was recovered. Upper-left translucent striped, upper-right milky/frosted pale, lower-left beige textured/granular, lower-right silvery reflective textured acrylic. NO metallic material inference. Product SKU/thickness and measured transmission remain unknown.",
+        "sampleImageStatus": "recovered_from_prior_user_upload",
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "photoCaptureLimitations": [
+          "uncalibrated photo, ambient light and unknown white balance",
+          "four surface swatches photographed together, may differ in lighting angle and exposure",
+          "no verified thickness, refractive index or manufacturer SKU"
+        ]
+      },
+      "visualAppearance": {
+        "baseColor": "multi-variant: translucent light stripe / pale milky frost / warm neutral-beige granular / silvery reflective embossed look; each is a separate visual finish of one acrylic product sample set",
+        "colorEvidence": "recovered_four_finish_user_photo_uncalibrated",
+        "secondaryColors": null,
+        "patternOrTexture": "4 distinct finishes; do not collapse them into one generic acrylic appearance",
+        "signatureFeatures": [
+          "one acrylic material represented by four different surface finishes",
+          "upper-left: pale translucent linear/striped finish",
+          "upper-right: pale milky translucent or frosted finish",
+          "lower-left: warm beige lightly granular/textured finish",
+          "lower-right: silver metallic-looking patterned/embossed reflective acrylic, NOT actual metal"
+        ],
+        "surfaceFinish": "variant-dependent: striped/translucent, matte frosted, textured warm beige, reflective patterned acrylic",
+        "reflectance": "variant-dependent; cannot assign one unified reflectance",
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": "variant-dependent; not always transparent",
+        "observedSampleNotes": "Four acrylic sample finishes in 2×2 photo, each visibly distinct. No claim of actual aluminum for reflective panel."
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {},
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "display divider or decorative detail: conditional concept only"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "assuming fully transparent",
+        "assuming glass refraction",
+        "invented tint or frosted surface",
+        "interpreting bottom-right metallic-looking acrylic as real metal or aluminum",
+        "generic perfectly clear acrylic when a finished variant is selected",
+        "silently merging all four finishes into one surface",
+        "assigning measured opacity/transmittance without evidence"
+      ],
+      "promptDraft": "For selected Acrylic Sheet, preserve its one-material/four-finish sample set and choose the exact finish variant(s) specified in the SpatialPlan: translucent pale stripes, milky frost, warm beige texture, or silvery patterned reflective acrylic. The silvery look is still acrylic, NOT metal. Make the finish visually identifiable on a compatible nonstructural interior component. Do not invent transparency, refractive metrics, or product grade.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      },
+      "finishVariants": [
+        {
+          "variantId": "stripe-translucent",
+          "photoQuadrant": "top-left",
+          "visualDefinition": "pale translucent linear striped acrylic finish",
+          "verifiedMeasurements": false
+        },
+        {
+          "variantId": "milky-frosted",
+          "photoQuadrant": "top-right",
+          "visualDefinition": "pale milky light-diffusing/frosted acrylic finish",
+          "verifiedMeasurements": false
+        },
+        {
+          "variantId": "beige-granular",
+          "photoQuadrant": "bottom-left",
+          "visualDefinition": "warm beige textured or granular acrylic finish",
+          "verifiedMeasurements": false
+        },
+        {
+          "variantId": "silver-embossed-metal-look",
+          "photoQuadrant": "bottom-right",
+          "visualDefinition": "silvery reflective patterned acrylic finish imitating metal; actual substrate remains acrylic",
+          "verifiedMeasurements": false
+        }
+      ],
+      "variantSelectionPolicy": "Planner must choose and explicitly name one or more actual finish variants for visible application; avoid merging all four incompatible surface appearances. Do not claim that metal-look variant is aluminum."
+    },
+    {
+      "materialId": "natural-rubber-01",
+      "displayName": "Natural Rubber",
+      "nameJa": "天然ゴム",
+      "category": "Natural",
+      "materialFamily": "elastomer",
+      "inventoryPosition": 8,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "photo_observed_pending_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_2070.jpeg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "Confirm color, thickness, grain, degree of flexibility and allowed applications. Photo observation: User confirmed this photo as Rubber; subtype/composition and whether perforations go completely through remain unverified.",
+        "additionalSamplePhotos": [],
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "sampleImageStatus": "user_supplied_original_unedited"
+      },
+      "visualAppearance": {
+        "baseColor": "deep charcoal / near-black",
+        "colorEvidence": "user_sample_photo_uncalibrated",
+        "secondaryColors": null,
+        "patternOrTexture": "evenly repeated small perforations in a tightly regular grid; rounded dark apertures separated by thin ribs",
+        "signatureFeatures": [
+          "repeated fine grid of perforations",
+          "near-black tone rather than flat gray",
+          "consistent hole size across visible surface"
+        ],
+        "surfaceFinish": "visually matte and low-reflection",
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": null
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {},
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "floor insert or protective surface: concept only; evaluate suitability"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "automatic black tire texture",
+        "plastic gloss",
+        "invented perforations",
+        "claims of slip resistance without certification",
+        "woven jute texture",
+        "solid black leather",
+        "unperforated black plastic",
+        "large metal mesh"
+      ],
+      "promptDraft": "Render actual selected material Natural Rubber on one clearly identifiable, compatible surface. rubber-like continuous flexible surface; specific color/texture unconfirmed. Preserve the physical sample color and texture. Do not substitute generic material aesthetics. Exact color, finish and supported applications require review before production.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "suiren-sq-su1010-20",
+      "displayName": "Suiren Tile / SU1010-20",
+      "nameJa": "睡蓮-SQ クリーム",
+      "category": "Artificial",
+      "materialFamily": "glazed-porcelain-tile",
+      "inventoryPosition": 9,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "manufacturer_profile_ready_sample_photo_link_pending",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [
+          "https://www.tile-park.com/products/detail/1309",
+          "https://www.tn-corporation.com/product/suirensq"
+        ],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": null,
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "User states Suiren physical sample photo was shared previously. Original filename/image contents have not yet been matched to exact sample in accessible records; do not substitute Prague RF-400 teal tile or generic vendor photo. Existing manufacturer data describes cream SU1010-20 only; verify product sticker/sample match.",
+        "historicUserPhotoReported": true,
+        "photoMatchStatus": "historic_upload_reported_exact_file_unresolved"
+      },
+      "visualAppearance": {
+        "baseColor": "cream",
+        "colorEvidence": "manufacturer_product_confirmed_sample_tone_pending",
+        "secondaryColors": null,
+        "patternOrTexture": "glazed ceramic finish with nuanced natural color variation",
+        "signatureFeatures": [
+          "cream glossy individual glazed square tiles; do not replace with matte plain paint"
+        ],
+        "surfaceFinish": "smooth glossy glaze",
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": null
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "manufacturer": "TN Corporation",
+        "code": "SU1010-20",
+        "size_mm": "97×97",
+        "thickness_mm": 8,
+        "classification": "glazed porcelain B1",
+        "suggested_joint_mm": 3
+      },
+      "applicationRules": {
+        "verifiedApplications": [
+          "interior tiled wall: manufacturer examples"
+        ],
+        "designCandidatesToReview": [],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "matte plain walls",
+        "uniform white ceramic",
+        "ungrouted seamless panel",
+        "dark green tile variant"
+      ],
+      "promptDraft": "Render actual selected material Suiren Tile / SU1010-20 on one clearly identifiable, compatible surface. cream glossy individual glazed square tiles; do not replace with matte plain paint. Preserve the physical sample color and texture. Do not substitute generic material aesthetics. Exact color, finish and supported applications require review before production.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": false,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "daiso-shoji-paper-01",
+      "displayName": "Shoji Paper",
+      "nameJa": "障子紙",
+      "category": "Cultural",
+      "materialFamily": "paper-membrane",
+      "inventoryPosition": 10,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "store_brand_user_confirmed_photo_pending",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": null,
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "User explicitly confirms Shoji Paper is DAISO product. Exact package/SKU, fiber composition, translucency, color, fire rating and dimensions are still unverified.",
+        "sourceConfirmedByUser": "DAISO shoji paper"
+      },
+      "visualAppearance": {
+        "baseColor": null,
+        "colorEvidence": "pending_sample",
+        "secondaryColors": null,
+        "patternOrTexture": null,
+        "signatureFeatures": [
+          "actual shoji paper translucency and fiber structure (pending inspection)"
+        ],
+        "surfaceFinish": null,
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": null
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "brand_reference": "DAISO (exact product and performance specification unverified)",
+        "storeBrand": "DAISO",
+        "exactProductSku": null
+      },
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "shoji partition infill when supported by construction"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "opaque gypsum wall",
+        "glass panel",
+        "invented calligraphy",
+        "assumed fire rating"
+      ],
+      "promptDraft": "Use the selected DAISO shoji paper sample as a softly light-diffusing paper insert on a compatible lightweight divider or shoji-like panel ONLY if application is reasonable. Preserve the real paper-like appearance; do not assume specific pattern, fiber visibility, certification, opacity, product size, or color until verified. Avoid ordinary painted white wall or glass.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": false,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "wool-felt-01",
+      "displayName": "Wool Felt",
+      "nameJa": "ウールフェルト",
+      "category": "Natural",
+      "materialFamily": "felted-fiber",
+      "inventoryPosition": 11,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "photo_observed_needs_material_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_1786.jpeg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "User-confirmed wool felt sample photo IMG_1786.jpeg. Observed warm off-white cream-ivory nonwoven surface with visually soft edges and fine sparse surface fibers. Composition percentage, thickness, absorbency, acoustic performance and fire rating unverified.",
+        "sampleImageStatus": "user_supplied_original_unedited",
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "photoCaptureLimitations": [
+          "warm indoor lighting and warm-colored wood backdrop influence apparent hue",
+          "no neutral gray reference or white-balance calibration",
+          "no ruler to assess fiber/nap scale or thickness",
+          "only frontal/oblique photo; cannot validate composition or performance"
+        ]
+      },
+      "visualAppearance": {
+        "baseColor": "warm off-white / soft ivory, slightly cream-tinted in this photo",
+        "colorEvidence": "user_confirmed_sample_photo_2026-10-27_non_color_calibrated",
+        "secondaryColors": "subtle shadowing and gentle fiber tone variation; no strong printed pattern",
+        "patternOrTexture": "fine, dense, nonwoven felted surface, nearly uniform from distance with short soft fiber fuzz and blurred fibrous edges",
+        "signatureFeatures": [
+          "warm off-white, not pure bright white",
+          "diffuse, dense nonwoven felt texture, not a woven grid",
+          "soft, low-contrast fiber detail and slightly fuzzy edges",
+          "no prominent stripes, grain or artificial geometric motif"
+        ],
+        "surfaceFinish": "matte, soft diffuse appearance; no glossy highlights observed",
+        "reflectance": "appears diffuse, low specular; not measured",
+        "textureScaleMm": null,
+        "patternDirection": "nondirectional/nonwoven appearance in supplied photograph",
+        "translucency": null,
+        "observedSampleNotes": "Pale cream-white approximately square felt swatch on warm light wood tabletop. Soft-looking visually dense matted face with faint fibers and fuzzy side/edge. Light specks/shadows in photo may be lint or lighting and should not be treated as design texture. Wood background is not part of felt."
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {},
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "soft wall decorative insert",
+          "upholstered panel: conditional only"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "jute weave",
+        "smooth painted panel",
+        "concrete",
+        "claims of acoustic/fire rating without evidence",
+        "bright glossy ceramic white",
+        "smooth plaster or painted wall in place of felt",
+        "coarse woven basket pattern",
+        "background wood texture copied onto felt"
+      ],
+      "promptDraft": "Represent the selected Wool Felt swatch as warm off-white / soft ivory matte nonwoven felt, with dense fine fibers, subtly fuzzy edges, nearly uniform low-contrast texture, and soft diffuse response to light. Apply it to a visible surface only if that application is supported. Do not replace it with smooth white paint, glossy plastic, woven jute or plain plaster. The photographed wooden tabletop is background only. Sample photo color is uncalibrated; verify color, composition and mounting before production.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "bamboo-slat-01",
+      "displayName": "Bamboo (DAISO Chopsticks Sample)",
+      "nameJa": "竹製箸（DAISO サンプル）",
+      "category": "Natural",
+      "materialFamily": "bamboo-chopstick-rods",
+      "inventoryPosition": 12,
+      "registryOrigin": "existing_registry",
+      "profileStatus": "source_form_user_confirmed_photo_pending",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": true,
+        "sampleReferenceImage": "sample_photos/photo_6226773462269759774_y.jpg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "Physical sample is DAISO bamboo chopsticks, not a commercial bamboo slat panel. Confirm actual sticks cross-section, ends, color, diameter and arrangement. Existing bamboo-slat-01 ID is legacy; do not rename without reviewing reference integrity.",
+        "sourceConfirmedByUser": "DAISO bamboo chopsticks",
+        "sampleImageStatus": "recovered_original_user_photo_DAISO_chopsticks_package",
+        "photoObserved": true,
+        "photoCaptureLimitations": [
+          "packaging view, not a color-calibrated studio photo",
+          "stick material appearance visible through bag, exact color varies under light",
+          "length/diameter not measured, package specifications to recheck"
+        ]
+      },
+      "visualAppearance": {
+        "baseColor": "natural pale straw-beige bamboo sticks through clear packaging (uncalibrated photo)",
+        "colorEvidence": "user_photo_physical_chopsticks_package_uncalibrated",
+        "secondaryColors": null,
+        "patternOrTexture": "many slender individual parallel bamboo sticks/chopsticks with naturally pale tone; visible smooth linear rod surfaces",
+        "signatureFeatures": [
+          "thin individual elongated bamboo chopsticks/rod-like sticks, potentially arranged in parallel for demo composition",
+          "actual stick ends/diameter/cross-section and tone not yet visually verified"
+        ],
+        "surfaceFinish": null,
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": "Historical photo recovered from 2026-10-12: DAISO package with many pale natural bamboo chopsticks arranged in parallel. Packaging shows slender round-ish sticks; actual individual dimensions not measured. Does not depict fabricated bamboo wall slat panels."
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "storeBrand": "DAISO",
+        "sampleForm": "bamboo chopsticks",
+        "exactProductSku": null,
+        "materialCompositionConfirmedByUser": "bamboo"
+      },
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "small-scale removable decorative screen/detail composed of real thin bamboo chopsticks, not load-bearing architectural slats"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "rattan weave",
+        "oak grain panels",
+        "unconfirmed natural green color",
+        "solid blanket bamboo texture",
+        "depicting the sample as factory-made large structural bamboo slats",
+        "thick bamboo poles or forest bamboo culms",
+        "inventing structural load-bearing properties"
+      ],
+      "promptDraft": "This sample is DAISO bamboo chopsticks: many individual thin bamboo rod/stick elements, NOT a broad bamboo slat wall panel or printed bamboo veneer. If used, represent a small-scale nonstructural decorative assembly of narrow repeated bamboo sticks. Exact stick color and shape remain unverified; never depict as heavy structural bamboo columns.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": false,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "tilepark-prague-rf400",
+      "displayName": "Prague RF-400",
+      "nameJa": "プラハ RF-400",
+      "category": "Artificial",
+      "materialFamily": "glazed-porcelain-tile",
+      "inventoryPosition": 13,
+      "registryOrigin": "later_material_discussion_pending_local_registry_check",
+      "profileStatus": "photo_observed_pending_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [
+          "https://tile-park.com/products/detail/4224"
+        ],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_1996.jpeg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "Earlier visual reference was questioned: reshoot actual swatch and confirm teal-blue shade, surface and code. Photo observation: User confirmed this is the previously discussed blue Tile (Prague). Exact finish/variant should be checked against product labeling.",
+        "additionalSamplePhotos": [],
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "sampleImageStatus": "user_supplied_original_unedited"
+      },
+      "visualAppearance": {
+        "baseColor": "dark teal-blue / deep petrol blue",
+        "colorEvidence": "user_sample_photo_uncalibrated",
+        "secondaryColors": null,
+        "patternOrTexture": "largely smooth glazed tile face with slight nonuniform shade and visible edge bevel",
+        "signatureFeatures": [
+          "deep blue-teal appearance",
+          "smooth glossy glazed ceramic-like face",
+          "restrained tonal depth rather than painted-blue flatness"
+        ],
+        "surfaceFinish": "glossy glaze with broad subdued highlights",
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": null
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "supplier": "Tile Park",
+        "code": "RF-400",
+        "size_mm": "197×97",
+        "thickness_mm": 8,
+        "classification": "glazed porcelain B1",
+        "suggested_joint_mm": 3
+      },
+      "applicationRules": {
+        "verifiedApplications": [
+          "interior tiled wall and counter wall facing as shown in product examples"
+        ],
+        "designCandidatesToReview": [],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "matte fabric",
+        "solid teal paint with no tile joints",
+        "relief variant RF-400-97 as substitute for flat RF-400",
+        "perfectly uniform glaze",
+        "matte teal paint",
+        "clear glass",
+        "smooth blue plastic",
+        "glittery stone"
+      ],
+      "promptDraft": "Render actual selected material Prague RF-400 on one clearly identifiable, compatible surface. individual glossy rectangular glazed tiles; natural lot variation. Preserve the physical sample color and texture. Do not substitute generic material aesthetics. Exact color, finish and supported applications require review before production.",
+      "approval": {
+        "identityReviewed": false,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "natsusobiku-ametsuchi-01",
+      "displayName": "Ametsuchi Linen 01",
+      "nameJa": "アメツチ 01 生成",
+      "category": "Cultural (design categorization, not material origin)",
+      "materialFamily": "woven-linen",
+      "inventoryPosition": 14,
+      "registryOrigin": "later_material_discussion_pending_local_registry_check",
+      "profileStatus": "photo_observed_pending_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [
+          "https://item.rakuten.co.jp/living-flower/asa-ametsuchi-curtain01/",
+          "https://www.natsusobiku.jp/announce/page-11"
+        ],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_1364.jpeg",
+        "photoRequirements": "standardized real sample photo, diffuse + grazing light; no AI-generated substitute",
+        "reviewNotes": "Previous generated/reference texture was judged inaccurate. Require reshooting the actual Ametsuchi 01 sample, not a different colorway. Photo observation: Photo no.3 in 2026-10-27 sample batch, user confirmed as Linen; confirm exact maker SKU from tag.",
+        "additionalSamplePhotos": [],
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "sampleImageStatus": "user_supplied_original_unedited"
+      },
+      "visualAppearance": {
+        "baseColor": "muted pale gray-beige / greige",
+        "colorEvidence": "user_sample_photo_uncalibrated",
+        "secondaryColors": null,
+        "patternOrTexture": "fine regularly aligned woven threads, visually flatter and much finer than black jute sample",
+        "signatureFeatures": [
+          "faint linear woven structure",
+          "muted neutral gray-beige tone",
+          "subtle fine yarn variation"
+        ],
+        "surfaceFinish": "soft matte textile",
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": null,
+        "translucency": null,
+        "observedSampleNotes": null
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unknown unless supported by product evidence and exact sample variant."
+      },
+      "manufacturerProductFacts": {
+        "brand": "natsusobiku",
+        "variant": "01 生成 (variant matching should be confirmed)",
+        "composition": "100% linen based on retailer listing of Ametsuchi 01"
+      },
+      "applicationRules": {
+        "verifiedApplications": [
+          "curtain and drapery textile",
+          "soft interior panel: conceptual conditional use"
+        ],
+        "designCandidatesToReview": [],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "At least one distinct, unoccluded, recognizable surface when application approved"
+      },
+      "negativeVisualConstraints": [
+        "jute coarse weave",
+        "wool felt nonwoven pile",
+        "flat synthetic plastic cloth",
+        "overly transparent gauze unless actual sample is translucent",
+        "chunky coarse burlap",
+        "white fluffy nonwoven felt",
+        "smooth painted wall",
+        "high-gloss synthetic textile"
+      ],
+      "promptDraft": "Render actual selected material Ametsuchi Linen 01 on one clearly identifiable, compatible surface. dense linen textile character, distinct from Jute and Wool Felt. Preserve the physical sample color and texture. Do not substitute generic material aesthetics. Exact color, finish and supported applications require review before production.",
+      "approval": {
+        "identityReviewed": false,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    },
+    {
+      "materialId": "cork-01",
+      "displayName": "Cork",
+      "nameJa": "コルク（正式品番未確認）",
+      "category": "Natural / Composite",
+      "materialFamily": "compressed-cork",
+      "inventoryPosition": 15,
+      "registryOrigin": "user_confirmed_physical_sample_not_yet_registry_verified",
+      "profileStatus": "photo_observed_pending_approval",
+      "materialEvidence": {
+        "manufacturerOrSellerUrls": [],
+        "physicalSampleVerified": false,
+        "sampleReferenceImage": "IMG_1723.jpeg",
+        "additionalSamplePhotos": [],
+        "sampleImageStatus": "user_supplied_original_unedited",
+        "photoObserved": true,
+        "sampleIdentityConfirmedByUser": true,
+        "photoRequirements": "front-on diffuse and grazing-light photos, ruler/color reference; factory ID optional if unknown",
+        "reviewNotes": "User explicitly confirmed fourth sample is Cork. Exact product type, adhesive, physical suitability and SKU not known.",
+        "photoCaptureLimitations": [
+          "not color calibrated",
+          "no ruler or material thickness",
+          "surface lit by ambient indoor light"
+        ]
+      },
+      "visualAppearance": {
+        "baseColor": "warm golden ochre / amber tan brown",
+        "colorEvidence": "user_sample_photo_uncalibrated",
+        "secondaryColors": "specks of darker brown, caramel, lighter golden flecks",
+        "patternOrTexture": "compressed irregular angular cork chips and porous organic granules, closely packed at mixed scales",
+        "signatureFeatures": [
+          "dense mosaic of irregular organic cork granules",
+          "natural mottled golden and brown appearance",
+          "tiny dark pits and fragmented cork edges"
+        ],
+        "surfaceFinish": "matte, dry-looking, not polished",
+        "reflectance": null,
+        "textureScaleMm": null,
+        "patternDirection": "nondirectional/random",
+        "translucency": false,
+        "observedSampleNotes": "Appearance from user sample photo, not precise CIELAB or spectrophotometry."
+      },
+      "physicalProperties": {
+        "thicknessMm": null,
+        "hardness": null,
+        "flexibility": null,
+        "isFireRated": null,
+        "acousticRating": null,
+        "notes": "Unverified physical properties and compliance; cannot presume acoustics or pinboard suitability."
+      },
+      "manufacturerProductFacts": {},
+      "applicationRules": {
+        "verifiedApplications": [],
+        "designCandidatesToReview": [
+          "wall accent panel",
+          "framed surface insert",
+          "furniture accent panel if permitted by product specification"
+        ],
+        "restrictedOrUnsupported": [],
+        "compositionVisibilityTarget": "one clearly visible moderate-area surface with readable coarse organic granule distribution after application approval"
+      },
+      "negativeVisualConstraints": [
+        "solid honey-colored wood grain",
+        "brown leather",
+        "smooth brown ceramic",
+        "polished stone",
+        "dramatic uniform hexagon tile pattern",
+        "generic plain cardboard",
+        "manufactured uniform chips"
+      ],
+      "promptDraft": "Compressed cork with visually distinct irregular natural golden-ochre and brown granular chips, matte and gently porous. Show visible organic chip mosaic on one suitable clearly visible approved interior surface. Not uniform wood grain, not leather, not painted brown tile. Product application not yet verified.",
+      "approval": {
+        "identityReviewed": true,
+        "appearanceReviewed": true,
+        "applicationReviewed": false,
+        "generationReady": false
+      }
+    }
+  ]
+}

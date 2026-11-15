@@ -1,0 +1,21 @@
+.gallery { width: min(100%, 1152px); margin: 0 auto; color: #29261f; }
+.header { display: flex; align-items: end; justify-content: space-between; gap: 28px; padding-bottom: 30px; border-bottom: 1px solid #ebe5dc; }
+.title { margin: 0; font-size: clamp(34px, 3.2vw, 46px); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; }
+.subtitle { margin: 12px 0 0; color: #77736d; font-size: 13px; line-height: 1.5; }
+.search { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 5px 5px 16px; border: 1px solid #e5ded3; border-radius: 999px; color: #77736d; background: #faf8f4; }
+.search input { width: 180px; min-width: 0; border: 0; outline: 0; color: #29261f; background: transparent; font-size: 13px; }
+.search input::placeholder { color: #99938a; }
+.search:focus-within { outline: 2px solid #806849; outline-offset: 3px; }
+.search button, .empty button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 38px; padding: 0 17px; border: 1px solid #e5ded3; border-radius: 999px; background: #fff; color: #29261f; font-size: 12px; cursor: pointer; }
+.search button:hover, .empty button:hover { background: #f3eee6; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 32px; }
+.card { min-width: 0; overflow: hidden; border: 1px solid #ebe5dc; border-radius: 20px; background: #fff; }
+.card > button img { transition: transform .4s ease; }
+.card > button:hover img { transform: scale(1.025); }
+.card > button { overflow: hidden; }
+.empty { display: flex; min-height: min(47vh, 390px); flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.empty p { max-width: 36ch; margin: 0; color: #77736d; font-size: 14px; line-height: 1.7; }
+.empty button { min-height: 46px; padding: 0 20px; }
+@media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .header { align-items: stretch; flex-direction: column; gap: 22px; } .search input { flex: 1; width: auto; } .grid { grid-template-columns: 1fr; } .empty { min-height: 40vh; } }
+@media (prefers-reduced-motion: reduce) { .card > button img { transition: none; } }

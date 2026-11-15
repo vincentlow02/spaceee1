@@ -1,6 +1,10 @@
 # Spaceee — Current Frontend Architecture Assessment
 
+> 历史记录：本文包含 2026-10 的架构快照。`recognitionHandler.js`、`explorationState.js`、`materialSelection.js` 和 `explorationSession.js` 已在 2026-11-15 清理，详见 [Phase 2 审计](../TECHNICAL_DEBT_PHASE2_2026-11-15.md)。当前生成流程请参阅该报告及 2026-11-15 技术债审计。
+
 调查日期：2026-10-09（Asia/Singapore）。对象：`D:/dowload/spaceee1` 当前工作目录，**包含尚未提交的改动**，不是仅以 Git HEAD 为准。
+
+**实现状态更新：2026-10-18。** 首页生成 Prompt 通过纯 JavaScript Composer 确定性组合固定空间规则、用户空间描述和三个 Registry 材料块；服务端只接受 canonical Material ID。Prompt version 为 `v2`，开发环境可检查组成部分和最终 Prompt，生产响应不公开这些内容。本文其余未更新的 2026-10-09 调查记录仍是历史快照，不应覆盖本次更新及第 8.1、10 节列出的当前生成行为。
 
 ## 1. 范围、方法与结论
 
@@ -12,7 +16,7 @@
 - **评价/风险**：根据事实推导的维护或扩展问题，不代表已复现故障。
 - **未验证**：本次没有实机相机、真实生成、跨设备或部署测试，不能据此保证运行效果。
 
-**核心结论：当前是“Camera 驱动的三位置生成 Prototype”，并非“Material Library 和 Camera 共用 Selected Materials”的产品架构。** 当前主链路已经有真实实现：相机 → 三 ROI 分类 → Position Recognition → 冻结 Snapshot → 服务端重建 Prompt → Qwen 图像编辑 → 展示结果。但五材料 Registry 尚未接入这条链路；Library、保存、搜索、拖拽和真实 refinement 都未接入。
+**核心结论：当前已实现 Material Library/Camera 共用三位置选择，并支持材料驱动的空间生成与实时 refinement；相机识别、真实五材料识别模型和项目持久化仍有独立限制。** 生成主链路为：材料选择 → 冻结 Snapshot → 服务端读取 Registry 的材料属性与 `materialPrompt` → 叠加用户空间要求 → Qwen 图像编辑 → 展示结果。`libraryImagePrompt` 只用于材质纹理图工作流，不进入空间 Prompt。
 
 依据：[SpaceeHome.jsx](D:/dowload/spaceee1/components/SpaceeHome.jsx:14) 14–42 行；[materialViewModel.js](D:/dowload/spaceee1/features/materials/materialViewModel.js:1)；[promptGeneration.js](D:/dowload/spaceee1/features/exploration/promptGeneration.js:61)；[RefinementPreview.jsx](D:/dowload/spaceee1/app/refinement-preview/RefinementPreview.jsx:9)。
 
@@ -133,7 +137,11 @@ flowchart TD
 
 `SpaceeHome` 的 children 被 `WorkspaceShell` 放入 main。Camera/Composer 在非首页或生成时用 `hidden` 隐藏，没有因此卸载；`GenerationExperience` 仅在 generation 非 idle 时挂载；真实结果在图片加载及动画结束后由该组件替换输出。依据：[SpaceeHome.jsx](D:/dowload/spaceee1/components/SpaceeHome.jsx:62) 62–76 行、[WorkspaceShell.jsx](D:/dowload/spaceee1/components/workspace/WorkspaceShell.jsx:36) 36–58 行、[GenerationExperience.jsx](D:/dowload/spaceee1/components/GenerationExperience.jsx:24) 24–50 行。
 
-### 3.3 Refinement 分支（尚未和首页生成分支连接）
+### 3.3 Refinement 分支
+
+首页生成成功后复用同一 `GenerationExperience` 展示真实 refinement UI。对话输入通过现有 `/api/generate-space` 请求当前图片 URL 和用户修改要求；服务端校验 URL 为可信 DashScope OSS 地址，并将当前图片作为下一次图像编辑的输入，Prompt 要求保留同一空间与未指定修改的设计元素。每次用户修改只发起一次图像生成调用。
+
+独立的 `/refinement-preview` 仍是纯 mock 页面，不属于实际生成链路：
 
 ```mermaid
 flowchart TD
@@ -148,7 +156,7 @@ flowchart TD
     preview --> fullView["Radix Full-view Dialog"]
 ```
 
-依据：[RefinementExperience.jsx](D:/dowload/spaceee1/components/refinement/RefinementExperience.jsx:29) 29–42 行及 [RefinementPreview.jsx](D:/dowload/spaceee1/app/refinement-preview/RefinementPreview.jsx:20)。`CurrentContext` 不识别材料、`RefinementInput` 不调用生成 API；这一分支已经使用 props/callback 分离数据与 UI。
+依据：[LiveRefinementResult.jsx](D:/dowload/spaceee1/components/refinement/LiveRefinementResult.jsx:1)、[useSpaceGeneration.js](D:/dowload/spaceee1/features/exploration/useSpaceGeneration.js:1)、[RefinementPreview.jsx](D:/dowload/spaceee1/app/refinement-preview/RefinementPreview.jsx:20)。`RefinementPreview` 的回调仍仅显示 mock notice；首页 refinement 则接入真实生成 API。
 
 ### 3.4 职责偏重的位置
 
@@ -321,20 +329,24 @@ Recognition 的 Unknown 由最高概率低于 .75 决定，materialId 为 null�
 
 ### 8.1 Generate API
 
-`POST /api/generate-space` → request.json → prepareGenerationRequest → validateGenerationSnapshot → buildSpatialPrompt → generateQwenImage。验证恰好三个、positions/priorities=1/2/3、priority=position、ID 格式/长度/唯一性、captured 状态；复制认可字段，忽略客户端额外 prompt/profile 数据。生成失败返回分类后的安全错误。
+`POST /api/generate-space` → request.json → prepareGenerationRequest → validateGenerationSnapshot → buildSpatialPrompt → generateQwenImage。验证恰好三个、positions/priorities=1/2/3、priority=position、ID 格式/长度/唯一性、captured 状态及 canonical Registry 成员资格；复制认可字段，忽略客户端额外 prompt/profile 数据。生成失败返回分类后的安全错误。
 
-依据：[route.js](D:/dowload/spaceee1/app/api/generate-space/route.js:30)、[generationRequest.js](D:/dowload/spaceee1/features/exploration/generationRequest.js:22)。优点：最终 Prompt 由服务端重建，UI 无法靠传 prompt 字段直接覆盖；但“ID 格式合法”不等于“Registry 支持”。
+依据：[route.js](D:/dowload/spaceee1/app/api/generate-space/route.js:30)、[generationRequest.js](D:/dowload/spaceee1/features/exploration/generationRequest.js:22)。最终 Prompt 由服务端重建，UI 无法靠传 prompt 字段直接覆盖；未知 ID 在 Qwen 调用前拒绝。
 
-现有 Builder 从临时 resolver 的 `name/category/properties` 生成 Prompt，**不读取 getMaterialPrompt**。服务端 Qwen 从固定底稿生成图像编辑请求，不是只传文本的 image-plus。当前源码默认：
+`buildSpatialPrompt` 复用 `buildMaterialPromptBlock`、`buildUserDescriptionBlock` 和 `composeFinalPrompt`，按 Snapshot 顺序将真实 Registry `name/category/properties/materialPrompt`、可选用户描述、固定空间约束及输出约束合成为单条 Prompt（`SPATIAL_PROMPT_VERSION = "v2"`）。空描述继续使用既有当时的客厅默认行为。Builder 不读取 `libraryImagePrompt`、材料图片或客户端提供的 Prompt。用户输入限制 1000 字符；服务端也验证 refinement 图片来源。初次生成使用固定空间底图；refinement 使用当前生成图片作为图像编辑输入。两者都是一次 Qwen 图像编辑调用。
 
-- 模型 `qwen-image-edit-plus`，允许有限 image-edit family override。
+仅 `NODE_ENV=development` 的调试响应提供选中材料 ID、三个 Prompt Block、用户描述块、固定规则、最终 Prompt 和 Prompt Version；生产响应不包含完整 Prompt 或材料内部资料。
+
+当前源码配置：
+
+- 模型 `qwen-image-2.1-turbo`。
 - 输出 `1280*960`；底稿 1448×1086，4:3。
 - `prompt_extend: false`、`watermark: false`、`n:1`。
 - Provider fetch timeout 120 秒。
 
-依据：[qwenImageRequest.js](D:/dowload/spaceee1/lib/qwenImageRequest.js:3)、[spatialTemplate.js](D:/dowload/spaceee1/features/exploration/spatialTemplate.js:4)、[qwenImage.js](D:/dowload/spaceee1/lib/qwenImage.js:23)。这些是源码默认值；没有输出或披露本地 key/override 值，也没有声称本次真实生成使用哪个 override。早期讨论中的 image-plus/1664×928/prompt expansion enabled 不是当前源码配置。
+依据：[promptGeneration.js](D:/dowload/spaceee1/features/exploration/promptGeneration.js:61)、[generationRequest.js](D:/dowload/spaceee1/features/exploration/generationRequest.js:22)、[qwenImageRequest.js](D:/dowload/spaceee1/lib/qwenImageRequest.js:3)、[qwenImage.js](D:/dowload/spaceee1/lib/qwenImage.js:14)。
 
-API 成功响应 `{imageUrl, requestId, sessionId, prompt}`；没有 key/完整 Provider payload。[route.js](D:/dowload/spaceee1/app/api/generate-space/route.js:51)。固定底稿服务端读取/验证 PNG，并通过 next.config file tracing 纳入生成 API 部署文件。[spaceBaseImage.js](D:/dowload/spaceee1/lib/spaceBaseImage.js:7)、[next.config.mjs](D:/dowload/spaceee1/next.config.mjs:4)。
+API 成功响应包含 `{imageUrl, requestId, sessionId}`；开发环境另有仅供调试的 `debug` 对象，生产环境不回传 Prompt。[route.js](D:/dowload/spaceee1/app/api/generate-space/route.js:51)、[generationResponse.js](D:/dowload/spaceee1/features/exploration/generationResponse.js:1)。固定底稿服务端读取/验证 PNG，并通过 next.config file tracing 纳入生成 API 部署文件。[spaceBaseImage.js](D:/dowload/spaceee1/lib/spaceBaseImage.js:7)、[next.config.mjs](D:/dowload/spaceee1/next.config.mjs:4)。
 
 ### 8.2 Download API
 
@@ -392,23 +404,23 @@ API 成功响应 `{imageUrl, requestId, sessionId, prompt}`；没有 key/完整 
 |---|---|---|
 | Desktop 折叠 Sidebar、mobile drawer | 已实现 | WorkspaceShell；开合不持久化 |
 | Guest account | UI 占位 | SidebarAccount 15 行明确 sign-in not connected |
-| Material Library 列表/搜索/已保存材料/拖拽 | 尚未开发 | SpaceeHome Materials placeholder；无相关数据流 |
+| Material Library 列表/搜索/已保存材料/拖拽 | 已实现 | Library 当前和三位置选择共用状态；材料来源保留在 selection |
 | Camera permissions/preview/cleanup | 已实现 | Camera 38–99 |
 | TM 三 ROI 测试模型 | 已接入 | hook/loop/adapter；metadata 仍三测试类 |
 | 五种真实材料识别 | 尚未接入 | 当前 metadata 不含这五类 |
 | 三个当前材料显示槽位 | 已实现 | Live State 派生；不是独立 Selected Materials store |
-| Library+Camera 共用选择/替换/锁定规则 | 尚未开发 | 首页 camera-only gate，无 Library handlers |
-| 五材料 Registry | 数据框架已实现 | 只身份确认；属性空、业务没有消费 |
-| Registry→Material Prompts→生成 | 尚未接入 | Builder 使用临时 resolver |
+| Library+Camera 共用选择/替换/锁定规则 | 已实现 | SpaceeHome 调用材料选择与 Snapshot 流程 |
+| Material Registry | 已接入 | Registry 保存材料身份、物理/视觉属性及用途资料；未核实的属性继续明确标记 |
+| Registry→Material/Spatial Prompts→生成 | 已实现 | 服务端 Builder 使用 materialPrompt 与属性，不读取 libraryImagePrompt |
 | Unknown/重复位置禁用 Discover | 已实现 | positionRecognition；unsupported 未独立建模 |
 | Immutable Snapshot | 已实现 | freeze；主 retry 复用 |
 | 服务端 Prompt 重建、固定底稿/Qwen 编辑 | 已实现 | generationRequest、qwenImage、spaceBaseImage |
-| 首页自然语言影响生成 | 未接入 | description 本地 draft only |
+| 首页自然语言影响生成 | 已实现 | 用户要求经服务端校验后加入 Spatial Prompt |
 | 生成中/失败/成功、真图模糊到清晰 | 已实现 | hook + GenerationExperience；文案变化不是服务端进度 |
 | 结果下载/全屏/同 Snapshot 再生成 | 已实现 | GeneratedSpaceResult + download API |
 | AI 生成的标题/解释文本 | 没有生成链路 | interpretation 支持只是可选 props；默认前端文本 |
-| Refine 对话、版本记录、附件 | UI Prototype | callbacks 仅 notice，版本和时间 mock |
-| 首页真实 result 接 refinement | 尚未接入 | 首页只渲染 GenerationExperience/GeneratedSpaceResult |
+| Refine 对话、版本记录、附件 | 部分实现 | 对话可触发同空间生成并递增版本；附件与持久化历史仍是 UI 占位 |
+| 首页真实 result 接 refinement | 已实现 | 当前生成图作为下一次 Qwen 编辑的输入 |
 | 保存材料/项目/图片、历史、Supabase | 尚未开发 | 空 sections、无持久化服务；图片临时 URL |
 
 各项证据对应第 3–8 节文件/行号；静态参考图中的材料、Version 和时间不能用来证明保存、训练、生成或版本管理已存在。

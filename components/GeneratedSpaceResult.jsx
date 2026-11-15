@@ -1,27 +1,29 @@
 'use client';
 
-/* Temporary generated URLs are displayed directly, not persisted. */
+
 /* eslint-disable @next/next/no-img-element */
+import { Maximize, Download, RefreshCw, X, ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { resolveTemporaryMaterialInformation } from '@/features/materials/temporaryMaterialInformation';
 import styles from './GeneratedSpaceResult.module.css';
 
 function ResultIcon({type}) {
-  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {type === 'expand' ? <><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></> : type === 'download' ? <><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></> : <><path d="M20 7v5h-5M4 17v-5h5" /><path d="M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 17.9 17" /></>}
-  </svg>;
+  const Component={expand:Maximize,download:Download,regenerate:RefreshCw}[type];
+  return <Component size={18} strokeWidth={1.75} aria-hidden="true"/>;
 }
 
 export default function GeneratedSpaceResult({generation,headingClassName,onRegenerate,onExplore,onImageError}) {
+  const t = useTranslations('preview');
   const headingRef = useRef(null);
   const dialogRef = useRef(null);
   const downloadRef = useRef(null);
   const [downloading,setDownloading] = useState(false);
   const [downloadError,setDownloadError] = useState(null);
-  const names = generation.snapshot.materials.map(material => resolveTemporaryMaterialInformation(material.materialId).name);
-  const title = generation.interpretation?.title?.trim() || 'Your space, reimagined.';
-  const description = generation.interpretation?.description?.trim() || `A spatial interpretation of ${names.slice(0,-1).join(', ')} and ${names.at(-1)}, explored within the same base space.`;
-  const imageAlt = generation.motionPreview ? 'Motion test graphic, not an AI-generated space' : 'Generated spatial image based on the captured material combination';
+  const names = generation.snapshot.materials.map(material => resolveTemporaryMaterialInformation(material.materialId)?.name || material.materialId);
+  const title = generation.interpretation?.title?.trim() || t('defaultTitle');
+  const description = generation.interpretation?.description?.trim() || t('description',{materials:`${names.slice(0,-1).join(', ')} and ${names.at(-1)}`});
+  const imageAlt = generation.motionPreview ? t('motionAlt') : t('imageAlt');
 
   useEffect(() => {headingRef.current?.focus({preventScroll:true}); return () => downloadRef.current?.abort();}, []);
 
@@ -36,7 +38,7 @@ export default function GeneratedSpaceResult({generation,headingClassName,onRege
       const response = generation.motionPreview && generation.imageUrl === '/figma/generation-material-slots.svg'
         ? await fetch(generation.imageUrl,{signal:controller.signal})
         : await fetch('/api/download-space',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({imageUrl:generation.imageUrl}),signal:controller.signal});
-      if (!response.ok) throw new Error('The image could not be downloaded. Its temporary link may have expired.');
+      if (!response.ok) throw new Error(t('downloadError'));
       const blob = await response.blob();
       const blobUrl = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -47,35 +49,35 @@ export default function GeneratedSpaceResult({generation,headingClassName,onRege
       link.remove();
       setTimeout(() => URL.revokeObjectURL(blobUrl),1000);
     } catch (error) {
-      if (error.name !== 'AbortError') setDownloadError(error.message || 'Download failed. Please try again.');
+      if (error.name !== 'AbortError') setDownloadError(error.message || t('downloadFailed'));
     } finally {
       if (downloadRef.current === controller) {downloadRef.current = null; setDownloading(false);}
     }
   }
 
-  return <section className={styles.resultLayout} aria-label="Generated space result">
+  return <section className={styles.resultLayout} aria-label={t('resultLabel')}>
     <aside className={styles.sidebar}>
       <div className={styles.interpretation}>
-        <span className={styles.eyebrow}>{generation.motionPreview || generation.layoutPreview ? 'DESIGN PREVIEW' : 'AI INTERPRETATION'}</span>
+        <span className={styles.eyebrow}>{generation.motionPreview || generation.layoutPreview ? t('design') : t('interpretation')}</span>
         <h1 ref={headingRef} tabIndex={-1} className={headingClassName}>{title}</h1>
         <p>{description}</p>
       </div>
       <div className={styles.bottomActions}>
-        <button className={styles.generateAgain} onClick={onRegenerate}><ResultIcon type="regenerate" />Generate again</button>
-        <button className={styles.explore} onClick={onExplore}>Explore new materials <span aria-hidden="true">→</span></button>
+        <button className={styles.generateAgain} onClick={onRegenerate}><ResultIcon type="regenerate" />{t('generateAgain')}</button>
+        <button className={styles.explore} onClick={onExplore}>{t('exploreMaterials')} <ArrowRight size={18} aria-hidden="true"/></button>
       </div>
     </aside>
     <div className={styles.imageStage}>
       {!generation.layoutPreview && <img className={styles.spaceImage} src={generation.imageUrl} alt={imageAlt} onError={onImageError} />}
       <div className={styles.imageActions}>
-        <button disabled={generation.layoutPreview} onClick={() => dialogRef.current?.showModal()}><ResultIcon type="expand" />Full view</button>
-        <button onClick={downloadImage} disabled={downloading || generation.layoutPreview}><ResultIcon type="download" />{downloading ? 'Downloading…' : 'Download'}</button>
+        <button disabled={generation.layoutPreview} onClick={() => dialogRef.current?.showModal()}><ResultIcon type="expand" />{t('fullView')}</button>
+        <button onClick={downloadImage} disabled={downloading || generation.layoutPreview}><ResultIcon type="download" />{downloading ? t('downloading') : t('download')}</button>
       </div>
-      {generation.motionPreview && <span className={styles.previewLabel}>TEST GRAPHIC · NOT AI RESULT</span>}
-      {generation.layoutPreview && <span className={styles.previewLabel}>IMAGE AREA · DESIGN PREVIEW ONLY</span>}
+      {generation.motionPreview && <span className={styles.previewLabel}>{t('motionLabel')}</span>}
+      {generation.layoutPreview && <span className={styles.previewLabel}>{t('layoutLabel')}</span>}
       {downloadError && <p className={styles.downloadError} role="alert">{downloadError}</p>}
     </div>
-    {!generation.layoutPreview && <dialog ref={dialogRef} className={styles.imageDialog} aria-label="Generated space full view"><button className={styles.closeDialog} onClick={() => dialogRef.current?.close()} autoFocus>Close <span aria-hidden="true">×</span></button><img src={generation.imageUrl} alt={imageAlt} /><p>{names.join(' · ')}</p></dialog>}
-    <span className={styles.srOnly} role="status">{generation.layoutPreview ? 'Result layout preview. No image has been generated.' : 'Your space is ready.'}</span>
+    {!generation.layoutPreview && <dialog ref={dialogRef} className={styles.imageDialog} aria-label={t('resultFullView')}><button className={styles.closeDialog} onClick={() => dialogRef.current?.close()} autoFocus>{t('close')} <X size={18} aria-hidden="true"/></button><img src={generation.imageUrl} alt={imageAlt} /><p>{names.join(' · ')}</p></dialog>}
+    <span className={styles.srOnly} role="status">{generation.layoutPreview ? t('layoutReady') : t('resultReady')}</span>
   </section>;
 }

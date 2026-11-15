@@ -12,11 +12,14 @@
 .preview { padding: 12px; display: flex; flex-direction: column; }
 .imageStage { position: relative; overflow: hidden; aspect-ratio: 908/674; border-radius: 12px; background: #f0efed; }
 .generatingStage { background: linear-gradient(105deg,#efeeec 25%,#f8f7f5 42%,#efeeec 60%); background-size: 240% 100%; animation: generating-surface 2.2s ease-in-out infinite; }
-.generatingMessage,.errorMessage { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 12px; color: #6f7484; font-size: 13px; }
+.generatingMessage,.errorMessage { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 18px; color: #6f7484; font-size: 13px; text-align: center; }
+.generatingMessage > span:last-of-type,.errorMessage p { max-width: min(48ch,100%); overflow-wrap: anywhere; }
 .generatingMark { display: flex; gap: 6px; }
 .generatingMark i { width: 7px; height: 7px; border-radius: 999px; background: #34363f; animation: generating-dot 1.2s ease-in-out infinite; }
 .generatingMark i:nth-child(2) { animation-delay: .16s; }
 .generatingMark i:nth-child(3) { animation-delay: .32s; }
+.secondaryAction { margin-top: 4px; padding: 7px 11px; border: 1px solid #d9ddd6; border-radius: 10px; background: transparent; color: #555f55; font-size: 12px; }
+.secondaryAction:hover { background: #f7f8f5; }
 .errorMessage { padding: 24px; text-align: center; }
 .errorMessage button { border-radius: 999px; background: #34363f; color: white; padding: 9px 16px; }
 .image { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
@@ -37,7 +40,8 @@
 @media (prefers-reduced-motion: reduce) { .topGenerating span,.generatingMark i,.generatingStage { animation: none; } }
 @container refinement (min-width: 1000px) {
   .layout { grid-template-columns: minmax(0,1.5fr) minmax(390px,1fr); height: clamp(420px,calc(100svh - 180px),540px); }
-  .preview,.conversation { min-height: 0; }
+  .preview { min-height: 0; }
+  .conversation { align-self: start; height: max-content; }
   .imageStage { flex: 1; min-height: 0; aspect-ratio: auto; }
   .contextArea { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 }

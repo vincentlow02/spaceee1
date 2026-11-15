@@ -1,0 +1,347 @@
+{
+  "source": "app/api/generate-space/route.js:POST",
+  "selectedMaterialIds": [
+    "jute",
+    "oak-knotty-e190",
+    "wool-felt-01"
+  ],
+  "userDescribe": "coffee shop",
+  "mockBoundaries": [
+    "authentication",
+    "quota RPC",
+    "planner model reply",
+    "image provider I/O"
+  ],
+  "calls": {
+    "auth": 1,
+    "quota": 1,
+    "plannerModel": 1,
+    "image": 1,
+    "network": 0
+  },
+  "shadowOff": {
+    "calls": {
+      "auth": 1,
+      "quota": 1,
+      "plannerModel": 1,
+      "image": 1,
+      "network": 0
+    },
+    "comparisons": 0
+  },
+  "identicalLegacyResponse": true,
+  "identicalImagePayload": true,
+  "legacyPromptLength": 6162,
+  "v2PromptLength": 6590,
+  "readiness": [
+    {
+      "materialId": "jute",
+      "profileVersion": "2.0.0",
+      "visualProfileReadiness": "sufficient_for_concept_review",
+      "physicalApplicationApproval": "not_approved",
+      "originalGenerationReady": false,
+      "assessmentOnly": true,
+      "variantId": null,
+      "application": "a small, non-load-bearing interior surface detail",
+      "missingVisualFields": [],
+      "evidence": [
+        {
+          "field": "Color",
+          "text": "very dark charcoal / near-black",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Tone variation",
+          "text": "subtle darker gaps between threads; tiny strand-to-strand gray variations",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Texture",
+          "text": "visible repeating coarse interlaced woven grid, with distinct horizontal/vertical thread bundles and small dark interstices",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Finish",
+          "text": "predominantly matte; no strong specular shine observed",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Reflection",
+          "text": "appears low under this photograph; not measured",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Texture scale",
+          "text": "Coarse visible crossing thread bundles; no ruler",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Distinctive features",
+          "text": "slight irregularity and loose fibers at cut edges; matte fibrous relief, not smooth flat black",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        }
+      ],
+      "applicationReviewRequirements": [
+        "Confirm exact product/sample match and installation suitability before approving an application."
+      ]
+    },
+    {
+      "materialId": "oak-knotty-e190",
+      "profileVersion": "2.0.0",
+      "visualProfileReadiness": "sufficient_for_concept_review",
+      "physicalApplicationApproval": "not_approved",
+      "originalGenerationReady": false,
+      "assessmentOnly": true,
+      "variantId": null,
+      "application": "flooring",
+      "missingVisualFields": [],
+      "evidence": [
+        {
+          "field": "Color",
+          "text": "muted light-to-medium warm tan oak-brown with slightly gray/neutral cast in supplied photo",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Tone variation",
+          "text": "subtle lighter warm beige wood bands and narrow darker brown grain lines; some irregular darker patches",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Texture",
+          "text": "fine-to-moderate, closely spaced, mostly horizontal continuous linear wood grain across the sample with natural undulations; sparse small irregular darker features",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Finish",
+          "text": "visually low sheen or satin; no strong mirror-like highlight in the photograph (finish type unconfirmed)",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Reflection",
+          "text": "diffuse to low-sheen in this photo; not measured",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Texture scale",
+          "text": "Fine-to-moderate closely spaced grain; no ruler",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Distinctive features",
+          "text": "gentle long wavy grain variation and small irregular darker patches; natural variation rather than uniform digitally repeated wood pattern",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        }
+      ],
+      "applicationReviewRequirements": [
+        "Confirm exact product/sample match and installation suitability before approving an application."
+      ]
+    },
+    {
+      "materialId": "wool-felt-01",
+      "profileVersion": "2.0.0",
+      "visualProfileReadiness": "sufficient_for_concept_review",
+      "physicalApplicationApproval": "not_approved",
+      "originalGenerationReady": false,
+      "assessmentOnly": true,
+      "variantId": null,
+      "application": "soft furniture detail",
+      "missingVisualFields": [],
+      "evidence": [
+        {
+          "field": "Color",
+          "text": "warm off-white / soft ivory, slightly cream-tinted in this photo",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1",
+            "sample-photo-2"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Tone variation",
+          "text": "subtle shadowing and gentle fiber tone variation; no strong printed pattern",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1",
+            "sample-photo-2"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Texture",
+          "text": "fine, dense, nonwoven felted surface, nearly uniform from distance with short soft fiber fuzz and blurred fibrous edges",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1",
+            "sample-photo-2"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Finish",
+          "text": "matte, soft diffuse appearance; no glossy highlights observed",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1",
+            "sample-photo-2"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Reflection",
+          "text": "appears diffuse, low specular; not measured",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1",
+            "sample-photo-2"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Texture scale",
+          "text": "Fine dense short fibers; no ruler",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1",
+            "sample-photo-2"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        },
+        {
+          "field": "Distinctive features",
+          "text": "soft, low-contrast fiber detail and slightly fuzzy edges; no prominent stripes, grain or artificial geometric motif",
+          "evidence": "photo_observation",
+          "sourceIds": [
+            "sample-photo-1",
+            "sample-photo-2"
+          ],
+          "verificationStatus": "observed_uncalibrated"
+        }
+      ],
+      "applicationReviewRequirements": [
+        "Confirm exact product/sample match and installation suitability before approving an application.",
+        "Appearance does not establish acoustic or fire performance."
+      ]
+    }
+  ],
+  "compilerDiagnostics": [
+    {
+      "code": "PROFILE_NOT_GENERATION_READY",
+      "materialId": "jute",
+      "details": null
+    },
+    {
+      "code": "PROFILE_NOT_GENERATION_READY",
+      "materialId": "oak-knotty-e190",
+      "details": null
+    },
+    {
+      "code": "PROFILE_NOT_GENERATION_READY",
+      "materialId": "wool-felt-01",
+      "details": null
+    },
+    {
+      "code": "NEEDS_APPLICATION_REVIEW",
+      "materialId": "jute",
+      "details": "a small, non-load-bearing interior surface detail"
+    },
+    {
+      "code": "NEEDS_APPLICATION_REVIEW",
+      "materialId": "oak-knotty-e190",
+      "details": "flooring"
+    },
+    {
+      "code": "NEEDS_APPLICATION_REVIEW",
+      "materialId": "wool-felt-01",
+      "details": "soft furniture detail"
+    }
+  ],
+  "mapping": [
+    {
+      "materialId": "jute",
+      "name": "Jute",
+      "application": "a small, non-load-bearing interior surface detail",
+      "location": "the framed woven wall insert beside the coffee counter",
+      "visibility": "clearly_visible",
+      "applicationStatus": "needs_application_review",
+      "matchesProductionPlan": true
+    },
+    {
+      "materialId": "oak-knotty-e190",
+      "name": "Oak Knotty E190",
+      "application": "flooring",
+      "location": "the open floor between the counter and seating",
+      "visibility": "prominent",
+      "applicationStatus": "needs_application_review",
+      "matchesProductionPlan": true
+    },
+    {
+      "materialId": "wool-felt-01",
+      "name": "Wool Felt",
+      "application": "soft furniture detail",
+      "location": "the felt face of the seating-back panel in the foreground",
+      "visibility": "clearly_visible",
+      "applicationStatus": "needs_application_review",
+      "matchesProductionPlan": true
+    }
+  ],
+  "internalMarkerLeaks": false,
+  "paidCalls": 0,
+  "liveModeEnabled": false
+}

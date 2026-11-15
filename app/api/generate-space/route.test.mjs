@@ -202,7 +202,6 @@ test('inline route validates, authenticates and calls the deterministic fake pro
   assert.equal(inlineJobs.get(id).status,'saved');
   assert.equal(imageCalls,1);
 });
-
 test('inline route rejects invalid and oversized request bodies before provider work',async()=>{
 
   imageCalls=0;
@@ -358,5 +357,3 @@ test('inline provider timeout is durably marked needs_review and never retried',
   assert.equal(duplicate.status,202);
   assert.equal(imageCalls,1);
 });
-
-\r\n

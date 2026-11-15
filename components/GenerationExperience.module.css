@@ -8,7 +8,7 @@
 .expand { position: absolute; bottom: 18px; right: 18px; z-index: 3; border: 1px solid #ffffff80; border-radius: 99px; padding: 10px 16px; background: #fffffff0; color: #283142; font-size: 12px; cursor: pointer; }
 .expand span { margin-left: 10px; }
 .imageDialog { width: min(1280px,96vw); max-width: 96vw; max-height: 94svh; border: 0; border-radius: 20px; padding: 52px 18px 16px; margin: auto; background: #faf9f6; color: #283142; }
-.imageDialog::backdrop { background: #1a202bcc; backdrop-filter: blur(5px); }
+.imageDialog::backdrop { background: #27231fcc; }
 .imageDialog img { display: block; width: 100%; max-height: calc(94svh - 108px); object-fit: contain; border-radius: 12px; }
 .imageDialog p { text-align: center; font-size: 12px; margin: 16px 0 0; }
 .closeDialog { position: absolute; top: 12px; right: 18px; border: 0; background: transparent; cursor: pointer; color: #283142; padding: 8px; }

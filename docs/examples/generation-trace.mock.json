@@ -1,0 +1,717 @@
+[
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000001",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.000Z",
+    "scope": "frontend",
+    "stage": "selection",
+    "event_type": "selection.captured",
+    "status": "completed",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {
+      "material_count": 3,
+      "version": 1
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000002",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.001Z",
+    "scope": "frontend",
+    "stage": "authentication",
+    "event_type": "authentication.client_session",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000003",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.002Z",
+    "scope": "frontend",
+    "stage": "authentication",
+    "event_type": "authentication.client_session",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000004",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.003Z",
+    "scope": "frontend",
+    "stage": "request",
+    "event_type": "request.fetch",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000005",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.004Z",
+    "scope": "backend",
+    "stage": "generation",
+    "event_type": "generation.api",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000006",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.005Z",
+    "scope": "backend",
+    "stage": "request",
+    "event_type": "request.validate",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000007",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.006Z",
+    "scope": "backend",
+    "stage": "request",
+    "event_type": "request.validate",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "material_count": 3,
+      "refinement": false
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000008",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.007Z",
+    "scope": "backend",
+    "stage": "authentication",
+    "event_type": "authentication.verify",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000009",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.008Z",
+    "scope": "backend",
+    "stage": "authentication",
+    "event_type": "authentication.verify",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000010",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.009Z",
+    "scope": "backend",
+    "stage": "quota",
+    "event_type": "quota.claim",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000011",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.010Z",
+    "scope": "backend",
+    "stage": "quota",
+    "event_type": "quota.claim",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "quota_claimed": true
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000012",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.011Z",
+    "scope": "backend",
+    "stage": "planning",
+    "event_type": "planning.resolve",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000013",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.012Z",
+    "scope": "backend",
+    "stage": "planning_model",
+    "event_type": "planning_model.run",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {
+      "provider": "qwen",
+      "model": "qwen-turbo",
+      "request_count": 1
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000014",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.013Z",
+    "scope": "backend",
+    "stage": "planning_model",
+    "event_type": "planning_model.run",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "provider": "qwen",
+      "model": "qwen-turbo",
+      "http_status": 200,
+      "provider_request_id": "text-req-01",
+      "input_tokens": 450,
+      "output_tokens": 320,
+      "usage_status": "reported",
+      "result_state": "parsed"
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000015",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.014Z",
+    "scope": "backend",
+    "stage": "planning_fallback",
+    "event_type": "planning_fallback.run",
+    "status": "skipped",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {
+      "skip_reason": "valid_ai_plan"
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000016",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.015Z",
+    "scope": "backend",
+    "stage": "planning",
+    "event_type": "planning.resolve",
+    "status": "completed",
+    "duration_ms": 4,
+    "error_code": null,
+    "metadata": {
+      "planner_source": "ai"
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000017",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.016Z",
+    "scope": "backend",
+    "stage": "prompt",
+    "event_type": "prompt.compile",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000018",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.017Z",
+    "scope": "backend",
+    "stage": "prompt",
+    "event_type": "prompt.compile",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "prompt_length": 2750
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000019",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.018Z",
+    "scope": "backend",
+    "stage": "image",
+    "event_type": "image.generate",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000020",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.019Z",
+    "scope": "backend",
+    "stage": "image",
+    "event_type": "image.provider",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {
+      "provider": "qwen",
+      "model": "qwen-image-2.1-turbo",
+      "request_count": 1,
+      "requested_size": "1280x960"
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000021",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.020Z",
+    "scope": "backend",
+    "stage": "image",
+    "event_type": "image.provider",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "provider": "qwen",
+      "model": "qwen-image-2.1-turbo",
+      "http_status": 200,
+      "provider_request_id": "image-req-01",
+      "image_count": 1,
+      "usage_status": "unknown"
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000022",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.021Z",
+    "scope": "backend",
+    "stage": "image",
+    "event_type": "image.generate",
+    "status": "completed",
+    "duration_ms": 3,
+    "error_code": null,
+    "metadata": {
+      "provider_request_id": "image-req-01"
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000023",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.022Z",
+    "scope": "backend",
+    "stage": "generation",
+    "event_type": "generation.api",
+    "status": "completed",
+    "duration_ms": 18,
+    "error_code": null,
+    "metadata": {
+      "result_state": "provider_image_ready"
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000024",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.023Z",
+    "scope": "backend",
+    "stage": "response",
+    "event_type": "response.sent",
+    "status": "completed",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {
+      "response_status": 200
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000025",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.024Z",
+    "scope": "frontend",
+    "stage": "request",
+    "event_type": "request.fetch",
+    "status": "completed",
+    "duration_ms": 21,
+    "error_code": null,
+    "metadata": {
+      "http_status": 200,
+      "provider_request_id": "image-req-01"
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000026",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.025Z",
+    "scope": "frontend",
+    "stage": "frontend_result",
+    "event_type": "frontend_result.state",
+    "status": "completed",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {
+      "result_state": "ready",
+      "version": 1
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000027",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.026Z",
+    "scope": "frontend",
+    "stage": "frontend_result",
+    "event_type": "frontend_result.image_load",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000028",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.027Z",
+    "scope": "frontend",
+    "stage": "frontend_result",
+    "event_type": "frontend_result.image_load",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000029",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.028Z",
+    "scope": "frontend",
+    "stage": "persistence",
+    "event_type": "persistence.flow",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000030",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.029Z",
+    "scope": "frontend",
+    "stage": "image_download",
+    "event_type": "image_download.fetch",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "attempt_id": null,
+    "scope": "backend",
+    "stage": "image_download",
+    "event_type": "image_download.server",
+    "error_code": null,
+    "status": "started",
+    "duration_ms": null,
+    "metadata": {},
+    "event_id": "00000000-0000-4000-8000-000000000031",
+    "timestamp": "2026-10-26T08:00:00.030Z"
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "attempt_id": null,
+    "scope": "backend",
+    "stage": "image_download",
+    "event_type": "image_download.server",
+    "error_code": null,
+    "status": "completed",
+    "duration_ms": 1,
+    "metadata": {
+      "http_status": 200
+    },
+    "event_id": "00000000-0000-4000-8000-000000000032",
+    "timestamp": "2026-10-26T08:00:00.031Z"
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000033",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.032Z",
+    "scope": "frontend",
+    "stage": "image_download",
+    "event_type": "image_download.fetch",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "image_bytes": 845321
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000034",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.033Z",
+    "scope": "frontend",
+    "stage": "indexeddb",
+    "event_type": "indexeddb.save",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000035",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.034Z",
+    "scope": "frontend",
+    "stage": "indexeddb",
+    "event_type": "indexeddb.save",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000036",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.035Z",
+    "scope": "frontend",
+    "stage": "supabase_preflight",
+    "event_type": "supabase_preflight.request",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000037",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.036Z",
+    "scope": "frontend",
+    "stage": "supabase_preflight",
+    "event_type": "supabase_preflight.request",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000038",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.037Z",
+    "scope": "backend",
+    "stage": "supabase_preflight",
+    "event_type": "supabase_preflight.server",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000039",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.038Z",
+    "scope": "backend",
+    "stage": "supabase_preflight",
+    "event_type": "supabase_preflight.server",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "http_status": 200
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000040",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.039Z",
+    "scope": "frontend",
+    "stage": "storage_upload",
+    "event_type": "storage_upload.put",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000041",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.040Z",
+    "scope": "frontend",
+    "stage": "storage_upload",
+    "event_type": "storage_upload.put",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "image_bytes": 845321
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000042",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.041Z",
+    "scope": "frontend",
+    "stage": "supabase_finalize",
+    "event_type": "supabase_finalize.request",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000043",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.042Z",
+    "scope": "frontend",
+    "stage": "supabase_finalize",
+    "event_type": "supabase_finalize.request",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000044",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.043Z",
+    "scope": "backend",
+    "stage": "supabase_finalize",
+    "event_type": "supabase_finalize.server",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000045",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.044Z",
+    "scope": "backend",
+    "stage": "supabase_finalize",
+    "event_type": "supabase_finalize.server",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {
+      "http_status": 200
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000046",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.045Z",
+    "scope": "frontend",
+    "stage": "indexeddb",
+    "event_type": "indexeddb.mark_cloud",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000047",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.046Z",
+    "scope": "frontend",
+    "stage": "indexeddb",
+    "event_type": "indexeddb.mark_cloud",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000048",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.047Z",
+    "scope": "frontend",
+    "stage": "persistence",
+    "event_type": "persistence.flow",
+    "status": "completed",
+    "duration_ms": 17,
+    "error_code": null,
+    "metadata": {
+      "local_saved": true,
+      "cloud_saved": true
+    }
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000049",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.048Z",
+    "scope": "frontend",
+    "stage": "history_refresh",
+    "event_type": "history_refresh.list",
+    "status": "started",
+    "duration_ms": null,
+    "error_code": null,
+    "metadata": {}
+  },
+  {
+    "generation_id": "11111111-1111-4111-8111-111111111111",
+    "event_id": "00000000-0000-4000-8000-000000000050",
+    "attempt_id": null,
+    "timestamp": "2026-10-26T08:00:00.049Z",
+    "scope": "frontend",
+    "stage": "history_refresh",
+    "event_type": "history_refresh.list",
+    "status": "completed",
+    "duration_ms": 1,
+    "error_code": null,
+    "metadata": {}
+  }
+]

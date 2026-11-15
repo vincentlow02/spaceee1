@@ -19,13 +19,25 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { captureAppFailure } from '@/lib/monitoring/captureAppFailure';
+
+const expectedCameraErrors=new Set([
+  'AbortError',
+  'NotAllowedError',
+  'NotFoundError',
+  'OverconstrainedError',
+  'SecurityError',
+]);
 
 export default function Camera({ onVideoReady, onError, onStatusChange, videoClassName = '' }) {
+  const t = useTranslations('camera');
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const onVideoReadyRef = useRef(onVideoReady);
   const onErrorRef = useRef(onError);
   const onStatusChangeRef = useRef(onStatusChange);
+  const translationsRef = useRef(t);
   const [status, setStatus] = useState('idle'); // 'idle' | 'requesting' | 'active' | 'error'
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -33,7 +45,8 @@ export default function Camera({ onVideoReady, onError, onStatusChange, videoCla
     onVideoReadyRef.current = onVideoReady;
     onErrorRef.current = onError;
     onStatusChangeRef.current = onStatusChange;
-  }, [onVideoReady, onError, onStatusChange]);
+    translationsRef.current = t;
+  }, [onVideoReady, onError, onStatusChange,t]);
 
   useEffect(() => {
     let cancelled = false;
@@ -65,6 +78,7 @@ export default function Camera({ onVideoReady, onError, onStatusChange, videoCla
         });
 
         await video.play();
+        if (cancelled) return;
         setStatus('active');
         onStatusChangeRef.current?.('active');
 
@@ -73,11 +87,14 @@ export default function Camera({ onVideoReady, onError, onStatusChange, videoCla
         }
       } catch (err) {
         if (cancelled) return;
+        if (!expectedCameraErrors.has(err?.name)) {
+          captureAppFailure(err,{area:'camera',operation:'camera_start'});
+        }
 
         const msg =
           err.name === 'NotAllowedError'
-            ? 'Camera permission denied. Please allow camera access and reload.'
-            : `Camera error: ${err.message}`;
+            ? translationsRef.current('permissionDenied')
+            : translationsRef.current('error',{message:err.message});
 
         setStatus('error');
         setErrorMessage(msg);
@@ -101,7 +118,7 @@ export default function Camera({ onVideoReady, onError, onStatusChange, videoCla
   return (
     <div className="camera-wrapper">
       {status === 'requesting' && (
-        <p className="camera-status">Requesting camera permission…</p>
+        <p className="camera-status">{t('requesting')}</p>
       )}
 
       {status === 'error' && (

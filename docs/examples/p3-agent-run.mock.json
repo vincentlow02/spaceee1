@@ -1,0 +1,702 @@
+{
+  "mode": "mock-only",
+  "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+  "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+  "status": "completed",
+  "source": "agent",
+  "model_calls": 4,
+  "tool_calls": 3,
+  "repair_count": 0,
+  "conversation": [
+    {
+      "role": "user",
+      "content": "A quiet reading room with all three textures visible."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "name": "get_material_context",
+          "args": {},
+          "id": "demo-materials",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "demo-materials",
+      "result": {
+        "status": "ok",
+        "materials": [
+          {
+            "position": 1,
+            "materialId": "natural-rubber-01",
+            "profile": {
+              "id": "natural-rubber-01",
+              "name": "Natural Rubber",
+              "category": "Rubber",
+              "dataStatus": "user-provided-reference",
+              "visualCharacteristics": [
+                "Natural Rubber",
+                "Subtle rubber grain",
+                "Follow reference photo",
+                "Flexible, highly elastic elastomer sheet",
+                "Matte / Fine-grain",
+                "Subtle rubber grain",
+                "Matte / low-sheen; low reflectivity; non-metallic; relatively high roughness",
+                "Opaque"
+              ],
+              "physicalProperties": [
+                "Natural Rubber",
+                "Flexible, highly elastic elastomer sheet"
+              ],
+              "possibleApplications": [
+                "floor inset",
+                "protective cladding",
+                "functional furniture detail"
+              ],
+              "unsuitableApplications": [
+                "major unsupported load-bearing structure"
+              ],
+              "materialGuidance": "Dense, flexible natural-rubber sheet with the supplied reference color, subtle fine-grain texture, opaque matte-to-low-sheen surface, soft diffuse light response, and very limited specular reflection. Its resilient, non-metallic surface suits floor insets, protective cladding, or functional furniture details; it is not glossy plastic or translucent silicone."
+            },
+            "applicationRule": {
+              "mode": "registry-allowlist",
+              "allowedApplications": [
+                "floor inset",
+                "protective cladding",
+                "functional furniture detail"
+              ],
+              "unsuitableApplications": [
+                "major unsupported load-bearing structure"
+              ]
+            }
+          },
+          {
+            "position": 2,
+            "materialId": "bamboo-slat-01",
+            "profile": {
+              "id": "bamboo-slat-01",
+              "name": "Bamboo",
+              "category": "Natural",
+              "dataStatus": "user-provided-reference",
+              "visualCharacteristics": [
+                "Bamboo slat surface",
+                "Narrow bamboo slats with subtle natural grain and node variation",
+                "Follow the supplied reference photo; light beige to pale yellow bamboo tone",
+                "Narrow bamboo strips or rods assembled vertically side by side",
+                "Smooth natural bamboo",
+                "Vertical linear repetition with slight tonal and node variation",
+                "Matte / low sheen; low reflectivity; non-metallic",
+                "Opaque"
+              ],
+              "physicalProperties": [
+                "Bamboo slat surface",
+                "Narrow bamboo strips or rods assembled vertically side by side"
+              ],
+              "possibleApplications": [
+                "screen",
+                "cabinetry",
+                "furniture",
+                "architectural detail"
+              ],
+              "unsuitableApplications": [],
+              "materialGuidance": "Light beige-to-pale-yellow natural bamboo formed from narrow vertical slats, with subtle grain, gentle node variation, natural spacing, and a matte-to-low-sheen finish. The slender repeated slat form suits screens, cabinetry, furniture, or architectural detailing and should remain distinct from flat timber planks, rattan, or wicker."
+            },
+            "applicationRule": {
+              "mode": "registry-allowlist",
+              "allowedApplications": [
+                "screen",
+                "cabinetry",
+                "furniture",
+                "architectural detail"
+              ],
+              "unsuitableApplications": []
+            }
+          },
+          {
+            "position": 3,
+            "materialId": "wool-felt-01",
+            "profile": {
+              "id": "wool-felt-01",
+              "name": "Wool Felt",
+              "category": "Textile",
+              "dataStatus": "user-provided-reference",
+              "visualCharacteristics": [
+                "Wool Felt",
+                "Dense non-woven fibrous texture with fine fuzzy felt fibers",
+                "Follow the supplied reference photo; off-white / soft warm white",
+                "Soft compressed fibrous sheet with high softness and medium-to-high flexibility",
+                "Matte / soft fibrous",
+                "No geometric pattern; subtle organic fiber variation only",
+                "Matte; very low reflectivity; non-metallic",
+                "Opaque"
+              ],
+              "physicalProperties": [
+                "Wool Felt",
+                "Soft compressed fibrous sheet with high softness and medium-to-high flexibility"
+              ],
+              "possibleApplications": [
+                "upholstery",
+                "acoustic wall treatment",
+                "soft furniture detail"
+              ],
+              "unsuitableApplications": [],
+              "materialGuidance": "Soft warm-white wool felt with dense short non-woven fibers, a subtly fuzzy tactile surface, matte finish, opaque character, and very low reflectivity. Its flexible, sound-absorbing sheet form suits upholstery, acoustic wall treatment, or soft furniture details without long pile or a woven pattern."
+            },
+            "applicationRule": {
+              "mode": "registry-allowlist",
+              "allowedApplications": [
+                "upholstery",
+                "acoustic wall treatment",
+                "soft furniture detail"
+              ],
+              "unsuitableApplications": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "name": "get_spatial_guidelines",
+          "args": {
+            "spaceType": "reading room"
+          },
+          "id": "demo-guidelines",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "demo-guidelines",
+      "result": {
+        "status": "ok",
+        "fixedSpaceRules": "Use the supplied image as an unfurnished architectural shell for initial generation, not as a completed interior design. Preserve the fixed architecture and viewpoint: room proportions, structural geometry, floor/wall/ceiling boundaries, window position and proportions, including the central window, and camera perspective. The open interior is available for design. Add furnishings, lighting, decor, functional zones, and material applications as needed; keep the window usable and unobstructed. Return one photorealistic interior view. Do not create a material board, sample board, split screen, side-by-side panels, collage, or floor plan.",
+        "spaceTypeGuidance": "Respect the requested room function and keep one cohesive interior, not a showroom.",
+        "materials": [
+          {
+            "materialId": "natural-rubber-01",
+            "allowedApplications": [
+              "floor inset",
+              "protective cladding",
+              "functional furniture detail"
+            ],
+            "unsuitableApplications": [
+              "major unsupported load-bearing structure"
+            ],
+            "applicationStatus": null
+          },
+          {
+            "materialId": "bamboo-slat-01",
+            "allowedApplications": [
+              "screen",
+              "cabinetry",
+              "furniture",
+              "architectural detail"
+            ],
+            "unsuitableApplications": [],
+            "applicationStatus": null
+          },
+          {
+            "materialId": "wool-felt-01",
+            "allowedApplications": [
+              "upholstery",
+              "acoustic wall treatment",
+              "soft furniture detail"
+            ],
+            "unsuitableApplications": [],
+            "applicationStatus": null
+          }
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "name": "validate_spatial_plan",
+          "args": {
+            "plan": {
+              "spaceType": "contemporary living space",
+              "designDirection": "Create a cohesive, functional interior where the three selected physical materials remain individually recognizable.",
+              "materialAssignments": [
+                {
+                  "materialId": "natural-rubber-01",
+                  "role": "secondary",
+                  "application": "floor inset",
+                  "location": "in a clearly visible side zone",
+                  "visibleCue": "Natural Rubber; Subtle rubber grain; Follow reference photo; Flexible, highly elastic elastomer sheet",
+                  "visibility": "clearly_visible"
+                },
+                {
+                  "materialId": "bamboo-slat-01",
+                  "role": "accent",
+                  "application": "screen",
+                  "location": "near the foreground",
+                  "visibleCue": "Bamboo slat surface; Narrow bamboo slats with subtle natural grain and node variation; Follow the supplied reference photo; light beige to pale yellow bamboo tone; Narrow bamboo strips or rods assembled vertically side by side",
+                  "visibility": "clearly_visible"
+                },
+                {
+                  "materialId": "wool-felt-01",
+                  "role": "primary",
+                  "application": "upholstery",
+                  "location": "within the main room composition",
+                  "visibleCue": "Wool Felt; Dense non-woven fibrous texture with fine fuzzy felt fibers; Follow the supplied reference photo; off-white / soft warm white; Soft compressed fibrous sheet with high softness and medium-to-high flexibility",
+                  "visibility": "prominent"
+                }
+              ],
+              "compositionGuidance": {
+                "camera": "One eye-level, wide interior view with all three material applications visible in the same composition.",
+                "lighting": "Soft, even natural light with enough directional detail to reveal surface texture.",
+                "requirements": [
+                  "Show each selected material on a distinct, physically plausible surface.",
+                  "Keep every material application unobstructed and identifiable."
+                ]
+              }
+            }
+          },
+          "id": "demo-validate",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "demo-validate",
+      "result": {
+        "status": "validated",
+        "provenance": "backend-validated",
+        "plan": {
+          "spaceType": "contemporary living space",
+          "designDirection": "Create a cohesive, functional interior where the three selected physical materials remain individually recognizable.",
+          "materialAssignments": [
+            {
+              "materialId": "natural-rubber-01",
+              "role": "secondary",
+              "application": "floor inset",
+              "location": "in a clearly visible side zone",
+              "visibleCue": "Natural Rubber; Subtle rubber grain; Follow reference photo; Flexible, highly elastic elastomer sheet",
+              "visibility": "clearly_visible"
+            },
+            {
+              "materialId": "bamboo-slat-01",
+              "role": "accent",
+              "application": "screen",
+              "location": "near the foreground",
+              "visibleCue": "Bamboo slat surface; Narrow bamboo slats with subtle natural grain and node variation; Follow the supplied reference photo; light beige to pale yellow bamboo tone; Narrow bamboo strips or rods assembled vertically side by side",
+              "visibility": "clearly_visible"
+            },
+            {
+              "materialId": "wool-felt-01",
+              "role": "primary",
+              "application": "upholstery",
+              "location": "within the main room composition",
+              "visibleCue": "Wool Felt; Dense non-woven fibrous texture with fine fuzzy felt fibers; Follow the supplied reference photo; off-white / soft warm white; Soft compressed fibrous sheet with high softness and medium-to-high flexibility",
+              "visibility": "prominent"
+            }
+          ],
+          "compositionGuidance": {
+            "camera": "One eye-level, wide interior view with all three material applications visible in the same composition.",
+            "lighting": "Soft, even natural light with enough directional detail to reveal surface texture.",
+            "requirements": [
+              "Show each selected material on a distinct, physically plausible surface.",
+              "Keep every material application unobstructed and identifiable."
+            ]
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "{\"spaceType\":\"contemporary living space\",\"designDirection\":\"Create a cohesive, functional interior where the three selected physical materials remain individually recognizable.\",\"materialAssignments\":[{\"materialId\":\"natural-rubber-01\",\"role\":\"secondary\",\"application\":\"floor inset\",\"location\":\"in a clearly visible side zone\",\"visibleCue\":\"Natural Rubber; Subtle rubber grain; Follow reference photo; Flexible, highly elastic elastomer sheet\",\"visibility\":\"clearly_visible\"},{\"materialId\":\"bamboo-slat-01\",\"role\":\"accent\",\"application\":\"screen\",\"location\":\"near the foreground\",\"visibleCue\":\"Bamboo slat surface; Narrow bamboo slats with subtle natural grain and node variation; Follow the supplied reference photo; light beige to pale yellow bamboo tone; Narrow bamboo strips or rods assembled vertically side by side\",\"visibility\":\"clearly_visible\"},{\"materialId\":\"wool-felt-01\",\"role\":\"primary\",\"application\":\"upholstery\",\"location\":\"within the main room composition\",\"visibleCue\":\"Wool Felt; Dense non-woven fibrous texture with fine fuzzy felt fibers; Follow the supplied reference photo; off-white / soft warm white; Soft compressed fibrous sheet with high softness and medium-to-high flexibility\",\"visibility\":\"prominent\"}],\"compositionGuidance\":{\"camera\":\"One eye-level, wide interior view with all three material applications visible in the same composition.\",\"lighting\":\"Soft, even natural light with enough directional detail to reveal surface texture.\",\"requirements\":[\"Show each selected material on a distinct, physically plausible surface.\",\"Keep every material application unobstructed and identifiable.\"]}}"
+    }
+  ],
+  "plan": {
+    "spaceType": "contemporary living space",
+    "designDirection": "Create a cohesive, functional interior where the three selected physical materials remain individually recognizable.",
+    "materialAssignments": [
+      {
+        "materialId": "natural-rubber-01",
+        "role": "secondary",
+        "application": "floor inset",
+        "location": "in a clearly visible side zone",
+        "visibleCue": "Natural Rubber; Subtle rubber grain; Follow reference photo; Flexible, highly elastic elastomer sheet",
+        "visibility": "clearly_visible"
+      },
+      {
+        "materialId": "bamboo-slat-01",
+        "role": "accent",
+        "application": "screen",
+        "location": "near the foreground",
+        "visibleCue": "Bamboo slat surface; Narrow bamboo slats with subtle natural grain and node variation; Follow the supplied reference photo; light beige to pale yellow bamboo tone; Narrow bamboo strips or rods assembled vertically side by side",
+        "visibility": "clearly_visible"
+      },
+      {
+        "materialId": "wool-felt-01",
+        "role": "primary",
+        "application": "upholstery",
+        "location": "within the main room composition",
+        "visibleCue": "Wool Felt; Dense non-woven fibrous texture with fine fuzzy felt fibers; Follow the supplied reference photo; off-white / soft warm white; Soft compressed fibrous sheet with high softness and medium-to-high flexibility",
+        "visibility": "prominent"
+      }
+    ],
+    "compositionGuidance": {
+      "camera": "One eye-level, wide interior view with all three material applications visible in the same composition.",
+      "lighting": "Soft, even natural light with enough directional detail to reveal surface texture.",
+      "requirements": [
+        "Show each selected material on a distinct, physically plausible surface.",
+        "Keep every material application unobstructed and identifiable."
+      ]
+    }
+  },
+  "trace": [
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "d610bf38-32fd-4921-9077-b4bf0637f57b",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.329Z",
+      "scope": "backend",
+      "stage": "agent",
+      "event_type": "agent.run",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "4caf132f-8521-4387-b290-207b28c3ee16",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.462Z",
+      "scope": "backend",
+      "stage": "agent_model",
+      "event_type": "agent_model.call",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "provider": "mock",
+        "model": "mock-qwen",
+        "request_count": 1,
+        "model_call_count": 1
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "d09857b5-cf00-40b3-9541-54567d611433",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.464Z",
+      "scope": "backend",
+      "stage": "agent_model",
+      "event_type": "agent_model.call",
+      "status": "completed",
+      "duration_ms": 2,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "provider": "mock",
+        "model": "mock-qwen",
+        "usage_status": "unknown"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "3121e51d-bde7-4358-9ebf-07e5b5e30007",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.486Z",
+      "scope": "backend",
+      "stage": "agent_tool",
+      "event_type": "agent_tool.call",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "tool_call_id": "demo-materials",
+        "tool_name": "get_material_context",
+        "tool_call_count": 1
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "ecd26260-3deb-46a6-96de-b188bc9d3c52",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.496Z",
+      "scope": "backend",
+      "stage": "agent_tool",
+      "event_type": "agent_tool.call",
+      "status": "completed",
+      "duration_ms": 10,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "tool_call_id": "demo-materials",
+        "tool_name": "get_material_context",
+        "tool_call_count": 1,
+        "validation_status": "not_applicable"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "4c7ae50e-fa31-45fb-9327-7c88d19175b3",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.503Z",
+      "scope": "backend",
+      "stage": "agent_model",
+      "event_type": "agent_model.call",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "provider": "mock",
+        "model": "mock-qwen",
+        "request_count": 1,
+        "model_call_count": 2
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "546329dc-20f1-423a-9e46-1a46ec65733a",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.504Z",
+      "scope": "backend",
+      "stage": "agent_model",
+      "event_type": "agent_model.call",
+      "status": "completed",
+      "duration_ms": 0,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "provider": "mock",
+        "model": "mock-qwen",
+        "usage_status": "unknown"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "fed0e05e-2e7d-4201-b29d-ab046019f812",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.511Z",
+      "scope": "backend",
+      "stage": "agent_tool",
+      "event_type": "agent_tool.call",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "tool_call_id": "demo-guidelines",
+        "tool_name": "get_spatial_guidelines",
+        "tool_call_count": 2
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "c1ed8117-da34-4f9b-8102-82287e365caa",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.516Z",
+      "scope": "backend",
+      "stage": "agent_tool",
+      "event_type": "agent_tool.call",
+      "status": "completed",
+      "duration_ms": 5,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "tool_call_id": "demo-guidelines",
+        "tool_name": "get_spatial_guidelines",
+        "tool_call_count": 2,
+        "validation_status": "not_applicable"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "95da5f2d-e69c-49f1-98a1-eb299209accd",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.525Z",
+      "scope": "backend",
+      "stage": "agent_model",
+      "event_type": "agent_model.call",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "provider": "mock",
+        "model": "mock-qwen",
+        "request_count": 1,
+        "model_call_count": 3
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "587c8952-889f-43a4-aeec-5d9bfb3e4b5d",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.526Z",
+      "scope": "backend",
+      "stage": "agent_model",
+      "event_type": "agent_model.call",
+      "status": "completed",
+      "duration_ms": 1,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "provider": "mock",
+        "model": "mock-qwen",
+        "usage_status": "unknown"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "c04fed6b-26aa-495a-98d1-a351bb91e3bd",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.532Z",
+      "scope": "backend",
+      "stage": "agent_tool",
+      "event_type": "agent_tool.call",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "tool_call_id": "demo-validate",
+        "tool_name": "validate_spatial_plan",
+        "tool_call_count": 3
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "b1159674-66a6-4756-9232-e8f5a0fbae22",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.542Z",
+      "scope": "backend",
+      "stage": "agent_tool",
+      "event_type": "agent_tool.call",
+      "status": "completed",
+      "duration_ms": 10,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "tool_call_id": "demo-validate",
+        "tool_name": "validate_spatial_plan",
+        "tool_call_count": 3,
+        "validation_status": "validated"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "dfaca18f-521c-4242-9677-4f2686e11903",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.542Z",
+      "scope": "backend",
+      "stage": "agent_validation",
+      "event_type": "agent_validation.tool",
+      "status": "completed",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "validation_status": "validated",
+        "issue_count": 0
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "badb688a-b3a1-4f24-ae42-c4b169b55474",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.549Z",
+      "scope": "backend",
+      "stage": "agent_model",
+      "event_type": "agent_model.call",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "provider": "mock",
+        "model": "mock-qwen",
+        "request_count": 1,
+        "model_call_count": 4
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "009d20f4-716c-4fab-9298-6e13484f209a",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.549Z",
+      "scope": "backend",
+      "stage": "agent_model",
+      "event_type": "agent_model.call",
+      "status": "completed",
+      "duration_ms": 0,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "provider": "mock",
+        "model": "mock-qwen",
+        "usage_status": "unknown"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "dd961e93-f7c1-4ad3-a95d-a30b37fb7da6",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.557Z",
+      "scope": "backend",
+      "stage": "agent_validation",
+      "event_type": "agent_validation.final",
+      "status": "started",
+      "duration_ms": null,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912"
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "81385dad-e1c5-497a-b5e6-7cc1eb488919",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.560Z",
+      "scope": "backend",
+      "stage": "agent_validation",
+      "event_type": "agent_validation.final",
+      "status": "completed",
+      "duration_ms": 3,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "validation_status": "validated",
+        "issue_count": 0
+      }
+    },
+    {
+      "generation_id": "d1788115-d94c-4c3f-aa1f-b44145333b64",
+      "event_id": "e2571e34-b4f5-4f6d-9a84-17eb48d5be2e",
+      "attempt_id": null,
+      "timestamp": "2026-10-26T02:42:39.568Z",
+      "scope": "backend",
+      "stage": "agent",
+      "event_type": "agent.run",
+      "status": "completed",
+      "duration_ms": 240,
+      "error_code": null,
+      "metadata": {
+        "agent_run_id": "7bb9ce18-84d6-4f31-bf1b-6ab0fb683912",
+        "source": "agent",
+        "model_call_count": 4,
+        "tool_call_count": 3,
+        "repair_count": 0
+      }
+    }
+  ]
+}

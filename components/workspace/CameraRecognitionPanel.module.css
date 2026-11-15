@@ -1,13 +1,33 @@
 .panel { width: 100%; min-width: 0; }
-.preview { width: 100%; aspect-ratio: 532 / 305; background: #d9d9d9; border-radius: 21px; overflow: hidden; position: relative; display: grid; place-items: center; }
+.preview { position: relative; display: grid; width: min(100%, 640px); margin-inline: auto; aspect-ratio: 16 / 9; place-items: center; overflow: hidden; border: 1px solid var(--studio-border); border-radius: 18px; background: #f5f4f1; }
+.emptyPreview { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: #f5f4f1; color: #45433f; text-align: center; }
+.cameraPrompt { display: flex; flex-direction: column; align-items: center; }
+.pasteButton { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.imageIcon { display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid #e4e1da; border-radius: 50%; background: #fff; color: #6f6a63; }
+.imageIcon svg { width: 23px; height: 23px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pasteButton strong { font-size: 15px; font-weight: 550; }
+.cameraPrompt p { margin: 4px 0 0; color: #77716a; font-size: 12px; line-height: 1.5; }
 .preview :global(.camera-wrapper) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
-.preview :global(.camera-status),.preview :global(.camera-error) { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; font-size: 13px; color: #777; background: #d9d9d9; }
+.preview :global(.camera-status), .preview :global(.camera-error) { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; background: #f5f4f1; color: var(--studio-muted); text-align: center; font-size: 13px; }
 .preview .video { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
-.enableCamera { border: 1px solid #ffffff70; background: #ffffff70; color: #69645f; padding: 9px 15px; border-radius: 8px; font-size: 12px; cursor: pointer; opacity: 0; }
-.preview:hover .enableCamera,.enableCamera:focus-visible { opacity: 1; }
-.cameraBadge { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 7px 12px; border-radius: 99px; background: #fff; font-size: 11px; white-space: nowrap; }
-.roi { position: absolute; border: 1px solid #ffffff70; border-radius: 10px; pointer-events: none; }
-.roi span { position: absolute; left: 6px; top: 6px; background: #ffffffe0; color: #555; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; }
-.roiActive { border: 2px solid #fff; box-shadow: 0 0 0 2px #0003; }
-.error { text-align: center; color: #8d4540; font-size: 12px; line-height: 1.5; }
-.error button { border: 0; background: none; text-decoration: underline; cursor: pointer; padding: 8px; }
+.cameraBadge { position: absolute; bottom: 14px; left: 50%; padding: 7px 12px; transform: translateX(-50%); border: 1px solid #eae8e2; border-radius: 99px; background: #fffffff0; color: #57534e; font-size: 11px; white-space: nowrap; }
+.roi { --corner-color: #fffffff2; position: absolute; display: block; padding: 0; border: 0; border-radius: 0; background: linear-gradient(var(--corner-color) 0 0) left top/18px 2px no-repeat,linear-gradient(var(--corner-color) 0 0) left top/2px 18px no-repeat,linear-gradient(var(--corner-color) 0 0) right top/18px 2px no-repeat,linear-gradient(var(--corner-color) 0 0) right top/2px 18px no-repeat,linear-gradient(var(--corner-color) 0 0) left bottom/18px 2px no-repeat,linear-gradient(var(--corner-color) 0 0) left bottom/2px 18px no-repeat,linear-gradient(var(--corner-color) 0 0) right bottom/18px 2px no-repeat,linear-gradient(var(--corner-color) 0 0) right bottom/2px 18px no-repeat; cursor: pointer; }
+.roi:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.roiActive { --corner-color: #f7fff8; }
+.roi::after { position: absolute; inset: 0; z-index: 2; background: inherit; content: ''; pointer-events: none; }
+.manualVisual { position: absolute; inset: 2px; overflow: hidden; pointer-events: none; }
+.manualImage { display: block; width: 100%; height: 100%; object-fit: cover; }
+.manualFallback { display: grid; width: 100%; height: 100%; place-items: center; padding: 8px; background: #f5f4f1; color: #77716a; font-size: 10px; }
+.number, .result { z-index: 3; }
+.manualStatus { flex: none; color: #6f6a63; font-size: 9px; font-weight: 500; }
+.number { position: absolute; top: -12px; left: -8px; display: grid; min-width: 30px; height: 24px; place-items: center; padding: 0 6px; border: 1px solid #eae8e2; border-radius: 999px; background: #fffffff0; color: #383632; font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1; }
+.result { position: absolute; bottom: -14px; left: 50%; display: inline-flex; max-width: calc(100% - 8px); align-items: center; justify-content: center; gap: 7px; padding: 6px 11px; transform: translateX(-50%); border: 1px solid #eeece7; border-radius: 999px; background: #fffffff2; box-shadow: 0 1px 5px #00000012; color: #33312e; font-size: 12px; font-weight: 550; line-height: 1.2; text-align: center; white-space: nowrap; }
+.result > span { overflow: hidden; text-overflow: ellipsis; }
+.roi .result { bottom: 6px; left: 6px; right: 6px; max-width: none; justify-content: space-between; padding: 5px 7px; transform: none; background: #ffffffe0; }
+.result svg { flex: none; color: #63846b; }
+.pending,.uncertain { color: #5f5a54; font-weight: 450; }
+.error { color: #8d4540; text-align: center; font-size: 12px; line-height: 1.5; }
+.error button { padding: 8px; border: 0; background: none; cursor: pointer; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .pasteButton { transition: none; }
+}

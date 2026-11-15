@@ -1,38 +1,87 @@
 'use client';
 
-/* eslint-disable @next/next/no-img-element */
-import TextareaAutosize from 'react-textarea-autosize';
-import MaterialPhoto from '../MaterialPhoto';
+import { ArrowRight, Check, Plus, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import { Button } from '@/components/ui/button';
 import { MATERIAL_DRAG_TYPE } from '@/features/materials/materialSelectionState';
+import MaterialPhoto from '../MaterialPhoto';
+import styles from './MaterialComposer.module.css';
 
-const actionClass = 'inline-flex min-h-9 items-center justify-center gap-3 rounded-lg px-3.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spacee-muted disabled:cursor-not-allowed';
+function sampleKind(material) {
+  const description = `${material?.id || ''} ${material?.category || ''} ${material?.materialType || ''}`.toLowerCase();
+  if (/jute/.test(description)) return 'jute';
+  if (/acrylic|pvc|transparent/.test(description)) return 'transparent';
+  if (/metal/.test(description)) return 'metal';
+  if (/cork/.test(description)) return 'cork';
+  if (/fabric|felt|jute|linen|fiber|paper/.test(description)) return 'soft';
+  if (/stone|marble|cement|tile/.test(description)) return 'stone';
+  return 'solid';
+}
 
-export default function MaterialComposer({materials,activePosition,onSelectPosition,onDropMaterial,onRemoveLibrary,requirement,onRequirementChange,onClear,onGenerate,canGenerate,canClear,hint = ''}) {
-  const recognizedCount = materials.filter(entry => entry.material).length;
-  const firstEmptyPosition = materials.find(entry => !entry.material)?.position;
+export default function MaterialComposer({
+  materials, activePosition, onSelectPosition, onOpenLibrary, onDropMaterial, onRemoveLibrary,
+  onGenerate, canGenerate, hint = '', showHint = false, presentation = 'default',
+  selectedSpace, headingClassName, onChangeSpace, spaceChangeDisabled,
+}) {
+  const t = useTranslations('composer');
+  const reduceMotion = useReducedMotion();
+  const selectedCount = materials.filter(entry => entry.material).length;
 
-  return <form className="w-full max-w-[720px] rounded-2xl border border-spacee-line bg-white p-4 text-spacee-ink transition-colors focus-within:border-[#c5beb7] max-[700px]:p-3" aria-label="Material and space composer" data-node-id="140:70" onSubmit={event => {event.preventDefault(); if (canGenerate) onGenerate();}}>
-    <div className="grid w-full max-w-[324px] grid-cols-3 gap-3" aria-label="Three material positions" data-node-id="140:77">
-      {materials.map(entry => {
-        const recognized = Boolean(entry.material);
-        const name = entry.material?.name;
-        return <div key={entry.position} className="relative aspect-square w-full min-w-0" onDragOver={event => {if (event.dataTransfer.types.includes(MATERIAL_DRAG_TYPE)) {event.preventDefault(); event.dataTransfer.dropEffect = 'copy';}}} onDrop={event => {const id = event.dataTransfer.getData(MATERIAL_DRAG_TYPE); if (id) {event.preventDefault(); onDropMaterial?.(id,entry.position);}}}>
-        <button type="button" className={`relative flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border bg-white p-1.5 transition-colors hover:bg-[#faf9f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spacee-muted ${activePosition === entry.position ? 'border-spacee-muted' : 'border-spacee-line'}`} aria-label={recognized ? `Position ${entry.position}: ${name}. Change placement.` : `Add material at position ${entry.position}`} aria-pressed={activePosition === entry.position} onClick={() => onSelectPosition(entry.position)}>
-          {recognized ? <><span className="absolute top-1.5 left-2 text-[10px] text-spacee-muted">{entry.position}</span><div className="flex size-14 max-[380px]:size-10 items-center justify-center"><MaterialPhoto key={entry.material.id} material={entry.material} className="h-full w-full object-contain" placeholderClassName="text-center text-[10px] leading-tight text-spacee-muted" /></div><span className="max-w-full truncate text-[11px]">{name}</span></> : entry.position === firstEmptyPosition ? <span className="flex flex-col items-center gap-1 text-xs text-spacee-muted"><img src="/figma/workspace/add-material.svg" width="35" height="35" className="max-w-none" alt="" /><span>Add</span></span> : <span className="sr-only">Waiting for material</span>}
-        </button>
-        {entry.source === 'library' && <button type="button" className="absolute right-1 top-1 rounded bg-white px-1 text-xs" aria-label={`Remove Library material from Slot ${entry.position}`} title="Remove Library material and resume Camera" onClick={() => onRemoveLibrary?.(entry.position)}>×</button>}
-        </div>;
-      })}
-    </div>
-    <label className="sr-only" htmlFor="space-description">Describe the space you want to create</label>
-    <TextareaAutosize id="space-description" className="mt-4 mb-3 block w-full resize-none border-0 bg-transparent p-0 text-sm leading-6 text-spacee-ink shadow-none outline-none placeholder:text-[#b1a7a2] focus-visible:outline-none max-[700px]:text-base" value={requirement} onChange={event => onRequirementChange(event.target.value)} placeholder="Describe the space you want to create" maxLength={1000} minRows={1} maxRows={4} aria-describedby={requirement ? 'description-note' : undefined} data-node-id="140:119" />
-    {requirement && <p id="description-note" className="mb-2 text-[10px] leading-4 text-spacee-muted">Draft note only — not sent to the image model yet.</p>}
-    <footer className="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <p className="text-[11px] leading-4 text-spacee-muted" role="status" aria-live="polite">{hint}<span className="sr-only">{recognizedCount} of 3 materials selected.</span></p>
-      <div className="ml-auto flex gap-2" data-node-id="140:95">
-        <button className={`${actionClass} border border-spacee-line bg-white hover:bg-[#faf9f7] disabled:opacity-40`} type="button" onClick={onClear} disabled={!canClear}>Clear All</button>
-        <button className={`${actionClass} bg-black text-white hover:bg-[#333] disabled:opacity-50`} type="submit" disabled={!canGenerate}>Generate My Space<img src="/figma/workspace/generate-arrow.svg" width="10" height="9" className="max-w-none" alt="" /></button>
+  return <form className={`${styles.composer} ${presentation === 'exhibition' ? styles.exhibitionComposer : ''}`} aria-label={t('form')} onSubmit={event => {event.preventDefault(); if (canGenerate) onGenerate();}}>
+    <section className={styles.selection} aria-label={t('selected')}>
+      <div className={styles.sectionHeading}>
+        <div className={styles.headingText}><h2>{t('recognizedMaterials')}</h2><span className={styles.selectionCount} aria-label={t('selectedCount',{count:selectedCount})}>{selectedCount}/3</span></div>
+        {presentation !== 'exhibition' && <button type="button" className={styles.libraryButton} onClick={onOpenLibrary}><Plus size={15} strokeWidth={1.7} aria-hidden="true"/>{t('addMaterial')}</button>}
       </div>
-    </footer>
+      <div className={styles.materialChips} aria-label={t('positions')}>
+        {materials.map(entry => {
+          const selected = Boolean(entry.material);
+          const name = entry.material?.name;
+          const slotNumber = presentation === 'exhibition' ? String(entry.position) : String(entry.position).padStart(2,'0');
+          const position = entry.position;
+          return <div key={position} className={styles.chipGroup} onDragOver={event => {if (event.dataTransfer.types.includes(MATERIAL_DRAG_TYPE)) {event.preventDefault(); event.dataTransfer.dropEffect = 'copy';}}} onDrop={event => {const id = event.dataTransfer.getData(MATERIAL_DRAG_TYPE); if (id) {event.preventDefault(); onDropMaterial?.(id,position);}}}>
+            <button
+              type="button"
+              className={styles.materialChip}
+              data-occupied={selected}
+              aria-label={selected ? t('changePosition',{position,name}) : t('addAtPosition',{position})}
+              aria-pressed={activePosition === position}
+              title={selected ? name : undefined}
+              onClick={() => onSelectPosition(position)}
+            >
+              {presentation === 'exhibition' && <AnimatePresence initial={false} mode="wait">{selected && <motion.span key={entry.material.id} className={styles.sampleImage} data-kind={sampleKind(entry.material)} aria-hidden="true" initial={reduceMotion ? false : {opacity:0,y:-8,scale:1.04}} animate={{opacity:1,y:0,scale:1}} exit={reduceMotion ? {opacity:0} : {opacity:0,y:-5,scale:.97}} transition={{duration:reduceMotion ? 0 : .28,ease:[.22,1,.36,1]}}><MaterialPhoto material={entry.material} className={styles.samplePhoto} placeholderClassName={styles.sampleFallback}/></motion.span>}</AnimatePresence>}
+              <span className={styles.chipNumber}>{slotNumber}</span>
+              <span className={styles.chipName}>{name || t('addMaterialShort')}</span>
+              {selected ? entry.source === 'library' ? <small className={styles.chipManual}>{t('manual')}</small> : <Check size={14} className={styles.chipCheck} strokeWidth={2} aria-hidden="true"/> : <Plus size={14} className={styles.chipPlus} strokeWidth={1.7} aria-hidden="true"/>}
+            </button>
+            {selected && entry.source === 'library' && <button type="button" className={styles.removeButton} aria-label={t('removeMaterial',{position})} title={t('removeTitle')} onClick={() => onRemoveLibrary?.(position)}><X size={13} strokeWidth={1.8} aria-hidden="true"/></button>}
+          </div>;
+        })}
+      </div>
+    </section>
+    <div className={styles.generationActions}>
+      {selectedSpace && <button
+        className={styles.selectedSpace}
+        type="button"
+        aria-label={t('changeSpace',{name:selectedSpace.name})}
+        disabled={spaceChangeDisabled}
+        onClick={onChangeSpace}
+      >
+        <span className={styles.spaceCopy}>
+          <span className={styles.spaceLabel}>{t('selectedSpace')}</span>
+          <span className={`${styles.spaceName} ${headingClassName || ''}`}>{selectedSpace.name}</span>
+        </span>
+        <Image className={styles.spaceImage} src={selectedSpace.displayImage} alt="" width={112} height={80} style={{objectPosition:selectedSpace.position}}/>
+      </button>}
+      <Button className={styles.generateButton} type="submit" disabled={!canGenerate}>
+        {t('generate')}<ArrowRight size={16} strokeWidth={1.7} aria-hidden="true"/>
+      </Button>
+      <p className={styles.hint} data-visible={showHint} role="status" aria-live="polite">
+        {hint || (selectedCount === 0 ? t('addFromLibrary') : '')}
+        <span className="sr-only"> {t('selectedCount',{count:selectedCount})}</span>
+      </p>
+    </div>
   </form>;
 }

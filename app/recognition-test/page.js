@@ -185,7 +185,12 @@ export default function RecognitionTestPage() {
 
   function handleGeneratePrompt() {
     if (!snapshot) return;
-    setPromptResult(buildSpatialPrompt(snapshot));
+    try {
+      setPromptResult(buildSpatialPrompt(snapshot));
+    } catch (error) {
+      setPromptResult(null);
+      setError(error.message);
+    }
   }
 
   async function handleGenerateSpace() {

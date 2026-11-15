@@ -1,11 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { loadModel, startRegionPredictionLoop } from '@/lib/teachableMachine';
 import { MATERIAL_RECHECK_INTERVAL_MS, RECOGNITION_THRESHOLD } from './recognitionConfig';
 import { CAMERA_PREVIEW_MIRRORED, RECOGNITION_CROP_SIZE, RECOGNITION_REGION_LIST, resolveRegionToVideoPixels } from './recognitionRegions';
 import { adaptTeachableMachinePredictions } from './teachableMachineAdapter';
 import { createLiveRecognitionState } from './positionRecognition';
+import { stabilizeRecognitionState } from './stableRecognition';
+import { captureAppFailure } from '@/lib/monitoring/captureAppFailure';
 
 function emptyState() {
   return createLiveRecognitionState([1, 2, 3].map(position => ({
@@ -14,6 +17,7 @@ function emptyState() {
 }
 
 export function useLiveRecognition() {
+  const t = useTranslations('camera');
   const loopRef = useRef(null);
   const videoRef = useRef(null);
   const mountedRef = useRef(false);
@@ -44,24 +48,34 @@ export function useLiveRecognition() {
           if (!mountedRef.current || versionRef.current !== version) return;
           const observedAt = new Date().toISOString();
           setError('');
-          setLiveState(createLiveRecognitionState(results.map(({position, predictions}) =>
+          const candidates = results.map(({position, predictions}) =>
             adaptTeachableMachinePredictions(predictions, {position, observedAt, threshold: RECOGNITION_THRESHOLD})
-          )));
+          );
+          setLiveState(previous => stabilizeRecognitionState(previous, candidates));
         },
-        onError: () => { if (mountedRef.current && versionRef.current === version) setError('Recognition paused. Please restart the camera.'); },
+        onError: error => {
+          if (!mountedRef.current || versionRef.current !== version) return;
+          captureAppFailure(error,{area:'camera',operation:'recognition_prediction'});
+          loopRef.current?.stop();
+          setLiveState(emptyState());
+          setStatus('error');
+          setError(t('recognitionPaused'));
+        },
       });
-    } catch {
-      if (mountedRef.current && versionRef.current === version) { setStatus('error'); setError('Material recognition is unavailable. Please restart the camera.'); }
+    } catch (error) {
+      if (!mountedRef.current || versionRef.current !== version) return;
+      captureAppFailure(error,{area:'camera',operation:'recognition_model_load'});
+      if (mountedRef.current && versionRef.current === version) { setStatus('error'); setError(t('unavailable')); }
     }
-  }, []);
+  }, [t]);
 
   const onCameraError = useCallback(() => {
     versionRef.current += 1;
     loopRef.current?.stop();
     setLiveState(emptyState());
     setStatus('error');
-    setError('Camera unavailable. Allow camera access in your browser, then try again.');
-  }, []);
+    setError(t('cameraUnavailable'));
+  }, [t]);
 
   const resetRecognition = useCallback(() => {
     versionRef.current += 1;

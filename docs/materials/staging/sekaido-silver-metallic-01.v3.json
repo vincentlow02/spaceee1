@@ -1,0 +1,306 @@
+{
+  "stagingStatus": "registered_v3_source",
+  "runtimeRegistered": true,
+  "productionSelectionEnabled": true,
+  "sendable": false,
+  "identityCorrection": {
+    "statement": "The Sekaido silver metallic-effect sample is an independent material and is not merged with any existing material.",
+    "independentFrom": [
+      "acrylic-sheet-01"
+    ],
+    "sourceIds": [
+      "independent-material-user-correction"
+    ]
+  },
+  "purchaseSource": {
+    "value": "Sekaido（世界堂）",
+    "role": "purchase_source_not_manufacturer",
+    "evidenceType": "user_confirmed",
+    "verificationStatus": "user_confirmed_purchase_source_only",
+    "sourceIds": [
+      "independent-material-user-correction"
+    ]
+  },
+  "unverifiedIdentity": {
+    "actualSubstrate": null,
+    "manufacturer": null,
+    "productNameOrSku": null,
+    "coatingOrPlatingProcess": null
+  },
+  "profile": {
+    "schemaVersion": "2.0.0",
+    "materialId": "sekaido-silver-metallic-01",
+    "sourceMaterialId": "sekaido-silver-metallic-01",
+    "name": "Sekaido Silver Metallic Finish",
+    "category": "Silver reflective metallic-effect material",
+    "materialFamily": null,
+    "visualProfileVersion": "V3",
+    "profileStatus": "frozen_for_offline_use",
+    "finalVisualDefinition": {
+      "appearance": "Neutral silver-gray metallic-looking surface with a smooth, flat, uniform reflective appearance.\n\nThe surface produces pronounced silvery highlights and visible but softly blurred environmental reflections rather than sharply defined mirror images.\n\nThe surface is exceptionally smooth to the touch, with little to no perceptible tactile relief.\n\nThere is no intentional brushed grain, directional hairline pattern, embossing, or granular roughness.\n\nFine scratches visible on the original sample are incidental handling marks, not intrinsic material texture.\n\nThe material should read as a realistic reflective silver metallic-effect surface without becoming a perfect chrome mirror or matte gray paint.",
+      "confirmedCharacteristics": {
+        "primaryColor": "Neutral silver-gray",
+        "reflection": "Strong visible reflection with softly blurred reflected objects",
+        "surfaceTexture": "Fine visible lines are mostly incidental scratches, not intentional brushing",
+        "touch": "Exceptionally smooth with almost no perceptible texture",
+        "surfaceGeometry": "Smooth, flat and uniform, with little to no tactile relief",
+        "designedPattern": "No intentional brushed grain, directional hairline pattern, embossing or granular roughness"
+      },
+      "avoid": [
+        "Perfect chrome mirror clarity",
+        "Matte gray paint",
+        "Intentional brushed grain or directional hairline texture",
+        "Embossing or pronounced tactile roughness",
+        "Metallic glitter or coarse particles",
+        "Permanent scratches or handling marks",
+        "Environmental reflected colors treated as intrinsic coloration",
+        "Mandatory square sample geometry"
+      ],
+      "applicationGuidance": "Preserve the neutral silver-gray color, pronounced silvery highlights, softly blurred reflections and exceptionally smooth flat surface across conceptual spatial applications. Keep application and geometry choices open; do not reproduce incidental scratches or impose the photographed sample's square outline.",
+      "compactPromptBlock": "Neutral silver-gray metallic-effect surface with pronounced silvery highlights and visible but softly blurred environmental reflections. Exceptionally smooth and flat, without intentional brushed grain or tactile roughness. Preserve realistic reflective metallic appearance without perfect chrome mirror clarity, glitter, permanent scratches, or matte gray paint.",
+      "promptVisualConstraints": [],
+      "provenance": {
+        "appearance": {
+          "classification": "user_confirmed_visual_definition",
+          "sourceIds": [
+            "independent-material-user-correction"
+          ],
+          "note": "The current correction supplies this complete V3 definition and confirms Color A, Reflection B, Texture B and Touch A for a new independent Sekaido sample. Appearance approval does not establish substrate composition or product identity."
+        },
+        "photoObservations": {
+          "classification": "photo_observation_reported_by_user",
+          "sourceIds": [
+            "prior-silver-visual-review"
+          ],
+          "observations": [
+            "Reflective silver-gray front surface",
+            "Bright elongated environmental reflections",
+            "Softer reflected gray areas",
+            "Environmental reflected colors",
+            "Fine incidental scratches",
+            "Broadly flat sample face",
+            "Square sample cut or presentation"
+          ],
+          "note": "Preserved from the preceding user-supplied visual review. No original image filename has been confirmed for this independent ID. Archived silver images remain unassigned; image resemblance does not establish a mapping. Scratches, reflected color bands and sample geometry are not intrinsic required texture."
+        },
+        "applicationGuidance": {
+          "classification": "design_guidance",
+          "sourceIds": [
+            "independent-material-user-correction"
+          ],
+          "note": "Conceptual applications only. Future Agent or SpatialPlan choices remain separate; fabrication, engineering and installation suitability are unverified."
+        },
+        "avoid": {
+          "classification": "design_guidance",
+          "sourceIds": [
+            "independent-material-user-correction"
+          ],
+          "note": "Rendering exclusions, not manufacturer specifications. No particular metal, polymer, alloy, coating or performance is inferred."
+        }
+      }
+    },
+    "identity": {
+      "value": "Independent silver metallic-effect sample purchased from Sekaido; actual substrate unverified",
+      "evidenceType": "user_confirmed",
+      "verificationStatus": "identity_or_form_confirmed",
+      "sourceIds": [
+        "independent-material-user-correction"
+      ]
+    },
+    "visual": {
+      "colorDescription": {
+        "value": "Neutral silver-gray",
+        "evidenceType": "user_confirmed",
+        "verificationStatus": "user_confirmed_visual_characteristics_only",
+        "sourceIds": [
+          "independent-material-user-correction"
+        ]
+      },
+      "secondaryColors": {
+        "value": null,
+        "evidenceType": "unknown",
+        "verificationStatus": "unknown",
+        "sourceIds": []
+      },
+      "tonalVariation": {
+        "value": "Environmental reflections and illumination vary apparent brightness; reflected colors are not permanent surface markings",
+        "evidenceType": "user_confirmed",
+        "verificationStatus": "user_confirmed_visual_characteristics_only",
+        "sourceIds": [
+          "independent-material-user-correction"
+        ]
+      },
+      "texturePattern": {
+        "value": "Smooth flat uniform surface without intentional brushed grain, hairline pattern, embossing or granular roughness",
+        "evidenceType": "user_confirmed",
+        "verificationStatus": "user_confirmed_visual_characteristics_only",
+        "sourceIds": [
+          "independent-material-user-correction"
+        ]
+      },
+      "textureScale": {
+        "qualitative": {
+          "value": "Almost no perceptible tactile texture; fine scratches are incidental",
+          "evidenceType": "user_confirmed",
+          "verificationStatus": "user_confirmed_visual_characteristics_only",
+          "sourceIds": [
+            "independent-material-user-correction"
+          ]
+        },
+        "measuredMm": {
+          "value": null,
+          "evidenceType": "unknown",
+          "verificationStatus": "unknown",
+          "sourceIds": []
+        }
+      },
+      "surfaceFinish": {
+        "value": "Pronounced reflective metallic appearance with an exceptionally smooth face",
+        "evidenceType": "user_confirmed",
+        "verificationStatus": "user_confirmed_visual_characteristics_only",
+        "sourceIds": [
+          "independent-material-user-correction"
+        ]
+      },
+      "reflectivity": {
+        "value": "Strong silvery highlights and visible but softly blurred environmental reflections, without perfect mirror clarity",
+        "evidenceType": "user_confirmed",
+        "verificationStatus": "user_confirmed_visual_characteristics_only",
+        "sourceIds": [
+          "independent-material-user-correction"
+        ]
+      },
+      "distinctiveFeatures": {
+        "value": [
+          "Neutral silver-gray metallic effect",
+          "Softly blurred environmental reflections",
+          "Exceptionally smooth broadly flat face"
+        ],
+        "evidenceType": "user_confirmed",
+        "verificationStatus": "user_confirmed_visual_characteristics_only",
+        "sourceIds": [
+          "independent-material-user-correction"
+        ]
+      },
+      "patternDirection": {
+        "value": "No intentional directional brushed or hairline pattern",
+        "evidenceType": "user_confirmed",
+        "verificationStatus": "user_confirmed_visual_characteristics_only",
+        "sourceIds": [
+          "independent-material-user-correction"
+        ]
+      },
+      "translucency": {
+        "value": null,
+        "evidenceType": "unknown",
+        "verificationStatus": "unknown",
+        "sourceIds": []
+      }
+    },
+    "physicalProperties": {
+      "thicknessMm": {
+        "value": null,
+        "evidenceType": "unknown",
+        "verificationStatus": "unknown",
+        "sourceIds": []
+      },
+      "hardness": {
+        "value": null,
+        "evidenceType": "unknown",
+        "verificationStatus": "unknown",
+        "sourceIds": []
+      },
+      "flexibility": {
+        "value": null,
+        "evidenceType": "unknown",
+        "verificationStatus": "unknown",
+        "sourceIds": []
+      },
+      "isFireRated": {
+        "value": null,
+        "evidenceType": "unknown",
+        "verificationStatus": "unknown",
+        "sourceIds": []
+      },
+      "acousticRating": {
+        "value": null,
+        "evidenceType": "unknown",
+        "verificationStatus": "unknown",
+        "sourceIds": []
+      }
+    },
+    "manufacturerClaims": [],
+    "applications": {
+      "verified": [],
+      "candidates": [],
+      "restricted": [],
+      "reviewRequirements": [
+        "Confirm the exact sample, substrate and relevant product specifications before approving a physical application."
+      ]
+    },
+    "visualConstraints": [],
+    "finishVariants": [],
+    "variantSelectionPolicy": null,
+    "referenceImages": [],
+    "sources": [
+      {
+        "id": "independent-material-user-correction",
+        "type": "user_correction",
+        "date": "2026-10-28",
+        "verificationStatus": "user_confirmed_visual_characteristics_only",
+        "note": "User withdraws binding to removed-legacy-silver-record and identifies a new independent Sekaido-purchased material. Confirms V3 appearance and touch, not substrate, manufacturer, SKU or performance. Sekaido is a purchase source, not a verified manufacturer."
+      },
+      {
+        "id": "prior-silver-visual-review",
+        "type": "research_handoff",
+        "date": "2026-10-28",
+        "verificationStatus": "reported_pending_review",
+        "note": "Earlier user-supplied silver appearance and photo observations are retained as a review summary. The earlier requested binding to removed-legacy-silver-record is revoked. Original image mapping for this new ID remains unconfirmed."
+      }
+    ],
+    "verification": {
+      "identityStatus": "unresolved_sample_identity",
+      "appearanceStatus": "needs_sample_verification",
+      "applicationStatus": "needs_application_review",
+      "generationReady": false
+    },
+    "reviewNotes": [
+      "This is a separate staged candidate, not a runtime Registry record or Acrylic variant.",
+      "Final V3 visual approval is frozen for offline use; actual substrate, manufacturer and SKU remain unresolved.",
+      "No original photo is mapped to this ID. Do not reuse old Aluminum or Acrylic images as confirmed evidence.",
+      "The inactive staging location, rather than a metadata flag, keeps this material outside production selection and generation."
+    ],
+    "captureLimitations": [
+      "Photo observations are qualitative and reported; original sample mapping and calibrated measurements remain unavailable."
+    ],
+    "revokedPhotoMappings": []
+  },
+  "imageEvidenceReview": {
+    "mappingStatus": "unconfirmed_for_new_material",
+    "retainedUnassignedArchives": [
+      {
+        "src": "/materials/reference-samples/IMG_5331F03A-0D01-487B-92E4-88675961CDA8.jpeg",
+        "sha256": "94a2ca32cbaef5f9c1e25270de3e3f8e0c7fcd01add310e2be3f68260da9e198",
+        "role": "unassigned_archive",
+        "assignedToMaterialId": null
+      },
+      {
+        "src": "/materials/reference-samples/IMG_1902.jpeg",
+        "sha256": "f80385254f78ed94c7491b6a75e5d49526b3fb5ef1560dd2ca31f51cdd695db4",
+        "role": "unassigned_archive",
+        "assignedToMaterialId": null
+      }
+    ],
+    "note": "Existing silver archive files are preserved unchanged and remain unassigned. They are not profile.referenceImages or mapped sample-photo evidence for this candidate. Their revoked association with removed-legacy-silver-record is untouched."
+  },
+  "integrationReview": {
+    "currentLimitation": "The canonical factory derives generationCandidate directly from profileV2 presence; the Library lists those same candidates. Candidate-only registration is not currently separated from production selection.",
+    "requiredBeforeRuntimeRegistration": [
+      "Separate explicit candidate lifecycle or active-roster membership from profile existence while preserving all existing candidates.",
+      "Register this independent ID with production selection disabled; keep unresolved identity and generationReady false.",
+      "Confirm original sample-image mapping separately, without merging Aluminum or Acrylic evidence.",
+      "Review future offline compiler integration explicitly; do not bypass its unknown-ID or unresolved-identity guards."
+    ],
+    "currentOfflineCompilerBehavior": "UNKNOWN_MATERIAL_ID; the new candidate is deliberately not registered, and allowUnresolvedVisualReview cannot bypass this guard."
+  }
+}

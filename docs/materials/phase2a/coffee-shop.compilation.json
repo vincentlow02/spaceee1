@@ -1,0 +1,586 @@
+{
+  "mode": "dry-run",
+  "compilerVersion": "material-aware-v2-shadow-2",
+  "sendable": false,
+  "generationReady": false,
+  "status": "compiled_for_review",
+  "selectedMaterialIds": [
+    "jute",
+    "oak-knotty-e190",
+    "wool-felt-01"
+  ],
+  "prompt": "SPACE CONTEXT\nCreate one coherent coffee shop spatial composition.\nOriginal user design brief: A coffee shop with a service counter, comfortable seating and clear circulation.\nPlan layout intent (scene guidance only): Arrange a working coffee counter and seating with integrated material details.\nExperience: A coffee shop with a service counter, comfortable seating and clear circulation. Activities: A coffee shop with a service counter, comfortable seating and clear circulation\nPlanned elements: visible service counter with a clear ordering edge; at at the rear side of the main room; Make ordering and drink collection easy to understand; related to Faces the entrance approach; Connects to the seating zone without crossing its circulation; material jute on a small, non-load-bearing interior surface detail; visibility clearly_visible | shared seating island for brief conversation; at in the center of the seating zone; Provide varied places to pause, meet or work briefly; related to Remains in view of the service counter; Leaves a clear route between entrance and ordering edge; material oak-knotty-e190 on flooring; visibility prominent | open route connecting entrance, service and seating; at along the side of the central seating island; Keep customer and staff movement legible and unobstructed; related to Connects entrance, service counter and seating; Does not cut through the main conversation zone; material wool-felt-01 on soft furniture detail; visibility clearly_visible\nMaterial evidence and identity constraints take priority over conflicting scene text.\n\nTHREE MATERIAL IDENTITIES AND APPEARANCE\n\n1. Jute [jute]\nPlacement: a small, non-load-bearing interior surface detail; the framed woven wall insert beside the coffee counter.\nVisibility priority: clearly_visible.\nFinal visual guidance (V3): Pure black, densely woven natural jute textile with a compact square-grid pattern of interlaced horizontal and vertical fiber bundles. Slightly irregular yarns, subtle raised intersections, fine fiber fuzz, and narrow nearly opaque gaps. Mostly flat with gentle woven relief, dry matte finish, and minimal gray highlights revealing texture. Keep the entire textile surface distinctly black and visibly woven, not smooth, glossy, or perforated.\nApplication guidance: For conceptual interior rendering, use a clearly visible textile application area without allowing surrounding warm wood finishes to change the fabric's pure black appearance. Application placement and visible area belong to the SpatialPlan, not to the permanent material identity definition.\nAvoid: carbon fiber; smooth black plastic; generic beige basket mat when sample is dark; glossy mesh; beige or straw-yellow jute; black painted wall without woven texture; reproduce incidental white speck or photo background wood.\n\n2. Oak Knotty E190 [oak-knotty-e190]\nPlacement: flooring; the open floor between the counter and seating.\nVisibility priority: prominent.\nFinal visual guidance (V3): Oak Knotty E190: natural light oak brown flooring with a subtle warm yellow undertone, fine dense linear oak grain, moderate natural tone variation, matte non-reflective finish, visually smooth surface, and occasional restrained natural knots. Show natural oak planks approximately 190 mm wide, with subtle staggered end joints and narrow realistic seams. Avoid gray-brown oak, orange-heavy wood, glossy finish, oversized knots, and repetitive fake wood grain.\nFlooring guidance: Show wide oak floor planks with the visual impression of approximately 190 mm plank width, arranged in parallel rows with subtle staggered end joints and narrow realistic seams. The wood grain should follow the length of each plank. The floor should read clearly as natural oak plank flooring, not a flat printed wood pattern.\nAvoid: uniform laminate-like beige; walnut/teak character; orange synthetic sheen; knot-free generic oak; invented large, numerous high-contrast knots inconsistent with photographed piece; printing the incidental red marks seen on the sample; overly saturated orange or yellow wood; uniform horizontal stripes without natural grain irregularity; using the flooring SKU on an unsupported countertop without a product application check.\n\n3. Wool Felt [wool-felt-01]\nPlacement: soft furniture detail; the felt face of the seating-back panel in the foreground.\nVisibility priority: clearly_visible.\nFinal visual guidance (V3): Soft warm ivory-white wool felt with a dense non-woven surface of clearly visible, fine interlocked fibers. Noticeably fuzzy and gently fluffy, with an exceptionally soft plush texture and subtle wispy fibers. Mostly diffused light with a very slight soft sheen, without glossy highlights. Preserve the natural fibrous character, avoiding regular woven patterns, smooth synthetic foam, coarse wool clumps, or exaggerated long fur.\nApplication guidance: Keep Wool Felt open for conceptual tactile and spatial exploration, including tactile surfaces, soft furniture-facing elements, spatial partitions, sculptural fiber installations, material-based light and shadow compositions, experimental wall or interior features and other nontraditional applications. These are conceptual possibilities only. Do not claim structural, acoustic, thermal, fire, legal or installation suitability from appearance or touch. Do not permanently restrict the material to upholstery or acoustic panels, and do not implement application decisions in the permanent material identity.\nAvoid: jute weave; smooth painted panel; concrete; claims of acoustic/fire rating without evidence; bright glossy ceramic white; smooth plaster or painted wall in place of felt; coarse woven basket pattern; background wood texture copied onto felt.\n\nFINAL COMPOSITION CONSTRAINTS\nPreserve the supplied base-room architecture, windows, scale, viewpoint and perspective.\nCamera: One eye-level interior view showing counter, floor and seating-back panel together.\nLighting: Soft natural light with gentle directional detail; retain each sample tone and sheen.\nExpress the selected materials according to their assigned roles in the spatial proposal without forcing equal prominence, separate large surfaces or unobstructed display.\nRender the composition photorealistically, preserving material identity and believable texture scale and light response.\nDo not produce a sample board, collage or split screen. Do not invent dimensions, coatings, optical metrics, structural, fire or acoustic performance.\nMaterial placements are visualization concepts; installation suitability and physical performance are not certified. Photo colors and gloss are qualitative, not calibrated measurements.",
+  "promptLength": 6659,
+  "sections": {
+    "spaceContext": "SPACE CONTEXT\nCreate one coherent coffee shop spatial composition.\nOriginal user design brief: A coffee shop with a service counter, comfortable seating and clear circulation.\nPlan layout intent (scene guidance only): Arrange a working coffee counter and seating with integrated material details.\nExperience: A coffee shop with a service counter, comfortable seating and clear circulation. Activities: A coffee shop with a service counter, comfortable seating and clear circulation\nPlanned elements: visible service counter with a clear ordering edge; at at the rear side of the main room; Make ordering and drink collection easy to understand; related to Faces the entrance approach; Connects to the seating zone without crossing its circulation; material jute on a small, non-load-bearing interior surface detail; visibility clearly_visible | shared seating island for brief conversation; at in the center of the seating zone; Provide varied places to pause, meet or work briefly; related to Remains in view of the service counter; Leaves a clear route between entrance and ordering edge; material oak-knotty-e190 on flooring; visibility prominent | open route connecting entrance, service and seating; at along the side of the central seating island; Keep customer and staff movement legible and unobstructed; related to Connects entrance, service counter and seating; Does not cut through the main conversation zone; material wool-felt-01 on soft furniture detail; visibility clearly_visible\nMaterial evidence and identity constraints take priority over conflicting scene text.",
+    "materials": [
+      "1. Jute [jute]\nPlacement: a small, non-load-bearing interior surface detail; the framed woven wall insert beside the coffee counter.\nVisibility priority: clearly_visible.\nFinal visual guidance (V3): Pure black, densely woven natural jute textile with a compact square-grid pattern of interlaced horizontal and vertical fiber bundles. Slightly irregular yarns, subtle raised intersections, fine fiber fuzz, and narrow nearly opaque gaps. Mostly flat with gentle woven relief, dry matte finish, and minimal gray highlights revealing texture. Keep the entire textile surface distinctly black and visibly woven, not smooth, glossy, or perforated.\nApplication guidance: For conceptual interior rendering, use a clearly visible textile application area without allowing surrounding warm wood finishes to change the fabric's pure black appearance. Application placement and visible area belong to the SpatialPlan, not to the permanent material identity definition.\nAvoid: carbon fiber; smooth black plastic; generic beige basket mat when sample is dark; glossy mesh; beige or straw-yellow jute; black painted wall without woven texture; reproduce incidental white speck or photo background wood.",
+      "2. Oak Knotty E190 [oak-knotty-e190]\nPlacement: flooring; the open floor between the counter and seating.\nVisibility priority: prominent.\nFinal visual guidance (V3): Oak Knotty E190: natural light oak brown flooring with a subtle warm yellow undertone, fine dense linear oak grain, moderate natural tone variation, matte non-reflective finish, visually smooth surface, and occasional restrained natural knots. Show natural oak planks approximately 190 mm wide, with subtle staggered end joints and narrow realistic seams. Avoid gray-brown oak, orange-heavy wood, glossy finish, oversized knots, and repetitive fake wood grain.\nFlooring guidance: Show wide oak floor planks with the visual impression of approximately 190 mm plank width, arranged in parallel rows with subtle staggered end joints and narrow realistic seams. The wood grain should follow the length of each plank. The floor should read clearly as natural oak plank flooring, not a flat printed wood pattern.\nAvoid: uniform laminate-like beige; walnut/teak character; orange synthetic sheen; knot-free generic oak; invented large, numerous high-contrast knots inconsistent with photographed piece; printing the incidental red marks seen on the sample; overly saturated orange or yellow wood; uniform horizontal stripes without natural grain irregularity; using the flooring SKU on an unsupported countertop without a product application check.",
+      "3. Wool Felt [wool-felt-01]\nPlacement: soft furniture detail; the felt face of the seating-back panel in the foreground.\nVisibility priority: clearly_visible.\nFinal visual guidance (V3): Soft warm ivory-white wool felt with a dense non-woven surface of clearly visible, fine interlocked fibers. Noticeably fuzzy and gently fluffy, with an exceptionally soft plush texture and subtle wispy fibers. Mostly diffused light with a very slight soft sheen, without glossy highlights. Preserve the natural fibrous character, avoiding regular woven patterns, smooth synthetic foam, coarse wool clumps, or exaggerated long fur.\nApplication guidance: Keep Wool Felt open for conceptual tactile and spatial exploration, including tactile surfaces, soft furniture-facing elements, spatial partitions, sculptural fiber installations, material-based light and shadow compositions, experimental wall or interior features and other nontraditional applications. These are conceptual possibilities only. Do not claim structural, acoustic, thermal, fire, legal or installation suitability from appearance or touch. Do not permanently restrict the material to upholstery or acoustic panels, and do not implement application decisions in the permanent material identity.\nAvoid: jute weave; smooth painted panel; concrete; claims of acoustic/fire rating without evidence; bright glossy ceramic white; smooth plaster or painted wall in place of felt; coarse woven basket pattern; background wood texture copied onto felt."
+    ],
+    "composition": "FINAL COMPOSITION CONSTRAINTS\nPreserve the supplied base-room architecture, windows, scale, viewpoint and perspective.\nCamera: One eye-level interior view showing counter, floor and seating-back panel together.\nLighting: Soft natural light with gentle directional detail; retain each sample tone and sheen.\nExpress the selected materials according to their assigned roles in the spatial proposal without forcing equal prominence, separate large surfaces or unobstructed display.\nRender the composition photorealistically, preserving material identity and believable texture scale and light response.\nDo not produce a sample board, collage or split screen. Do not invent dimensions, coatings, optical metrics, structural, fire or acoustic performance.\nMaterial placements are visualization concepts; installation suitability and physical performance are not certified. Photo colors and gloss are qualitative, not calibrated measurements."
+  },
+  "materials": [
+    {
+      "materialId": "jute",
+      "name": "Jute",
+      "category": "Fabric",
+      "profileVersion": "2.0.0",
+      "identity": "",
+      "variantId": null,
+      "application": "a small, non-load-bearing interior surface detail",
+      "location": "the framed woven wall insert beside the coffee counter",
+      "applicationStatus": "needs_application_review",
+      "visibility": "clearly_visible",
+      "appearance": {
+        "included": [
+          {
+            "field": "Color",
+            "text": "very dark charcoal / near-black",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Tone variation",
+            "text": "subtle darker gaps between threads; tiny strand-to-strand gray variations",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Texture",
+            "text": "visible repeating coarse interlaced woven grid, with distinct horizontal/vertical thread bundles and small dark interstices",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Finish",
+            "text": "predominantly matte; no strong specular shine observed",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Reflection",
+            "text": "appears low under this photograph; not measured",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Texture scale",
+            "text": "Coarse visible crossing thread bundles; no ruler",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Distinctive features",
+            "text": "slight irregularity and loose fibers at cut edges; matte fibrous relief, not smooth flat black",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          }
+        ],
+        "omitted": []
+      },
+      "finalVisualDefinition": {
+        "appearance": "Pure black woven jute textile with densely interlaced horizontal and vertical natural fiber yarns, forming a compact, small-scale square-grid weave. The yarn bundles are slightly irregular, with visible over-under intersections, subtle fiber fuzz, and narrow dark gaps that remain nearly opaque. The surface is predominantly flat with gentle raised weave intersections, creating a subtle tactile texture rather than pronounced roughness. Dry, matte, non-reflective finish. Soft directional lighting may reveal slight gray highlights along the raised fibers, but the overall material must remain distinctly black.",
+        "confirmedCharacteristics": {
+          "color": "Pure black",
+          "pattern": "Dense, small-scale orthogonal woven grid",
+          "structure": "Interlaced natural fiber bundles",
+          "touch": "Slight woven relief, generally flat surface",
+          "gaps": "Narrow and nearly opaque",
+          "finishAppearance": "Dry, matte and non-reflective",
+          "fiberDetails": "Slight irregularity and limited fuzz visible in original photographs"
+        },
+        "avoid": [
+          "generic burlap coloration",
+          "wicker or rattan appearance",
+          "large open mesh",
+          "perforated rubber",
+          "leather",
+          "glossy synthetic fabric",
+          "featureless flat black surfaces",
+          "exaggerated weave depth",
+          "oversized gaps",
+          "excessive fiber fuzz"
+        ],
+        "applicationGuidance": "For conceptual interior rendering, use a clearly visible textile application area without allowing surrounding warm wood finishes to change the fabric's pure black appearance. Application placement and visible area belong to the SpatialPlan, not to the permanent material identity definition.",
+        "compactPromptBlock": "Pure black, densely woven natural jute textile with a compact square-grid pattern of interlaced horizontal and vertical fiber bundles. Slightly irregular yarns, subtle raised intersections, fine fiber fuzz, and narrow nearly opaque gaps. Mostly flat with gentle woven relief, dry matte finish, and minimal gray highlights revealing texture. Keep the entire textile surface distinctly black and visibly woven, not smooth, glossy, or perforated.",
+        "provenance": {
+          "appearance": {
+            "classification": "photo_observation_plus_user_confirmed_visual_characteristics",
+            "note": "Color, appearance and fiber details come from the user-provided real sample photographs; pure black color, tactile relief and near-opaque gaps were explicitly confirmed by the user. This does not establish physical performance."
+          },
+          "applicationGuidance": {
+            "classification": "design_guidance",
+            "note": "Conceptual visualization placement only; it is not an installation or performance approval."
+          },
+          "avoid": {
+            "classification": "design_guidance",
+            "note": "Rendering exclusions only; they are not product specifications."
+          }
+        }
+      },
+      "visualProfileVersion": "V3",
+      "forbiddenSubstitutions": [
+        "carbon fiber",
+        "smooth black plastic",
+        "generic beige basket mat when sample is dark",
+        "glossy mesh",
+        "beige or straw-yellow jute",
+        "black painted wall without woven texture",
+        "reproduce incidental white speck or photo background wood"
+      ],
+      "generationReady": false
+    },
+    {
+      "materialId": "oak-knotty-e190",
+      "name": "Oak Knotty E190",
+      "category": "Wood",
+      "profileVersion": "2.0.0",
+      "identity": "",
+      "variantId": null,
+      "application": "flooring",
+      "location": "the open floor between the counter and seating",
+      "applicationStatus": "needs_application_review",
+      "visibility": "prominent",
+      "appearance": {
+        "included": [
+          {
+            "field": "Color",
+            "text": "muted light-to-medium warm tan oak-brown with slightly gray/neutral cast in supplied photo",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Tone variation",
+            "text": "subtle lighter warm beige wood bands and narrow darker brown grain lines; some irregular darker patches",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Texture",
+            "text": "fine-to-moderate, closely spaced, mostly horizontal continuous linear wood grain across the sample with natural undulations; sparse small irregular darker features",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Finish",
+            "text": "visually low sheen or satin; no strong mirror-like highlight in the photograph (finish type unconfirmed)",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Reflection",
+            "text": "diffuse to low-sheen in this photo; not measured",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Texture scale",
+            "text": "Fine-to-moderate closely spaced grain; no ruler",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Distinctive features",
+            "text": "gentle long wavy grain variation and small irregular darker patches; natural variation rather than uniform digitally repeated wood pattern",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          }
+        ],
+        "omitted": []
+      },
+      "finalVisualDefinition": {
+        "appearance": "Natural light oak brown with a subtle warm yellow undertone and moderate natural variation between lighter and slightly deeper brown areas. Fine, densely spaced linear oak grain with delicate darker brown lines and soft, gentle grain movement. The surface looks matte and non-reflective, with a visually smooth finish rather than a heavily textured or rough surface. Occasional natural knots and mild darker grain irregularities may appear across some planks, but they should remain restrained and authentic, not exaggerated or overly dramatic.",
+        "flooringGuidance": "Show wide oak floor planks with the visual impression of approximately 190 mm plank width, arranged in parallel rows with subtle staggered end joints and narrow realistic seams. The wood grain should follow the length of each plank. The floor should read clearly as natural oak plank flooring, not a flat printed wood pattern.",
+        "avoid": [
+          "gray-brown or desaturated taupe oak",
+          "deep brown wood",
+          "orange-heavy wood",
+          "glossy varnished surfaces",
+          "strongly embossed texture",
+          "completely knot-free uniform flooring",
+          "oversized dark rustic knots",
+          "exaggerated contrast between planks",
+          "fake repetitive wood grain patterns"
+        ],
+        "compactPromptBlock": "Oak Knotty E190: natural light oak brown flooring with a subtle warm yellow undertone, fine dense linear oak grain, moderate natural tone variation, matte non-reflective finish, visually smooth surface, and occasional restrained natural knots. Show natural oak planks approximately 190 mm wide, with subtle staggered end joints and narrow realistic seams. Avoid gray-brown oak, orange-heavy wood, glossy finish, oversized knots, and repetitive fake wood grain.",
+        "provenance": {
+          "appearance": {
+            "classification": "user_confirmed_visual_definition",
+            "note": "Final visual direction confirmed by the user from the physical sample and review of the supplied photo; this is appearance guidance, not a calibrated measurement or physical-performance certification."
+          },
+          "flooringGuidance": {
+            "classification": "design_guidance",
+            "note": "Parallel plank installation, staggered joints and approximately 190 mm visual plank width are rendering guidance. The approximate width is based on the referenced Tokyo Koei product information and does not certify installation suitability."
+          },
+          "avoid": {
+            "classification": "design_guidance",
+            "note": "Rendering exclusions only; they are not product specifications."
+          }
+        },
+        "confirmedCharacteristics": {
+          "primaryColor": "Natural light brown with subtle warm yellow undertone",
+          "grain": "Dense, fine linear oak grain with delicate darker lines and gentle movement",
+          "knots": "Occasional subtle natural knots and restrained darker irregularities",
+          "finish": "Predominantly matte and non-reflective",
+          "tactileSurface": "Broadly smooth visual/tactile surface; grain visible but not noticeably raised",
+          "variation": "Moderate natural variation between lighter and slightly deeper brown areas",
+          "avoid": [
+            "gray-taupe cast",
+            "exaggerated rustic grain"
+          ]
+        }
+      },
+      "visualProfileVersion": "V3",
+      "forbiddenSubstitutions": [
+        "uniform laminate-like beige",
+        "walnut/teak character",
+        "orange synthetic sheen",
+        "knot-free generic oak",
+        "invented large, numerous high-contrast knots inconsistent with photographed piece",
+        "printing the incidental red marks seen on the sample",
+        "overly saturated orange or yellow wood",
+        "uniform horizontal stripes without natural grain irregularity",
+        "using the flooring SKU on an unsupported countertop without a product application check"
+      ],
+      "generationReady": false
+    },
+    {
+      "materialId": "wool-felt-01",
+      "name": "Wool Felt",
+      "category": "Textile",
+      "profileVersion": "2.0.0",
+      "identity": "",
+      "variantId": null,
+      "application": "soft furniture detail",
+      "location": "the felt face of the seating-back panel in the foreground",
+      "applicationStatus": "needs_application_review",
+      "visibility": "clearly_visible",
+      "appearance": {
+        "included": [
+          {
+            "field": "Color",
+            "text": "warm off-white / soft ivory, slightly cream-tinted in this photo",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1",
+              "sample-photo-2"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Tone variation",
+            "text": "subtle shadowing and gentle fiber tone variation; no strong printed pattern",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1",
+              "sample-photo-2"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Texture",
+            "text": "fine, dense, nonwoven felted surface, nearly uniform from distance with short soft fiber fuzz and blurred fibrous edges",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1",
+              "sample-photo-2"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Finish",
+            "text": "matte, soft diffuse appearance; no glossy highlights observed",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1",
+              "sample-photo-2"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Reflection",
+            "text": "appears diffuse, low specular; not measured",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1",
+              "sample-photo-2"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Texture scale",
+            "text": "Fine dense short fibers; no ruler",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1",
+              "sample-photo-2"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          },
+          {
+            "field": "Distinctive features",
+            "text": "soft, low-contrast fiber detail and slightly fuzzy edges; no prominent stripes, grain or artificial geometric motif",
+            "evidence": "photo_observation",
+            "sourceIds": [
+              "sample-photo-1",
+              "sample-photo-2"
+            ],
+            "verificationStatus": "observed_uncalibrated"
+          }
+        ],
+        "omitted": []
+      },
+      "finalVisualDefinition": {
+        "appearance": "Soft warm ivory-white wool felt with a dense, visibly fibrous, non-woven surface. The primary color is a gentle warm creamy ivory-white, rather than stark cool white, strong yellow or dark beige. The surface is formed by fine, irregularly interlocked fibers that create a noticeably fuzzy, gently fluffy appearance. Individual fine fibers and soft wispy strands are clearly visible, particularly under close observation and around the sample perimeter. The fibers are distributed in overlapping, irregular directions without a regular woven grid, warp-and-weft pattern, knitted loop construction or strong directional grain. The tactile surface is exceptionally soft and plush, with a distinct fibrous, gently cushioned sensation. The overall felt face appears relatively even and continuous while retaining fine surface fuzz and slight local variation in fiber density. The material has a soft, light-absorbing appearance. Most illumination is diffusely scattered by the fibers, with a very slight, gentle sheen under appropriate lighting rather than a perfectly flat matte appearance. It does not create distinct glossy highlights, hard reflections or polished surface effects. Natural-looking tonal changes are subtle and result from overlapping fine fibers and lighting, not printed decoration or large patches of contrasting color. The overall appearance should read as dense, warm ivory-white, tactile felt with clearly visible fine fibers, soft plushness, gentle fuzz and extremely restrained surface sheen. Avoid transforming the material into smooth synthetic foam, woven linen, fluffy long-pile fur, coarse wool clumps or shiny upholstery fabric.",
+        "confirmedCharacteristics": {
+          "primaryColor": "Warm ivory-white / soft creamy white with a slightly warm undertone",
+          "tactileQuality": "Exceptionally soft and noticeably plush, with a clear fibrous sensation; exact compressibility and mechanical properties are unverified",
+          "fiberVisibility": "Clearly visible fine fibers, irregularly overlapping wispy strands and noticeable surface fuzz",
+          "fiberStructure": "Dense, irregularly interlocked non-woven fibers without a regular woven grid",
+          "opticalFinish": "Predominantly diffuse with a very slight soft sheen; not fully glossy and not completely flat matte",
+          "surfaceCharacter": "Relatively even and continuous felt face with gentle fluffy variation and no strong directional grain"
+        },
+        "photoObservations": {
+          "classification": "photo_observation_reported_by_user",
+          "observations": [
+            "Warm off-white or ivory felt face",
+            "Dense fuzzy surface coverage",
+            "Irregularly distributed fine fibers",
+            "Slightly visible wispy strands near the perimeter",
+            "No obvious regular woven pattern",
+            "No prominent glossy reflections",
+            "Relatively even frontal face",
+            "Square mounted sample or presentation format"
+          ],
+          "note": "The square sample format, support structure, adhesive, presentation surface and photograph background are not inherent material properties."
+        },
+        "avoid": [
+          "pure cold white",
+          "strong yellow coloration",
+          "dark beige felt",
+          "smooth synthetic foam",
+          "sponge texture",
+          "regular woven linen pattern",
+          "visible warp-and-weft grid",
+          "knitted fabric loops",
+          "smooth cotton cloth",
+          "smooth plastic-like surface",
+          "glossy synthetic upholstery",
+          "reflective metallic surface",
+          "ceramic or stone texture",
+          "long shaggy animal fur",
+          "thick curly wool tufts",
+          "heavy tangled wool clumps",
+          "oversized individual fibers",
+          "deep fluffy carpet pile",
+          "artificial repeating patterns",
+          "completely featureless flat white surface",
+          "strong hard specular reflection",
+          "exaggerated surface bumps",
+          "printed texture imitation"
+        ],
+        "applicationGuidance": "Keep Wool Felt open for conceptual tactile and spatial exploration, including tactile surfaces, soft furniture-facing elements, spatial partitions, sculptural fiber installations, material-based light and shadow compositions, experimental wall or interior features and other nontraditional applications. These are conceptual possibilities only. Do not claim structural, acoustic, thermal, fire, legal or installation suitability from appearance or touch. Do not permanently restrict the material to upholstery or acoustic panels, and do not implement application decisions in the permanent material identity.",
+        "compactPromptBlock": "Soft warm ivory-white wool felt with a dense non-woven surface of clearly visible, fine interlocked fibers. Noticeably fuzzy and gently fluffy, with an exceptionally soft plush texture and subtle wispy fibers. Mostly diffused light with a very slight soft sheen, without glossy highlights. Preserve the natural fibrous character, avoiding regular woven patterns, smooth synthetic foam, coarse wool clumps, or exaggerated long fur.",
+        "provenance": {
+          "sampleAssociation": {
+            "classification": "user_confirmed_sample_association",
+            "sourceIds": [
+              "final-v3-user-confirmation",
+              "sample-photo-1",
+              "sample-photo-2"
+            ],
+            "note": "User confirmed that the supplied photographs correspond to the existing wool-felt-01 sample."
+          },
+          "userConfirmed": {
+            "classification": "user_confirmed_visual_characteristics_only",
+            "sourceIds": [
+              "final-v3-user-confirmation"
+            ]
+          },
+          "photoObservations": {
+            "classification": "photo_observation_reported_by_user",
+            "sourceIds": [
+              "sample-photo-1",
+              "sample-photo-2"
+            ]
+          },
+          "unverified": [
+            "Exact fiber composition and wool percentage",
+            "Synthetic fiber percentage",
+            "Fiber diameter, density and thickness",
+            "Acoustic, fire, water, thermal, compression and structural performance",
+            "Manufacturing method, manufacturer and SKU unless separately documented"
+          ]
+        }
+      },
+      "visualProfileVersion": "V3",
+      "forbiddenSubstitutions": [
+        "jute weave",
+        "smooth painted panel",
+        "concrete",
+        "claims of acoustic/fire rating without evidence",
+        "bright glossy ceramic white",
+        "smooth plaster or painted wall in place of felt",
+        "coarse woven basket pattern",
+        "background wood texture copied onto felt"
+      ],
+      "generationReady": false
+    }
+  ],
+  "planSource": "provided",
+  "spatialPlan": {
+    "spaceType": "coffee shop",
+    "designDirection": "Arrange a working coffee counter and seating with integrated material details.",
+    "intentAnalysis": {
+      "activities": [
+        "A coffee shop with a service counter, comfortable seating and clear circulation."
+      ],
+      "experience": "A coffee shop with a service counter, comfortable seating and clear circulation.",
+      "functionalRequirements": [],
+      "constraints": []
+    },
+    "spatialElements": [
+      {
+        "element": "visible service counter with a clear ordering edge",
+        "purpose": "Make ordering and drink collection easy to understand.",
+        "placement": "at the rear side of the main room",
+        "relationships": [
+          "Faces the entrance approach.",
+          "Connects to the seating zone without crossing its circulation."
+        ],
+        "materialId": "jute",
+        "materialApplication": "a small, non-load-bearing interior surface detail",
+        "visibility": "clearly_visible"
+      },
+      {
+        "element": "shared seating island for brief conversation",
+        "purpose": "Provide varied places to pause, meet or work briefly.",
+        "placement": "in the center of the seating zone",
+        "relationships": [
+          "Remains in view of the service counter.",
+          "Leaves a clear route between entrance and ordering edge."
+        ],
+        "materialId": "oak-knotty-e190",
+        "materialApplication": "flooring",
+        "visibility": "prominent"
+      },
+      {
+        "element": "open route connecting entrance, service and seating",
+        "purpose": "Keep customer and staff movement legible and unobstructed.",
+        "placement": "along the side of the central seating island",
+        "relationships": [
+          "Connects entrance, service counter and seating.",
+          "Does not cut through the main conversation zone."
+        ],
+        "materialId": "wool-felt-01",
+        "materialApplication": "soft furniture detail",
+        "visibility": "clearly_visible"
+      }
+    ],
+    "materialAssignments": [
+      {
+        "materialId": "jute",
+        "role": "secondary",
+        "application": "a small, non-load-bearing interior surface detail",
+        "location": "the framed woven wall insert beside the coffee counter",
+        "visibleCue": "Pure black, densely woven natural jute textile with a compact square-grid pattern of interlaced horizontal and vertical fiber bundles. Slightly irregular yarns, subtle raised intersections, fine fiber fuzz, and narrow nearly opaque gaps. Mostly flat with gentle woven relief, dry matte finish, and minimal gray highlights revealing texture. Keep the entire textile surface distinctly black and visibly woven, not smooth, glossy, or perforated.",
+        "visibility": "clearly_visible"
+      },
+      {
+        "materialId": "oak-knotty-e190",
+        "role": "primary",
+        "application": "flooring",
+        "location": "the open floor between the counter and seating",
+        "visibleCue": "Oak Knotty E190: natural light oak brown flooring with a subtle warm yellow undertone, fine dense linear oak grain, moderate natural tone variation, matte non-reflective finish, visually smooth surface, and occasional restrained natural knots. Show natural oak planks approximately 190 mm wide, with subtle staggered end joints and narrow realistic seams. Avoid gray-brown oak, orange-heavy wood, glossy finish, oversized knots, and repetitive fake wood grain.",
+        "visibility": "prominent"
+      },
+      {
+        "materialId": "wool-felt-01",
+        "role": "accent",
+        "application": "soft furniture detail",
+        "location": "the felt face of the seating-back panel in the foreground",
+        "visibleCue": "Soft warm ivory-white wool felt with a dense non-woven surface of clearly visible, fine interlocked fibers. Noticeably fuzzy and gently fluffy, with an exceptionally soft plush texture and subtle wispy fibers. Mostly diffused light with a very slight soft sheen, without glossy highlights. Preserve the natural fibrous character, avoiding regular woven patterns, smooth synthetic foam, coarse wool clumps, or exaggerated long fur.",
+        "visibility": "clearly_visible"
+      }
+    ],
+    "compositionGuidance": {
+      "camera": "One eye-level interior view showing counter, floor and seating-back panel together.",
+      "lighting": "Soft natural light with gentle directional detail; retain each sample tone and sheen."
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "PROFILE_NOT_GENERATION_READY",
+      "materialId": "jute",
+      "details": null
+    },
+    {
+      "code": "PROFILE_NOT_GENERATION_READY",
+      "materialId": "oak-knotty-e190",
+      "details": null
+    },
+    {
+      "code": "PROFILE_NOT_GENERATION_READY",
+      "materialId": "wool-felt-01",
+      "details": null
+    },
+    {
+      "code": "NEEDS_APPLICATION_REVIEW",
+      "materialId": "jute",
+      "details": "a small, non-load-bearing interior surface detail"
+    },
+    {
+      "code": "NEEDS_APPLICATION_REVIEW",
+      "materialId": "oak-knotty-e190",
+      "details": "flooring"
+    },
+    {
+      "code": "NEEDS_APPLICATION_REVIEW",
+      "materialId": "wool-felt-01",
+      "details": "soft furniture detail"
+    }
+  ]
+}

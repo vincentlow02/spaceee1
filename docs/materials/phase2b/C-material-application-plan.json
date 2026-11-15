@@ -1,0 +1,192 @@
+{
+  "source": "app/api/generate-space/route.js:POST",
+  "legacySpatialPlan": {
+    "spaceType": "coffee shop",
+    "designDirection": "Arrange a working coffee counter and seating with integrated material details.",
+    "intentAnalysis": {
+      "activities": [
+        "A coffee shop with a service counter, comfortable seating and clear circulation."
+      ],
+      "experience": "A coffee shop with a service counter, comfortable seating and clear circulation.",
+      "functionalRequirements": [],
+      "constraints": []
+    },
+    "spatialElements": [
+      {
+        "element": "visible service counter with a clear ordering edge",
+        "purpose": "Make ordering and drink collection easy to understand.",
+        "placement": "at the rear side of the main room",
+        "relationships": [
+          "Faces the entrance approach.",
+          "Connects to the seating zone without crossing its circulation."
+        ],
+        "materialId": "jute",
+        "materialApplication": "a small, non-load-bearing interior surface detail",
+        "visibility": "clearly_visible"
+      },
+      {
+        "element": "shared seating island for brief conversation",
+        "purpose": "Provide varied places to pause, meet or work briefly.",
+        "placement": "in the center of the seating zone",
+        "relationships": [
+          "Remains in view of the service counter.",
+          "Leaves a clear route between entrance and ordering edge."
+        ],
+        "materialId": "oak-knotty-e190",
+        "materialApplication": "flooring",
+        "visibility": "prominent"
+      },
+      {
+        "element": "open route connecting entrance, service and seating",
+        "purpose": "Keep customer and staff movement legible and unobstructed.",
+        "placement": "along the side of the central seating island",
+        "relationships": [
+          "Connects entrance, service counter and seating.",
+          "Does not cut through the main conversation zone."
+        ],
+        "materialId": "wool-felt-01",
+        "materialApplication": "soft furniture detail",
+        "visibility": "clearly_visible"
+      }
+    ],
+    "materialAssignments": [
+      {
+        "materialId": "jute",
+        "application": "a small, non-load-bearing interior surface detail",
+        "location": "the framed woven wall insert beside the coffee counter",
+        "visualCue": "Pure black, densely woven natural jute textile with a compact square-grid pattern of interlaced horizontal and vertical fiber bundles. Slightly irregular yarns, subtle raised intersections, fine fiber fuzz, and narrow nearly opaque gaps. Mostly flat with gentle woven relief, dry matte finish, and minimal gray highlights revealing texture. Keep the entire textile surface distinctly black and visibly woven, not smooth, glossy, or perforated.",
+        "role": "secondary",
+        "visibility": "clearly_visible"
+      },
+      {
+        "materialId": "oak-knotty-e190",
+        "application": "flooring",
+        "location": "the open floor between the counter and seating",
+        "visualCue": "Oak Knotty E190: natural light oak brown flooring with a subtle warm yellow undertone, fine dense linear oak grain, moderate natural tone variation, matte non-reflective finish, visually smooth surface, and occasional restrained natural knots. Show natural oak planks approximately 190 mm wide, with subtle staggered end joints and narrow realistic seams. Avoid gray-brown oak, orange-heavy wood, glossy finish, oversized knots, and repetitive fake wood grain.",
+        "role": "primary",
+        "visibility": "prominent"
+      },
+      {
+        "materialId": "wool-felt-01",
+        "application": "soft furniture detail",
+        "location": "the felt face of the seating-back panel in the foreground",
+        "visualCue": "Soft warm ivory-white wool felt with a dense non-woven surface of clearly visible, fine interlocked fibers. Noticeably fuzzy and gently fluffy, with an exceptionally soft plush texture and subtle wispy fibers. Mostly diffused light with a very slight soft sheen, without glossy highlights. Preserve the natural fibrous character, avoiding regular woven patterns, smooth synthetic foam, coarse wool clumps, or exaggerated long fur.",
+        "role": "accent",
+        "visibility": "clearly_visible"
+      }
+    ],
+    "composition": {
+      "camera": "One eye-level interior view showing counter, floor and seating-back panel together.",
+      "lighting": "Soft natural light with gentle directional detail; retain each sample tone and sheen."
+    }
+  },
+  "shadowValidatedSpatialPlan": {
+    "spaceType": "coffee shop",
+    "designDirection": "Arrange a working coffee counter and seating with integrated material details.",
+    "intentAnalysis": {
+      "activities": [
+        "A coffee shop with a service counter, comfortable seating and clear circulation."
+      ],
+      "experience": "A coffee shop with a service counter, comfortable seating and clear circulation.",
+      "functionalRequirements": [],
+      "constraints": []
+    },
+    "spatialElements": [
+      {
+        "element": "visible service counter with a clear ordering edge",
+        "purpose": "Make ordering and drink collection easy to understand.",
+        "placement": "at the rear side of the main room",
+        "relationships": [
+          "Faces the entrance approach.",
+          "Connects to the seating zone without crossing its circulation."
+        ],
+        "materialId": "jute",
+        "materialApplication": "a small, non-load-bearing interior surface detail",
+        "visibility": "clearly_visible"
+      },
+      {
+        "element": "shared seating island for brief conversation",
+        "purpose": "Provide varied places to pause, meet or work briefly.",
+        "placement": "in the center of the seating zone",
+        "relationships": [
+          "Remains in view of the service counter.",
+          "Leaves a clear route between entrance and ordering edge."
+        ],
+        "materialId": "oak-knotty-e190",
+        "materialApplication": "flooring",
+        "visibility": "prominent"
+      },
+      {
+        "element": "open route connecting entrance, service and seating",
+        "purpose": "Keep customer and staff movement legible and unobstructed.",
+        "placement": "along the side of the central seating island",
+        "relationships": [
+          "Connects entrance, service counter and seating.",
+          "Does not cut through the main conversation zone."
+        ],
+        "materialId": "wool-felt-01",
+        "materialApplication": "soft furniture detail",
+        "visibility": "clearly_visible"
+      }
+    ],
+    "materialAssignments": [
+      {
+        "materialId": "jute",
+        "role": "secondary",
+        "application": "a small, non-load-bearing interior surface detail",
+        "location": "the framed woven wall insert beside the coffee counter",
+        "visibleCue": "Pure black, densely woven natural jute textile with a compact square-grid pattern of interlaced horizontal and vertical fiber bundles. Slightly irregular yarns, subtle raised intersections, fine fiber fuzz, and narrow nearly opaque gaps. Mostly flat with gentle woven relief, dry matte finish, and minimal gray highlights revealing texture. Keep the entire textile surface distinctly black and visibly woven, not smooth, glossy, or perforated.",
+        "visibility": "clearly_visible"
+      },
+      {
+        "materialId": "oak-knotty-e190",
+        "role": "primary",
+        "application": "flooring",
+        "location": "the open floor between the counter and seating",
+        "visibleCue": "Oak Knotty E190: natural light oak brown flooring with a subtle warm yellow undertone, fine dense linear oak grain, moderate natural tone variation, matte non-reflective finish, visually smooth surface, and occasional restrained natural knots. Show natural oak planks approximately 190 mm wide, with subtle staggered end joints and narrow realistic seams. Avoid gray-brown oak, orange-heavy wood, glossy finish, oversized knots, and repetitive fake wood grain.",
+        "visibility": "prominent"
+      },
+      {
+        "materialId": "wool-felt-01",
+        "role": "accent",
+        "application": "soft furniture detail",
+        "location": "the felt face of the seating-back panel in the foreground",
+        "visibleCue": "Soft warm ivory-white wool felt with a dense non-woven surface of clearly visible, fine interlocked fibers. Noticeably fuzzy and gently fluffy, with an exceptionally soft plush texture and subtle wispy fibers. Mostly diffused light with a very slight soft sheen, without glossy highlights. Preserve the natural fibrous character, avoiding regular woven patterns, smooth synthetic foam, coarse wool clumps, or exaggerated long fur.",
+        "visibility": "clearly_visible"
+      }
+    ],
+    "compositionGuidance": {
+      "camera": "One eye-level interior view showing counter, floor and seating-back panel together.",
+      "lighting": "Soft natural light with gentle directional detail; retain each sample tone and sheen."
+    }
+  },
+  "materials": [
+    {
+      "materialId": "jute",
+      "name": "Jute",
+      "application": "a small, non-load-bearing interior surface detail",
+      "location": "the framed woven wall insert beside the coffee counter",
+      "visibility": "clearly_visible",
+      "applicationStatus": "needs_application_review",
+      "matchesProductionPlan": true
+    },
+    {
+      "materialId": "oak-knotty-e190",
+      "name": "Oak Knotty E190",
+      "application": "flooring",
+      "location": "the open floor between the counter and seating",
+      "visibility": "prominent",
+      "applicationStatus": "needs_application_review",
+      "matchesProductionPlan": true
+    },
+    {
+      "materialId": "wool-felt-01",
+      "name": "Wool Felt",
+      "application": "soft furniture detail",
+      "location": "the felt face of the seating-back panel in the foreground",
+      "visibility": "clearly_visible",
+      "applicationStatus": "needs_application_review",
+      "matchesProductionPlan": true
+    }
+  ]
+}

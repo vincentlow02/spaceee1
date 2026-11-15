@@ -1,0 +1,12 @@
+.overlay[data-state="open"] { animation: fadeIn 180ms ease-out; }
+.overlay[data-state="closed"] { animation: fadeIn 180ms ease-in reverse; }
+.content { --sheet-x: 0; --sheet-y: 0; }
+.content[data-side="left"] { --sheet-x: -100%; }
+.content[data-side="right"] { --sheet-x: 100%; }
+.content[data-side="top"] { --sheet-y: -100%; }
+.content[data-side="bottom"] { --sheet-y: 100%; }
+.content[data-state="open"] { animation: slideIn 220ms cubic-bezier(.2,.7,.2,1); }
+.content[data-state="closed"] { animation: slideIn 180ms ease-in reverse; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { transform: translate(var(--sheet-x), var(--sheet-y)); } to { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) { .overlay, .content { animation: none !important; } }

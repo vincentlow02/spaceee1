@@ -1,0 +1,2893 @@
+{
+  "metadata": {
+    "name": "Spaceee Material x Space Application Matrix",
+    "version": "v1.0",
+    "status": "design_candidate_not_physical_certification",
+    "material_count": 15,
+    "space_count": 6,
+    "rule_count": 90,
+    "rule_version": "v1.0",
+    "space_types": [
+      {
+        "id": "living-room",
+        "name": "Living Room"
+      },
+      {
+        "id": "personal-lounge",
+        "name": "Personal Lounge"
+      },
+      {
+        "id": "tea-room",
+        "name": "Tea Room"
+      },
+      {
+        "id": "bedroom",
+        "name": "Bedroom"
+      },
+      {
+        "id": "bathroom",
+        "name": "Bathroom"
+      },
+      {
+        "id": "studio",
+        "name": "Studio"
+      }
+    ],
+    "notes": [
+      "Space IDs are canonical proposed slugs; compare against the actual IDs in spaceTypes.js before import.",
+      "Rules are candidate design guidance, not certified physical properties.",
+      "No new material visuals are inferred; use existing verified V3 profiles at runtime.",
+      "In wet rooms, never assume a general material or decorative sheet is water rated.",
+      "No forced placement of all three if there is no credible dry/wet suitable location."
+    ]
+  },
+  "rules": [
+    {
+      "material_id": "japanese-igusa",
+      "material_name": "Japanese Igusa",
+      "material_family": "Natural fiber woven mat",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A coherent tatami or rush-woven floor seating island",
+        "A full woven low-seating platform finish"
+      ],
+      "secondary_candidates": [
+        "A woven screen panel in a dry lounge zone",
+        "A built-in floor bench mat"
+      ],
+      "detail_candidates": [
+        "A removable seat cushion facing"
+      ],
+      "avoid": [
+        "Wet flooring",
+        "Structural load-bearing rush elements",
+        "Tiny framed samples"
+      ],
+      "design_intent": "Use the natural rush mat as a habitable tactile plane with legible strand rhythm.",
+      "review_note_zh": "优先把蔺草变成可接触的完整坐席，不只做装饰板。",
+      "material_visual_identity": "Yellow-green fine woven rush, matte, with narrow parallel strands and fine cross ties",
+      "global_unverified": "Sample SKU and exact hue still require physical confirmation",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "japanese-igusa",
+      "material_name": "Japanese Igusa",
+      "material_family": "Natural fiber woven mat",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A floor-level meditation or reading platform in dry zone",
+        "A continuous woven surface on a lounging daybed"
+      ],
+      "secondary_candidates": [
+        "A low chair mat",
+        "A sliding woven separator in the reading zone"
+      ],
+      "detail_candidates": [
+        "A full-size removable kneeling pad"
+      ],
+      "avoid": [
+        "Wet area flooring",
+        "Support structure made only of rush",
+        "Decorative postcard panel"
+      ],
+      "design_intent": "Let the rush surface establish a calm personal retreat through a reachable sitting plane.",
+      "review_note_zh": "营造独处和放松的触感，保持草编方向。",
+      "material_visual_identity": "Yellow-green fine woven rush, matte, with narrow parallel strands and fine cross ties",
+      "global_unverified": "Sample SKU and exact hue still require physical confirmation",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "japanese-igusa",
+      "material_name": "Japanese Igusa",
+      "material_family": "Natural fiber woven mat",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A coherent tatami-style tea seating surface",
+        "A woven floor seating platform surrounding a tea table"
+      ],
+      "secondary_candidates": [
+        "A dry wall-side rush panel integrated with alcove",
+        "A full woven floor cushion"
+      ],
+      "detail_candidates": [
+        "A kneeling mat at the tea setting"
+      ],
+      "avoid": [
+        "Shower or saturated floor",
+        "Tea-kettle heat contact",
+        "Framed sample square"
+      ],
+      "design_intent": "Make rush weave a functional part of tea seating, keeping the tea setting unobstructed.",
+      "review_note_zh": "茶室中的自然优先选项，不能覆盖热茶器具。",
+      "material_visual_identity": "Yellow-green fine woven rush, matte, with narrow parallel strands and fine cross ties",
+      "global_unverified": "Sample SKU and exact hue still require physical confirmation",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "japanese-igusa",
+      "material_name": "Japanese Igusa",
+      "material_family": "Natural fiber woven mat",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A tatami-inspired dry floor resting zone beside the bed",
+        "A woven seating platform under a bedroom reading area"
+      ],
+      "secondary_candidates": [
+        "A full woven bench seating surface",
+        "A foldable floor mat"
+      ],
+      "detail_candidates": [
+        "A reachable bedside kneeling mat"
+      ],
+      "avoid": [
+        "Direct shower exposure",
+        "Fabric-looking bed linen",
+        "Load-bearing wood substitution"
+      ],
+      "design_intent": "Use a sizable dry woven surface where barefoot tactility is plausible.",
+      "review_note_zh": "卧室内强调干区、完整面和触感。",
+      "material_visual_identity": "Yellow-green fine woven rush, matte, with narrow parallel strands and fine cross ties",
+      "global_unverified": "Sample SKU and exact hue still require physical confirmation",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "japanese-igusa",
+      "material_name": "Japanese Igusa",
+      "material_family": "Natural fiber woven mat",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A removable, dry-side sitting platform mat only when a separate dry zone exists",
+        "Protected cabinet face with verified mounting"
+      ],
+      "detail_candidates": [
+        "A removable woven accessory kept away from splash"
+      ],
+      "avoid": [
+        "Wet bath floor",
+        "Bathtub inner lining",
+        "Shower wall",
+        "Permanent moisture exposure"
+      ],
+      "design_intent": "If no distinctly dry area exists, do not force rush material into the bathroom image.",
+      "review_note_zh": "紧凑全湿浴室可以无法可靠展示，明确允许不强放。",
+      "material_visual_identity": "Yellow-green fine woven rush, matte, with narrow parallel strands and fine cross ties",
+      "global_unverified": "Sample SKU and exact hue still require physical confirmation",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "japanese-igusa",
+      "material_name": "Japanese Igusa",
+      "material_family": "Natural fiber woven mat",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A dry-zone woven break-area floor seating module",
+        "A textured sitting platform away from craft liquids"
+      ],
+      "secondary_candidates": [
+        "A non-structural sliding divider",
+        "A lounge bench mat"
+      ],
+      "detail_candidates": [
+        "A removable chair seat-facing mat"
+      ],
+      "avoid": [
+        "Chemically exposed worktop",
+        "Cutting surface",
+        "Wet workshop floor"
+      ],
+      "design_intent": "Keep the material in the studio's rest and reflection zone, not a tool-resistant work surface.",
+      "review_note_zh": "工作室应区别工作区与休息区。",
+      "material_visual_identity": "Yellow-green fine woven rush, matte, with narrow parallel strands and fine cross ties",
+      "global_unverified": "Sample SKU and exact hue still require physical confirmation",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "jute",
+      "material_name": "Jute",
+      "material_family": "Woven fabric",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A substantial upholstered seating surface with visible black weave",
+        "A coherent textured soft furnishing across a lounge chaise"
+      ],
+      "secondary_candidates": [
+        "A large woven floor textile in dry zone",
+        "A woven cabinet-screen insert with backing"
+      ],
+      "detail_candidates": [
+        "A wide black woven seat cushion"
+      ],
+      "avoid": [
+        "Opaque plastic interpretation",
+        "Hard black wall sample",
+        "Wet-zone surfaces"
+      ],
+      "design_intent": "Let genuine coarse-black weave become a usable comfort surface, not a black color patch.",
+      "review_note_zh": "黑色织物必须仍可见纤维交织。",
+      "material_visual_identity": "Black dense grid weave with mild fiber fuzz, matte, minimal open gaps",
+      "global_unverified": "Confirm black color and grid scale against physical sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "jute",
+      "material_name": "Jute",
+      "material_family": "Woven fabric",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A lounge-chair upholstery panel emphasizing black woven texture",
+        "A large woven screen separating reading and listening zones"
+      ],
+      "secondary_candidates": [
+        "A cohesive reading bench upholstery",
+        "A sizeable dry woven floor throw"
+      ],
+      "detail_candidates": [
+        "A matching padded footstool textile"
+      ],
+      "avoid": [
+        "Hard glossy panel",
+        "Wet-area item",
+        "Small framed swatch"
+      ],
+      "design_intent": "Use woven tactility on reachable furniture linked to reading or music listening.",
+      "review_note_zh": "个人休闲椅应成为可信主材载体。",
+      "material_visual_identity": "Black dense grid weave with mild fiber fuzz, matte, minimal open gaps",
+      "global_unverified": "Confirm black color and grid scale against physical sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "jute",
+      "material_name": "Jute",
+      "material_family": "Woven fabric",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A dry tea-room floor cushion upholstery surface",
+        "A woven low bench seat at the tea setting"
+      ],
+      "secondary_candidates": [
+        "A backed sliding soft divider",
+        "A textile seating mat away from kettle heat"
+      ],
+      "detail_candidates": [
+        "A dry storage basket facing"
+      ],
+      "avoid": [
+        "Hot kettle surface",
+        "Teacup food-contact interior",
+        "Wet tea-prep basin",
+        "Black sample panel"
+      ],
+      "design_intent": "Preserve a serene tea setting while making black woven fabric functional and touchable.",
+      "review_note_zh": "不要让黑麻承担耐热茶具垫的默认功能。",
+      "material_visual_identity": "Black dense grid weave with mild fiber fuzz, matte, minimal open gaps",
+      "global_unverified": "Confirm black color and grid scale against physical sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "jute",
+      "material_name": "Jute",
+      "material_family": "Woven fabric",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A substantial bed-end textile throw with legible dense weave",
+        "A padded bedhead fabric panel with woven surface"
+      ],
+      "secondary_candidates": [
+        "An upholstered bedroom reading chair",
+        "A wide fabric bench facing"
+      ],
+      "detail_candidates": [
+        "A complete woven cushion cover"
+      ],
+      "avoid": [
+        "Smooth black plastic sheet",
+        "Bath wet surface",
+        "Unverified high-abrasion floor covering"
+      ],
+      "design_intent": "Use black textile to anchor the bedroom composition without replacing its fibrous identity.",
+      "review_note_zh": "优先床尾与床头、座椅，不能变成黑色硬板。",
+      "material_visual_identity": "Black dense grid weave with mild fiber fuzz, matte, minimal open gaps",
+      "global_unverified": "Confirm black color and grid scale against physical sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "jute",
+      "material_name": "Jute",
+      "material_family": "Woven fabric",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A removable woven dry-side storage liner only if protected from splash",
+        "A protected fabric-faced vanity stool in a verified dry zone"
+      ],
+      "detail_candidates": [
+        "A closed dry storage pouch"
+      ],
+      "avoid": [
+        "Bathtub interior",
+        "Shower wall",
+        "Persistent wet mat",
+        "Drainage floor"
+      ],
+      "design_intent": "Avoid forcing jute into this largely wet room; show it only in a genuinely dry protected component.",
+      "review_note_zh": "不得为可见性而伪造防水性能。",
+      "material_visual_identity": "Black dense grid weave with mild fiber fuzz, matte, minimal open gaps",
+      "global_unverified": "Confirm black color and grid scale against physical sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "jute",
+      "material_name": "Jute",
+      "material_family": "Woven fabric",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A full-height dry tool-storage curtain or woven divider",
+        "A padded reading/rest seat in the studio"
+      ],
+      "secondary_candidates": [
+        "A fabric-faced pinboard with suitable backing",
+        "A woven cabinet door insert"
+      ],
+      "detail_candidates": [
+        "A wide storage-container fabric facing"
+      ],
+      "avoid": [
+        "Wet cleaning zone",
+        "Knife-cutting table",
+        "Unverified fire-proof surface"
+      ],
+      "design_intent": "Use a supported textile assembly in the creative workspace, not a high-wear workbench skin.",
+      "review_note_zh": "适合工作室织面与隔断，不做耐切割桌面。",
+      "material_visual_identity": "Black dense grid weave with mild fiber fuzz, matte, minimal open gaps",
+      "global_unverified": "Confirm black color and grid scale against physical sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cork",
+      "material_name": "Cork",
+      "material_family": "Cork-finish material",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A broad cork-finish cabinet or storage fascia",
+        "A prominent integrated cork side-table facing"
+      ],
+      "secondary_candidates": [
+        "A dry accent-wall cladding integrated with furniture",
+        "A visible furniture-door panel"
+      ],
+      "detail_candidates": [
+        "A functional cork-finish storage tray not meant for high heat"
+      ],
+      "avoid": [
+        "Hot cookware resting directly on unverified cork",
+        "Bath wet surface",
+        "Small loose sample tile"
+      ],
+      "design_intent": "Express warm granular cork as coherent usable furniture cladding.",
+      "review_note_zh": "软木以饰面语言融入，而不是孤立样本块。",
+      "material_visual_identity": "Warm golden-brown irregular granular pieces, fine pores and matte relief",
+      "global_unverified": "Product thickness, finish and heat/water resistance unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cork",
+      "material_name": "Cork",
+      "material_family": "Cork-finish material",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "An integrated bookcase or record-storage fascia",
+        "A substantial lounge side-table carcass cladding"
+      ],
+      "secondary_candidates": [
+        "A backed dry reading-zone wall finish",
+        "A book-storage cabinet door facing"
+      ],
+      "detail_candidates": [
+        "A small but functional handled storage organizer"
+      ],
+      "avoid": [
+        "Hot appliance contact without protection",
+        "Wet floor",
+        "Unsupported structural shelf"
+      ],
+      "design_intent": "Use cork's granular tactility on accessible furniture around reading and music.",
+      "review_note_zh": "阅读音乐空间最好应用到柜面或边几。",
+      "material_visual_identity": "Warm golden-brown irregular granular pieces, fine pores and matte relief",
+      "global_unverified": "Product thickness, finish and heat/water resistance unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cork",
+      "material_name": "Cork",
+      "material_family": "Cork-finish material",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A tea-storage cabinet front away from steam and heat",
+        "A backed wall panel in a dry tea alcove"
+      ],
+      "secondary_candidates": [
+        "A protected low table edge/facing",
+        "A built-in tea-tool drawer front"
+      ],
+      "detail_candidates": [
+        "A dry tea utensil organizer"
+      ],
+      "avoid": [
+        "Direct kettle support",
+        "Hot water basin",
+        "Wet tea service surface"
+      ],
+      "design_intent": "Position cork on protected tea-room furnishings, not on high-temperature or wet tea surfaces.",
+      "review_note_zh": "避免未经验证的隔热杯垫假设。",
+      "material_visual_identity": "Warm golden-brown irregular granular pieces, fine pores and matte relief",
+      "global_unverified": "Product thickness, finish and heat/water resistance unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cork",
+      "material_name": "Cork",
+      "material_family": "Cork-finish material",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A broad bedside cabinet cladding",
+        "An integrated headboard-side decorative furniture facing"
+      ],
+      "secondary_candidates": [
+        "A dry wall-integrated storage front",
+        "A reading bench outer surface"
+      ],
+      "detail_candidates": [
+        "A full drawer facing with clearly granular cork"
+      ],
+      "avoid": [
+        "Wet-area lining",
+        "Soft-pillow substitution",
+        "Unsupported structural bed member"
+      ],
+      "design_intent": "Make the warm granular finish part of the sleeping-zone furniture rather than brown cloth.",
+      "review_note_zh": "识别颗粒纹理，避免被生成普通木纹。",
+      "material_visual_identity": "Warm golden-brown irregular granular pieces, fine pores and matte relief",
+      "global_unverified": "Product thickness, finish and heat/water resistance unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cork",
+      "material_name": "Cork",
+      "material_family": "Cork-finish material",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A dry-side protected vanity/storage cabinet face only where dryness is demonstrable",
+        "A removable protected storage element outside splash zone"
+      ],
+      "detail_candidates": [
+        "A lidded dry storage box surface"
+      ],
+      "avoid": [
+        "Bathtub rim with frequent splash",
+        "Shower floor",
+        "Wet wall",
+        "Direct hot-water contact"
+      ],
+      "design_intent": "No forced prominent cork cladding in a compact wet bathroom without product-rated evidence.",
+      "review_note_zh": "干区不足时不强迫大量露出。",
+      "material_visual_identity": "Warm golden-brown irregular granular pieces, fine pores and matte relief",
+      "global_unverified": "Product thickness, finish and heat/water resistance unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cork",
+      "material_name": "Cork",
+      "material_family": "Cork-finish material",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A large supported cabinet facade",
+        "A backed pinboard-like dry work-zone wall finish"
+      ],
+      "secondary_candidates": [
+        "A storage unit facing",
+        "A protected drawing-tool organizer skin"
+      ],
+      "detail_candidates": [
+        "A full drawer panel"
+      ],
+      "avoid": [
+        "Bare soldering area",
+        "Cutting-resistant bench",
+        "Structural shelf plank"
+      ],
+      "design_intent": "Integrate granular cork into organized storage surfaces, distinct from loose material samples.",
+      "review_note_zh": "用可操作的收纳面发挥软木特征。",
+      "material_visual_identity": "Warm golden-brown irregular granular pieces, fine pores and matte relief",
+      "global_unverified": "Product thickness, finish and heat/water resistance unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "split-marble-gray",
+      "material_name": "Split Marble Gray",
+      "material_family": "Stone / stone-effect finish",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A supported stone-effect media cabinet face",
+        "A substantial backed wall-feature finish integrated with storage"
+      ],
+      "secondary_candidates": [
+        "A supported side-table cladding",
+        "An integrated hearth-adjacent visual facing without heat assumptions"
+      ],
+      "detail_candidates": [
+        "A complete cabinet drawer facing"
+      ],
+      "avoid": [
+        "Unverified load-bearing solid-stone table",
+        "Slippery wet floor",
+        "Loose sample blocks"
+      ],
+      "design_intent": "Use deep granular gray as a backed accent to counter soft lounge materials.",
+      "review_note_zh": "前提是样本属于饰面还是实石待确认。",
+      "material_visual_identity": "Dark charcoal gray, rough granular stone appearance and restrained silvery specks",
+      "global_unverified": "Stone product format and sample SKU tentative; structural or wet ratings unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "split-marble-gray",
+      "material_name": "Split Marble Gray",
+      "material_family": "Stone / stone-effect finish",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A low music-equipment cabinet front with backed stone-effect surface",
+        "A coherent dry wall finish behind the listening area"
+      ],
+      "secondary_candidates": [
+        "Supported side-table cladding",
+        "A recessed alcove backing"
+      ],
+      "detail_candidates": [
+        "A full-front drawer face"
+      ],
+      "avoid": [
+        "Heavy suspended unsupported slab",
+        "Wet floor",
+        "Fire/heat claims"
+      ],
+      "design_intent": "Give the lounge a deliberate mineral visual anchor without implying structural stone.",
+      "review_note_zh": "搭配音响柜和书架饰面。",
+      "material_visual_identity": "Dark charcoal gray, rough granular stone appearance and restrained silvery specks",
+      "global_unverified": "Stone product format and sample SKU tentative; structural or wet ratings unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "split-marble-gray",
+      "material_name": "Split Marble Gray",
+      "material_family": "Stone / stone-effect finish",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A supported tea alcove wall finish",
+        "A protected low-table base/facing not hot-contact"
+      ],
+      "secondary_candidates": [
+        "A cabinet frontage",
+        "A backed recessed feature wall in the dry section"
+      ],
+      "detail_candidates": [
+        "Tea-storage drawer front"
+      ],
+      "avoid": [
+        "Hot kettle contact surface",
+        "Wet tea service tray",
+        "Load-bearing solid block"
+      ],
+      "design_intent": "Use subdued gray stone texture as a restrained spatial counterpoint to timber.",
+      "review_note_zh": "茶室避免强烈重石块破坏宁静。",
+      "material_visual_identity": "Dark charcoal gray, rough granular stone appearance and restrained silvery specks",
+      "global_unverified": "Stone product format and sample SKU tentative; structural or wet ratings unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "split-marble-gray",
+      "material_name": "Split Marble Gray",
+      "material_family": "Stone / stone-effect finish",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A supported headboard back-wall finish",
+        "A dry dresser cabinet facing"
+      ],
+      "secondary_candidates": [
+        "A floating-looking but structurally supported side-table cladding",
+        "A niche surface"
+      ],
+      "detail_candidates": [
+        "Bedside drawer front"
+      ],
+      "avoid": [
+        "Loose stone slab above sleeping area",
+        "Unverified suspended weight",
+        "Bathroom-type wet zone"
+      ],
+      "design_intent": "Use deep-gray mineral texture sparingly as a coherent architectural element.",
+      "review_note_zh": "卧室优先墙面与柜体，避免危险重量意象。",
+      "material_visual_identity": "Dark charcoal gray, rough granular stone appearance and restrained silvery specks",
+      "global_unverified": "Stone product format and sample SKU tentative; structural or wet ratings unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "split-marble-gray",
+      "material_name": "Split Marble Gray",
+      "material_family": "Stone / stone-effect finish",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A verified compatible wet-wall finish only if product specification supports it",
+        "A backed dry-side vanity surface"
+      ],
+      "secondary_candidates": [
+        "A dry wall panel",
+        "A supported storage cabinet face"
+      ],
+      "detail_candidates": [
+        "A protected inset niche finish"
+      ],
+      "avoid": [
+        "Wet floor without slip rating",
+        "Direct shower exposure without rating",
+        "Floating heavy slab"
+      ],
+      "design_intent": "Wet-wall use needs specific product evidence; otherwise confine to protected dry surfaces.",
+      "review_note_zh": "实际石材是否防水、防滑完全待核。",
+      "material_visual_identity": "Dark charcoal gray, rough granular stone appearance and restrained silvery specks",
+      "global_unverified": "Stone product format and sample SKU tentative; structural or wet ratings unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "split-marble-gray",
+      "material_name": "Split Marble Gray",
+      "material_family": "Stone / stone-effect finish",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A supported material-display workbench-front finish",
+        "A broad backed cabinet fascia"
+      ],
+      "secondary_candidates": [
+        "A dry architectural wall panel",
+        "An organized storage front"
+      ],
+      "detail_candidates": [
+        "A drawer face"
+      ],
+      "avoid": [
+        "Cutting bench top without durability proof",
+        "Unrated chemical-contact surface",
+        "Unsupported slab"
+      ],
+      "design_intent": "Use gray granular stone character on durable-looking decorative facings, not assumed load-bearing worktops.",
+      "review_note_zh": "工业设计工作室里以柜面为主。",
+      "material_visual_identity": "Dark charcoal gray, rough granular stone appearance and restrained silvery specks",
+      "global_unverified": "Stone product format and sample SKU tentative; structural or wet ratings unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "oak-knotty-e190",
+      "material_name": "Oak Knotty E190",
+      "material_family": "Wood flooring / decorative finish",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A coherent oak plank floor surface if the source product truly is flooring",
+        "A dry media/storage cabinet facing in consistent light oak"
+      ],
+      "secondary_candidates": [
+        "A low coffee table surface only if panel form is supported",
+        "A lounge bench finish"
+      ],
+      "detail_candidates": [
+        "A full cabinet door front"
+      ],
+      "avoid": [
+        "Wet floor without rating",
+        "Unsupported heavy-load framing",
+        "Bright orange fake wood"
+      ],
+      "design_intent": "Use authentic fine warm oak grain consistently at plausible plank scale.",
+      "review_note_zh": "现有地板形式优先，避免虚构实木结构。",
+      "material_visual_identity": "Light warm-brown oak grain, fine linear streaking, restrained knots and matte finish",
+      "global_unverified": "Actual SKU, 190 mm board width and wood product form unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "oak-knotty-e190",
+      "material_name": "Oak Knotty E190",
+      "material_family": "Wood flooring / decorative finish",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A clearly integrated light-oak floor or reading platform",
+        "A built-in music-record shelving facing"
+      ],
+      "secondary_candidates": [
+        "A side table cladding",
+        "A dry reading bench facing"
+      ],
+      "detail_candidates": [
+        "A full storage front"
+      ],
+      "avoid": [
+        "Wet-area floor",
+        "Generic orangey wood",
+        "Structural suspended shelf without evidence"
+      ],
+      "design_intent": "Use matte oak grain to connect seating, reading, and listening zones.",
+      "review_note_zh": "重点是温暖线性木纹，而不是随机木色。",
+      "material_visual_identity": "Light warm-brown oak grain, fine linear streaking, restrained knots and matte finish",
+      "global_unverified": "Actual SKU, 190 mm board width and wood product form unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "oak-knotty-e190",
+      "material_name": "Oak Knotty E190",
+      "material_family": "Wood flooring / decorative finish",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A low tea table in authentic oak finish if appropriate product form confirmed",
+        "A coherent dry oak plank perimeter floor"
+      ],
+      "secondary_candidates": [
+        "A tea-storage cabinet cladding",
+        "A built-in recessed furniture panel"
+      ],
+      "detail_candidates": [
+        "A full drawer fascia"
+      ],
+      "avoid": [
+        "Untreated wood directly in wet tea basin",
+        "Hot kettle contact without evidence",
+        "Made-up bold knots"
+      ],
+      "design_intent": "Keep tea furnishings light and restrained while preserving oak's thin grain.",
+      "review_note_zh": "木材可形成茶室温暖主视觉，但热湿条件待核。",
+      "material_visual_identity": "Light warm-brown oak grain, fine linear streaking, restrained knots and matte finish",
+      "global_unverified": "Actual SKU, 190 mm board width and wood product form unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "oak-knotty-e190",
+      "material_name": "Oak Knotty E190",
+      "material_family": "Wood flooring / decorative finish",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A warm matte oak plank floor",
+        "A headboard furniture facing integrated with bed"
+      ],
+      "secondary_candidates": [
+        "A bedside cabinet facade",
+        "A reading bench furniture panel"
+      ],
+      "detail_candidates": [
+        "A full drawer front"
+      ],
+      "avoid": [
+        "Overly orange wood",
+        "Gigantic fake knots",
+        "Wet bathroom surfaces"
+      ],
+      "design_intent": "Anchor the bedroom with authentic fine linear oak grain without losing scale.",
+      "review_note_zh": "卧室床头或地板都合适。",
+      "material_visual_identity": "Light warm-brown oak grain, fine linear streaking, restrained knots and matte finish",
+      "global_unverified": "Actual SKU, 190 mm board width and wood product form unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "oak-knotty-e190",
+      "material_name": "Oak Knotty E190",
+      "material_family": "Wood flooring / decorative finish",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A verified protected dry-side storage cabinet facing",
+        "A separate moisture-rated panel only with product evidence"
+      ],
+      "detail_candidates": [
+        "A removable storage tray kept dry"
+      ],
+      "avoid": [
+        "Wet shower floor",
+        "Unsealed tub interior",
+        "Splash-prone wall",
+        "Assumed waterproof flooring"
+      ],
+      "design_intent": "Never infer wet suitability from a decorative oak flooring description.",
+      "review_note_zh": "当前样本未认证湿区使用，不强行做浴缸外壁。",
+      "material_visual_identity": "Light warm-brown oak grain, fine linear streaking, restrained knots and matte finish",
+      "global_unverified": "Actual SKU, 190 mm board width and wood product form unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "oak-knotty-e190",
+      "material_name": "Oak Knotty E190",
+      "material_family": "Wood flooring / decorative finish",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A broad matte oak dry studio floor",
+        "A built-in storage wall with oak finish"
+      ],
+      "secondary_candidates": [
+        "A supported workbench furniture facing",
+        "A design-storage drawer front"
+      ],
+      "detail_candidates": [
+        "A full organizing shelf-facing panel"
+      ],
+      "avoid": [
+        "Exposed chemical spill bench",
+        "High-temperature cutting zone",
+        "Invented structural wood capacity"
+      ],
+      "design_intent": "Use fine natural grain on a spatially substantial organized work environment.",
+      "review_note_zh": "木地板或储物系统适合Studio。",
+      "material_visual_identity": "Light warm-brown oak grain, fine linear streaking, restrained knots and matte finish",
+      "global_unverified": "Actual SKU, 190 mm board width and wood product form unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cement-02-ea6652k",
+      "material_name": "Cement 02 / EA6652K",
+      "material_family": "Cement-effect finish",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A full-height cement-effect feature wall surface",
+        "A supported storage-bank facade with gray matte texture"
+      ],
+      "secondary_candidates": [
+        "A TV-wall finish",
+        "A low cabinet side facing"
+      ],
+      "detail_candidates": [
+        "A drawer front with matte microtexture"
+      ],
+      "avoid": [
+        "Structural poured concrete claim",
+        "Unrated wet floor",
+        "Invented rough heavy blocks"
+      ],
+      "design_intent": "Use quiet gray microtexture as a supported decorative finish distinct from concrete structure.",
+      "review_note_zh": "先确认是水泥饰面还是砖材。",
+      "material_visual_identity": "Mid-gray, slight gray-green cast, fine sand-like pores and matte visual texture",
+      "global_unverified": "Do not equate cement-look finish with load-bearing concrete; product code unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cement-02-ea6652k",
+      "material_name": "Cement 02 / EA6652K",
+      "material_family": "Cement-effect finish",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A quiet cement-effect wall backdrop in reading zone",
+        "A large dry music-cabinet facade"
+      ],
+      "secondary_candidates": [
+        "A built-in shelf fascia",
+        "A recessed niche finish"
+      ],
+      "detail_candidates": [
+        "A cabinet door face"
+      ],
+      "avoid": [
+        "Unverified acoustic performance",
+        "Load-bearing poured concrete",
+        "Wet floor"
+      ],
+      "design_intent": "Create a restrained mineral backdrop that does not dominate the personal furnishings.",
+      "review_note_zh": "适合内敛背景，不做粗暴混凝土。",
+      "material_visual_identity": "Mid-gray, slight gray-green cast, fine sand-like pores and matte visual texture",
+      "global_unverified": "Do not equate cement-look finish with load-bearing concrete; product code unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cement-02-ea6652k",
+      "material_name": "Cement 02 / EA6652K",
+      "material_family": "Cement-effect finish",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A softly textured dry tea-alcove backdrop",
+        "A backed decorative wall plane behind tea storage"
+      ],
+      "secondary_candidates": [
+        "A cabinet side surface",
+        "A low furniture plinth facing"
+      ],
+      "detail_candidates": [
+        "A recessed detail panel"
+      ],
+      "avoid": [
+        "Direct kettle heat",
+        "Wet wash basin",
+        "Exposed structural concrete claim"
+      ],
+      "design_intent": "Subdued mineral matte texture should complement the tea setting without turning it industrial.",
+      "review_note_zh": "茶室只做安静细纹，不夸张。",
+      "material_visual_identity": "Mid-gray, slight gray-green cast, fine sand-like pores and matte visual texture",
+      "global_unverified": "Do not equate cement-look finish with load-bearing concrete; product code unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cement-02-ea6652k",
+      "material_name": "Cement 02 / EA6652K",
+      "material_family": "Cement-effect finish",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A broad matte headboard wall finish",
+        "A supported wardrobe-bank facing"
+      ],
+      "secondary_candidates": [
+        "A dry dresser cladding",
+        "A low furniture side-panel"
+      ],
+      "detail_candidates": [
+        "A complete drawer facing"
+      ],
+      "avoid": [
+        "Unrated bed-support structure",
+        "Wet zone",
+        "Overly rough dangerous texture"
+      ],
+      "design_intent": "Use matte micro-grain as calm backdrop paired with comfortable bedroom elements.",
+      "review_note_zh": "保持细砂纹理而不是粗砾混凝土。",
+      "material_visual_identity": "Mid-gray, slight gray-green cast, fine sand-like pores and matte visual texture",
+      "global_unverified": "Do not equate cement-look finish with load-bearing concrete; product code unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cement-02-ea6652k",
+      "material_name": "Cement 02 / EA6652K",
+      "material_family": "Cement-effect finish",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A wet-wall finish only when real product is rated for shower exposure",
+        "A dry-side backed vanity frontage"
+      ],
+      "secondary_candidates": [
+        "A suitable non-splash wall facing",
+        "A backed mirror-storage panel"
+      ],
+      "detail_candidates": [
+        "A protected storage door"
+      ],
+      "avoid": [
+        "Direct wet installation without product rating",
+        "Slip-unsafe wet floor",
+        "Structural concrete assumption"
+      ],
+      "design_intent": "Use protected dry-side finishes unless specific wet approvals exist.",
+      "review_note_zh": "浴室可以呈现水泥感，但不能假定防水。",
+      "material_visual_identity": "Mid-gray, slight gray-green cast, fine sand-like pores and matte visual texture",
+      "global_unverified": "Do not equate cement-look finish with load-bearing concrete; product code unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "cement-02-ea6652k",
+      "material_name": "Cement 02 / EA6652K",
+      "material_family": "Cement-effect finish",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A large dry studio wall finish",
+        "A supported storage wall fascia"
+      ],
+      "secondary_candidates": [
+        "A cabinet-front accent",
+        "A maker-zone backdrop away from liquids"
+      ],
+      "detail_candidates": [
+        "A toolbox drawer cladding"
+      ],
+      "avoid": [
+        "Dust-producing raw construction",
+        "Chemical-resistant bench assumption",
+        "Heavy concrete structural slab"
+      ],
+      "design_intent": "Introduce quiet gray texture on practical vertical surfaces without implying masonry.",
+      "review_note_zh": "避免变成未完成工地。",
+      "material_visual_identity": "Mid-gray, slight gray-green cast, fine sand-like pores and matte visual texture",
+      "global_unverified": "Do not equate cement-look finish with load-bearing concrete; product code unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "sekaido-silver-metallic-01",
+      "material_name": "Sekaido Silver Metallic Finish",
+      "material_family": "Metallic-effect sheet",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A coherent supported media cabinet front with silver-effect sheet",
+        "A backed decorative screen insert integrated with storage"
+      ],
+      "secondary_candidates": [
+        "A low side-table trim surface",
+        "A built-in wall storage fascia"
+      ],
+      "detail_candidates": [
+        "A substantial drawer or cabinet panel"
+      ],
+      "avoid": [
+        "Solid structural metal beams",
+        "Chrome mirror rendering",
+        "Random silver sample squares"
+      ],
+      "design_intent": "Apply soft metallic reflection as a designed sheet finish, not forged metal.",
+      "review_note_zh": "镜面高光与细划痕待实物核验。",
+      "material_visual_identity": "Neutral silver-gray metallic-effect finish with soft blurry reflections",
+      "global_unverified": "Sample-photo and scratch-level mismatch; do not assume solid metal",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "sekaido-silver-metallic-01",
+      "material_name": "Sekaido Silver Metallic Finish",
+      "material_family": "Metallic-effect sheet",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A vinyl/music storage cabinet front in silver finish",
+        "A supported visual panel on an equipment console"
+      ],
+      "secondary_candidates": [
+        "A functional reading lamp enclosure only if material is safe and unheated",
+        "A sliding cabinet surface"
+      ],
+      "detail_candidates": [
+        "A full-volume low storage drawer front"
+      ],
+      "avoid": [
+        "Load-bearing metal structure",
+        "Glittering chrome",
+        "Bare hot lamp fixture"
+      ],
+      "design_intent": "Give personal audio equipment a refined soft-metallic backdrop with true sheet appearance.",
+      "review_note_zh": "音响柜很适合作为科技感材质载体。",
+      "material_visual_identity": "Neutral silver-gray metallic-effect finish with soft blurry reflections",
+      "global_unverified": "Sample-photo and scratch-level mismatch; do not assume solid metal",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "sekaido-silver-metallic-01",
+      "material_name": "Sekaido Silver Metallic Finish",
+      "material_family": "Metallic-effect sheet",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A supported dry tea-storage cabinet inset",
+        "A subtle dry alcove facing away from steam"
+      ],
+      "detail_candidates": [
+        "An inlaid cabinet door surface"
+      ],
+      "avoid": [
+        "Tea kettle heat surface",
+        "Food-contact tray",
+        "Massive chrome mirror wall"
+      ],
+      "design_intent": "If silver is used, keep it a modest functional finish that respects the calm tea context.",
+      "review_note_zh": "不让银色视觉冲击破坏茶室。",
+      "material_visual_identity": "Neutral silver-gray metallic-effect finish with soft blurry reflections",
+      "global_unverified": "Sample-photo and scratch-level mismatch; do not assume solid metal",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "sekaido-silver-metallic-01",
+      "material_name": "Sekaido Silver Metallic Finish",
+      "material_family": "Metallic-effect sheet",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A supported wardrobe or bedside cabinet metallic-effect front",
+        "A furniture panel within a reading corner"
+      ],
+      "secondary_candidates": [
+        "A drawer panel",
+        "A small screen divider backing"
+      ],
+      "detail_candidates": [
+        "A full cabinet side"
+      ],
+      "avoid": [
+        "Sharp bare metal edge",
+        "Structural beam",
+        "Large mirror wall without reflection evidence"
+      ],
+      "design_intent": "Use neutral silvery highlights in coherent modern furniture applications.",
+      "review_note_zh": "卧室可用，但不要变成冰冷镜面空间。",
+      "material_visual_identity": "Neutral silver-gray metallic-effect finish with soft blurry reflections",
+      "global_unverified": "Sample-photo and scratch-level mismatch; do not assume solid metal",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "sekaido-silver-metallic-01",
+      "material_name": "Sekaido Silver Metallic Finish",
+      "material_family": "Metallic-effect sheet",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A dry protected storage cabinet surface with splash-rating verification",
+        "A non-splash vanity inset backed by suitable substrate"
+      ],
+      "detail_candidates": [
+        "A removable dry personal-care cabinet face"
+      ],
+      "avoid": [
+        "Shower wall without rating",
+        "Tub liner",
+        "Electrically hazardous heated surface"
+      ],
+      "design_intent": "Use only where the actual sheet system can tolerate the environment; otherwise no forced large-area silver.",
+      "review_note_zh": "材料为金属效果贴面，并非不锈钢防水板。",
+      "material_visual_identity": "Neutral silver-gray metallic-effect finish with soft blurry reflections",
+      "global_unverified": "Sample-photo and scratch-level mismatch; do not assume solid metal",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "sekaido-silver-metallic-01",
+      "material_name": "Sekaido Silver Metallic Finish",
+      "material_family": "Metallic-effect sheet",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A supported tool-storage cabinet front",
+        "A makers' storage wall with metallic-effect surfaces"
+      ],
+      "secondary_candidates": [
+        "A design workstation drawer fascia",
+        "A display case backed panel"
+      ],
+      "detail_candidates": [
+        "A full-width tool-drawer panel"
+      ],
+      "avoid": [
+        "Exposed soldering bench",
+        "Structural steel support",
+        "Unrated chemical-resistant surface"
+      ],
+      "design_intent": "Introduce silvery reflections to functional storage without confusing it with solid metal.",
+      "review_note_zh": "合理出现在工具收纳、设备柜，不是结构件。",
+      "material_visual_identity": "Neutral silver-gray metallic-effect finish with soft blurry reflections",
+      "global_unverified": "Sample-photo and scratch-level mismatch; do not assume solid metal",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "black-transparent-pvc-01",
+      "material_name": "Black Transparent PVC",
+      "material_family": "Tinted translucent sheet",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A translucent smoked cabinet door or partition infill",
+        "A dark transparent backed room-divider screen"
+      ],
+      "secondary_candidates": [
+        "A shelving screen insert",
+        "A storage cabinet infill panel"
+      ],
+      "detail_candidates": [
+        "A coherent small cabinet door panel"
+      ],
+      "avoid": [
+        "Opaque black wall",
+        "Structural glass window",
+        "Fire-rated divider assumption"
+      ],
+      "design_intent": "Show silhouettes behind the dark translucent sheet so transmission is unmistakable.",
+      "review_note_zh": "不要让烟黑透明PVC变不透明黑块。",
+      "material_visual_identity": "Smooth smoke-black see-through sheet with subtle soft reflections",
+      "global_unverified": "Transparency, composition, fire rating and assembly unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "black-transparent-pvc-01",
+      "material_name": "Black Transparent PVC",
+      "material_family": "Tinted translucent sheet",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A translucent smoked music/media cabinet door",
+        "A layered privacy screen between listening and reading zones"
+      ],
+      "secondary_candidates": [
+        "An inset record cabinet front",
+        "A backed furniture display panel"
+      ],
+      "detail_candidates": [
+        "A full-size small cabinet door"
+      ],
+      "avoid": [
+        "Solid opaque black slab",
+        "Structural glazing",
+        "Unverified high-temperature surface"
+      ],
+      "design_intent": "Use dark transparency with readable objects behind to support an intimate lounge.",
+      "review_note_zh": "个人音乐空间很适合烟黑透材。",
+      "material_visual_identity": "Smooth smoke-black see-through sheet with subtle soft reflections",
+      "global_unverified": "Transparency, composition, fire rating and assembly unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "black-transparent-pvc-01",
+      "material_name": "Black Transparent PVC",
+      "material_family": "Tinted translucent sheet",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A framed dry storage cabinet inset",
+        "A lightweight protected divider away from kettle heat"
+      ],
+      "detail_candidates": [
+        "A small dry tea-tool display door"
+      ],
+      "avoid": [
+        "Kettle heat",
+        "Food-contact surface",
+        "Wet splash partition without rating",
+        "Opaque metal wall"
+      ],
+      "design_intent": "If used, keep the transparent sheet functional and quiet, never a black monolithic surface.",
+      "review_note_zh": "茶室谨慎使用黑色透明PVC。",
+      "material_visual_identity": "Smooth smoke-black see-through sheet with subtle soft reflections",
+      "global_unverified": "Transparency, composition, fire rating and assembly unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "black-transparent-pvc-01",
+      "material_name": "Black Transparent PVC",
+      "material_family": "Tinted translucent sheet",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A dark translucent wardrobe door infill",
+        "A backed privacy screen alongside reading seat"
+      ],
+      "secondary_candidates": [
+        "A cabinet display panel",
+        "A light-filtering divider away from heat"
+      ],
+      "detail_candidates": [
+        "A full drawer-door infill"
+      ],
+      "avoid": [
+        "Structural glazing",
+        "Hot light diffuser",
+        "Totally opaque black wall"
+      ],
+      "design_intent": "Preserve tinted see-through quality for a subtle private divider.",
+      "review_note_zh": "卧室可用作柜门半透明面。",
+      "material_visual_identity": "Smooth smoke-black see-through sheet with subtle soft reflections",
+      "global_unverified": "Transparency, composition, fire rating and assembly unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "black-transparent-pvc-01",
+      "material_name": "Black Transparent PVC",
+      "material_family": "Tinted translucent sheet",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A protected non-splash storage door infill if fire/moisture rating verified",
+        "A dry personal-care cabinet translucent face"
+      ],
+      "detail_candidates": [
+        "A removable interior organizer cover"
+      ],
+      "avoid": [
+        "Tub/shower liner",
+        "Load-bearing shower partition",
+        "Unverified wet screen"
+      ],
+      "design_intent": "Do not assume this PVC sheet is a certified bathroom partition.",
+      "review_note_zh": "可视化候选，真实浴室湿区应用待核验。",
+      "material_visual_identity": "Smooth smoke-black see-through sheet with subtle soft reflections",
+      "global_unverified": "Transparency, composition, fire rating and assembly unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "black-transparent-pvc-01",
+      "material_name": "Black Transparent PVC",
+      "material_family": "Tinted translucent sheet",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A smoke-black translucent cabinet storage door",
+        "A supported translucent zone screen in dry studio"
+      ],
+      "secondary_candidates": [
+        "A parts-storage display cover",
+        "A desk shelving infill"
+      ],
+      "detail_candidates": [
+        "A full compartment door"
+      ],
+      "avoid": [
+        "Chemical splash shield without rating",
+        "Fire-protection screen",
+        "Opaque black monolith"
+      ],
+      "design_intent": "Show the contents through the dark tint on real storage furniture.",
+      "review_note_zh": "让透明材料的功能可被看见。",
+      "material_visual_identity": "Smooth smoke-black see-through sheet with subtle soft reflections",
+      "global_unverified": "Transparency, composition, fire rating and assembly unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "acrylic-sheet-01",
+      "material_name": "Acrylic Sheet",
+      "material_family": "Transparent polymer panel",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A supported transparent shelving screen",
+        "A clear cabinet door panel with visible interior contents"
+      ],
+      "secondary_candidates": [
+        "A framed divider element",
+        "A side-table inset without load assumptions"
+      ],
+      "detail_candidates": [
+        "A transparent drawer front"
+      ],
+      "avoid": [
+        "Thick load-bearing glass replacement",
+        "Ambiguous four-finish mix",
+        "Mirror-silver pyramid look"
+      ],
+      "design_intent": "Use provisional pale transparent acrylic only, with visible transmission and polymer edges.",
+      "review_note_zh": "亚克力必须先锁定单一透明目标。",
+      "material_visual_identity": "Provisional target: pale clear / lightly tinted translucent acrylic panel",
+      "global_unverified": "Original legacy prompt includes four contradictory finishes; choose one actual sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "acrylic-sheet-01",
+      "material_name": "Acrylic Sheet",
+      "material_family": "Transparent polymer panel",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A clear record/book-storage cabinet door",
+        "A framed transparent shelving divider"
+      ],
+      "secondary_candidates": [
+        "A visibly transparent listening-console cover",
+        "A modest side-table insert with support"
+      ],
+      "detail_candidates": [
+        "A full clear cabinet front"
+      ],
+      "avoid": [
+        "Opaque beige acrylic",
+        "Silver pyramid texture",
+        "Structural glass wall"
+      ],
+      "design_intent": "Use glass-like clarity with safe polymer detailing, not fictitious multiple finishes.",
+      "review_note_zh": "适合作为阅读音乐空间的展示柜面。",
+      "material_visual_identity": "Provisional target: pale clear / lightly tinted translucent acrylic panel",
+      "global_unverified": "Original legacy prompt includes four contradictory finishes; choose one actual sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "acrylic-sheet-01",
+      "material_name": "Acrylic Sheet",
+      "material_family": "Transparent polymer panel",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A dry tea-storage cabinet window",
+        "A protected framed divider away from heat/steam"
+      ],
+      "detail_candidates": [
+        "A transparent storage-cover insert"
+      ],
+      "avoid": [
+        "Hot kettle heat zone",
+        "Food-contact hot tray",
+        "Structural glass",
+        "Unverified wet panel"
+      ],
+      "design_intent": "Preserve quiet translucency and avoid implied hot-water or high-temperature safety.",
+      "review_note_zh": "茶室以保护性收纳为主。",
+      "material_visual_identity": "Provisional target: pale clear / lightly tinted translucent acrylic panel",
+      "global_unverified": "Original legacy prompt includes four contradictory finishes; choose one actual sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "acrylic-sheet-01",
+      "material_name": "Acrylic Sheet",
+      "material_family": "Transparent polymer panel",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A transparent wardrobe/cabinet door insert",
+        "A framed dressing storage divider"
+      ],
+      "secondary_candidates": [
+        "A bedside furniture front insert",
+        "A display cabinet panel"
+      ],
+      "detail_candidates": [
+        "A transparent drawer face"
+      ],
+      "avoid": [
+        "Load-bearing frameless bench",
+        "Old four-finish mix",
+        "Invented mirror finish"
+      ],
+      "design_intent": "Use visible transmission and edge highlights on supported furniture.",
+      "review_note_zh": "卧室不需要全透明墙，柜体嵌板即可。",
+      "material_visual_identity": "Provisional target: pale clear / lightly tinted translucent acrylic panel",
+      "global_unverified": "Original legacy prompt includes four contradictory finishes; choose one actual sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "acrylic-sheet-01",
+      "material_name": "Acrylic Sheet",
+      "material_family": "Transparent polymer panel",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A dry bathroom cabinet door panel when approved for humidity",
+        "A protected framed storage insert"
+      ],
+      "secondary_candidates": [
+        "A modest dry organizer cover",
+        "A mirror-cabinet side detail"
+      ],
+      "detail_candidates": [
+        "A full dry storage door"
+      ],
+      "avoid": [
+        "Structural shower glass without rating",
+        "Hot water surface",
+        "Slip floor"
+      ],
+      "design_intent": "Do not treat generic acrylic as safety-rated shower enclosure.",
+      "review_note_zh": "浴室只能候选，防水与防雾未认证。",
+      "material_visual_identity": "Provisional target: pale clear / lightly tinted translucent acrylic panel",
+      "global_unverified": "Original legacy prompt includes four contradictory finishes; choose one actual sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "acrylic-sheet-01",
+      "material_name": "Acrylic Sheet",
+      "material_family": "Transparent polymer panel",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A transparent tool-storage cabinet door",
+        "A framed visual parts divider or shelf infill"
+      ],
+      "secondary_candidates": [
+        "A maker-organizer clear drawer face",
+        "A supported model-display dust cover"
+      ],
+      "detail_candidates": [
+        "A clear storage lid"
+      ],
+      "avoid": [
+        "Chemical splash shield without rating",
+        "Laser/cutting safety shield",
+        "Load-bearing plastic slab"
+      ],
+      "design_intent": "Show stored tools or models behind the panel to prove transparency.",
+      "review_note_zh": "创作室内透明收纳最可读。",
+      "material_visual_identity": "Provisional target: pale clear / lightly tinted translucent acrylic panel",
+      "global_unverified": "Original legacy prompt includes four contradictory finishes; choose one actual sample",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natural-rubber-01",
+      "material_name": "Natural Rubber",
+      "material_family": "Embossed rubber sheet",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A coherent matte charcoal furniture contact facing",
+        "A non-slip-looking furniture footrest facing without performance claim"
+      ],
+      "secondary_candidates": [
+        "A textured modular floor mat in dry zone",
+        "A backed storage-panel surface"
+      ],
+      "detail_candidates": [
+        "A padded contact insert"
+      ],
+      "avoid": [
+        "Wet-floor slip certificate claims",
+        "Woven cloth",
+        "Perforated mesh"
+      ],
+      "design_intent": "Make recessed embossed micro-grid visible in safe tactile areas without claiming grip performance.",
+      "review_note_zh": "橡胶可用于接触面，但不要宣传防滑认证。",
+      "material_visual_identity": "Deep charcoal, fine shallow recessed square grid, entirely matte and non-perforated",
+      "global_unverified": "Specific formulation, grip, abrasion and wet ratings unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natural-rubber-01",
+      "material_name": "Natural Rubber",
+      "material_family": "Embossed rubber sheet",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A lounge footstool outer surface with embossed rubber",
+        "A protected audio-equipment storage facade"
+      ],
+      "secondary_candidates": [
+        "A dry resting-zone mat",
+        "A touchable cabinet side"
+      ],
+      "detail_candidates": [
+        "A full hand-contact drawer front"
+      ],
+      "avoid": [
+        "Fabric-like upholstery",
+        "Wet floor",
+        "Soundproof guarantee"
+      ],
+      "design_intent": "Use matte micro-grid as controlled industrial-tactile contrast in a personal lounge.",
+      "review_note_zh": "个人休闲空间中做辅助比较自然。",
+      "material_visual_identity": "Deep charcoal, fine shallow recessed square grid, entirely matte and non-perforated",
+      "global_unverified": "Specific formulation, grip, abrasion and wet ratings unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natural-rubber-01",
+      "material_name": "Natural Rubber",
+      "material_family": "Embossed rubber sheet",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A dry kneeling support surface cover if comfortable and product form permits",
+        "A backed tea-storage drawer facing"
+      ],
+      "detail_candidates": [
+        "A small protective storage element"
+      ],
+      "avoid": [
+        "Hot teapot pad without rating",
+        "Food contact",
+        "Wet vessel underside",
+        "Woven cloth imitation"
+      ],
+      "design_intent": "Avoid inventing thermal protection to justify rubber in a tea setting.",
+      "review_note_zh": "茶室不能强行当隔热杯垫。",
+      "material_visual_identity": "Deep charcoal, fine shallow recessed square grid, entirely matte and non-perforated",
+      "global_unverified": "Specific formulation, grip, abrasion and wet ratings unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natural-rubber-01",
+      "material_name": "Natural Rubber",
+      "material_family": "Embossed rubber sheet",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A matte embossed dry-zone footrest or reading-bench facing",
+        "A supported bedside storage cabinet inset"
+      ],
+      "secondary_candidates": [
+        "A localized dry floor mat",
+        "A wardrobe door lower facing"
+      ],
+      "detail_candidates": [
+        "An accessible drawer grip surface"
+      ],
+      "avoid": [
+        "Fabric duvet",
+        "Bath wet floor",
+        "Unverified non-slip performance"
+      ],
+      "design_intent": "Use embossed micro-grid in one practical touch zone, not as a fake textile.",
+      "review_note_zh": "卧室中非主材料优先。",
+      "material_visual_identity": "Deep charcoal, fine shallow recessed square grid, entirely matte and non-perforated",
+      "global_unverified": "Specific formulation, grip, abrasion and wet ratings unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natural-rubber-01",
+      "material_name": "Natural Rubber",
+      "material_family": "Embossed rubber sheet",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A small replaceable floor-contact pad only if actual wet slip suitability is verified",
+        "A protected non-splash storage-front inset"
+      ],
+      "secondary_candidates": [
+        "A dry-side contact cover",
+        "A removable accessory grip facing"
+      ],
+      "detail_candidates": [
+        "A dry organizer backing"
+      ],
+      "avoid": [
+        "Claimed anti-slip shower floor without product rating",
+        "Permanent water-facing membrane",
+        "Fake holes"
+      ],
+      "design_intent": "Without wet-slip proof, confine rubber to protected non-wet elements.",
+      "review_note_zh": "黑橡胶并不自动等于防滑浴室地垫。",
+      "material_visual_identity": "Deep charcoal, fine shallow recessed square grid, entirely matte and non-perforated",
+      "global_unverified": "Specific formulation, grip, abrasion and wet ratings unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natural-rubber-01",
+      "material_name": "Natural Rubber",
+      "material_family": "Embossed rubber sheet",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A durable-looking embossed workbench-front contact zone (non-cutting)",
+        "A dry studio floor standing mat with no performance claim"
+      ],
+      "secondary_candidates": [
+        "A tool cabinet drawer facing",
+        "A protected seating footrest"
+      ],
+      "detail_candidates": [
+        "A full maker-organizer grip panel"
+      ],
+      "avoid": [
+        "Chemical/soldering resistance claims",
+        "Perforated mat",
+        "Soft woven fabric"
+      ],
+      "design_intent": "Use distinct recessed square pattern on practical surfaces away from heat and blades.",
+      "review_note_zh": "工作室中接触面最合理但耐磨仍待核。",
+      "material_visual_identity": "Deep charcoal, fine shallow recessed square grid, entirely matte and non-perforated",
+      "global_unverified": "Specific formulation, grip, abrasion and wet ratings unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+                            {
+      "material_id": "tilepark-prague-rf400",
+      "material_name": "Prague Tile",
+      "material_family": "Ceramic / glazed tile",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A coherent dark blue-green wall niche tile finish",
+        "A tile-faced built-in media cabinet accent"
+      ],
+      "secondary_candidates": [
+        "A supported wall feature integrated with furniture",
+        "A tiled display niche"
+      ],
+      "detail_candidates": [
+        "A full storage niche back"
+      ],
+      "avoid": [
+        "Slip floor without rating",
+        "Tiny disconnected wall samples",
+        "Glossy textile"
+      ],
+      "design_intent": "Use blue-green glazed color as a deliberate contained focal plane.",
+      "review_note_zh": "可成为对比主视觉，但不要像材料板。",
+      "material_visual_identity": "Deep blue with subtle green cloud-like glaze",
+      "global_unverified": "Exact blue-green balance and installed wet/floor suitability unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "tilepark-prague-rf400",
+      "material_name": "Prague Tile",
+      "material_family": "Ceramic / glazed tile",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "An integrated dark glazed tile music cabinet niche",
+        "A contained reading lounge feature wall"
+      ],
+      "secondary_candidates": [
+        "A backed low cabinet accent",
+        "A built-in book/display niche finish"
+      ],
+      "detail_candidates": [
+        "A full shelf niche back"
+      ],
+      "avoid": [
+        "Entire room as glossy wet tile",
+        "Fragile free-floating mosaic",
+        "Fabric upholstery"
+      ],
+      "design_intent": "Express sophisticated deep-blue glaze as coherent built-in interior element.",
+      "review_note_zh": "个人休闲空间可将蓝釉砖与音响柜结合。",
+      "material_visual_identity": "Deep blue with subtle green cloud-like glaze",
+      "global_unverified": "Exact blue-green balance and installed wet/floor suitability unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "tilepark-prague-rf400",
+      "material_name": "Prague Tile",
+      "material_family": "Ceramic / glazed tile",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A contained tea preparation wall finish if surface suitable",
+        "A built-in tea storage niche with deep glaze"
+      ],
+      "secondary_candidates": [
+        "A low cabinet supported facing",
+        "A protected alcove interior"
+      ],
+      "detail_candidates": [
+        "A tea accessory niche back"
+      ],
+      "avoid": [
+        "Unrated hot kettle support",
+        "Whole tatami flooring",
+        "Arbitrary sample squares"
+      ],
+      "design_intent": "Use restrained deep glaze as small coherent tea backdrop, keeping calm hierarchy.",
+      "review_note_zh": "茶室避免蓝色瓷砖失控抢主角。",
+      "material_visual_identity": "Deep blue with subtle green cloud-like glaze",
+      "global_unverified": "Exact blue-green balance and installed wet/floor suitability unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "tilepark-prague-rf400",
+      "material_name": "Prague Tile",
+      "material_family": "Ceramic / glazed tile",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A contained dressing/wash corner feature wall",
+        "A protected storage niche with supported glaze"
+      ],
+      "detail_candidates": [
+        "A full recessed vanity niche"
+      ],
+      "avoid": [
+        "Bed pillow/soft upholstery tile",
+        "Entire sleeping floor",
+        "Random square wall accents"
+      ],
+      "design_intent": "Do not force glossy ceramic as a bedroom focal upholstery.",
+      "review_note_zh": "卧室中需要非常克制，允许少量使用。",
+      "material_visual_identity": "Deep blue with subtle green cloud-like glaze",
+      "global_unverified": "Exact blue-green balance and installed wet/floor suitability unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "tilepark-prague-rf400",
+      "material_name": "Prague Tile",
+      "material_family": "Ceramic / glazed tile",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A continuous wet wall finish only with certified tile/waterproof installation",
+        "A coherent bathtub-side wall tile replacement when rated"
+      ],
+      "secondary_candidates": [
+        "A supported shower niche",
+        "A dry-side vanity wall panel"
+      ],
+      "detail_candidates": [
+        "A recessed shelf backing if suitable"
+      ],
+      "avoid": [
+        "Wet floor without slip rating",
+        "Unverified grout/waterproof assembly",
+        "Floating samples"
+      ],
+      "design_intent": "Strong visual candidate for bathroom wall only after product fit is checked.",
+      "review_note_zh": "高辨识蓝绿釉色，墙面连贯铺设。",
+      "material_visual_identity": "Deep blue with subtle green cloud-like glaze",
+      "global_unverified": "Exact blue-green balance and installed wet/floor suitability unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "tilepark-prague-rf400",
+      "material_name": "Prague Tile",
+      "material_family": "Ceramic / glazed tile",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A practical cleaned work-zone wall niche if tile rated",
+        "A supported wash-station wall facing"
+      ],
+      "secondary_candidates": [
+        "A storage alcove accent",
+        "A drawer-case tiled inset"
+      ],
+      "detail_candidates": [
+        "A full tool-storage niche backing"
+      ],
+      "avoid": [
+        "Chemical splash claim without rating",
+        "Workbench cutting surface",
+        "Loose material sample squares"
+      ],
+      "design_intent": "Use deep glaze in a defined functional utility area rather than random decorative tiles.",
+      "review_note_zh": "让瓷砖服务于工作室功能。",
+      "material_visual_identity": "Deep blue with subtle green cloud-like glaze",
+      "global_unverified": "Exact blue-green balance and installed wet/floor suitability unverified",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "daiso-shoji-paper-01",
+      "material_name": "Shoji Paper",
+      "material_family": "Translucent paper",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A full shoji-inspired translucent sliding divider",
+        "A framed light-diffusing interior screen"
+      ],
+      "secondary_candidates": [
+        "A cabinet sliding infill panel",
+        "A low partition between seating zones"
+      ],
+      "detail_candidates": [
+        "A full framed translucent cabinet door"
+      ],
+      "avoid": [
+        "Wet wall",
+        "Fire-rated diffuser claim",
+        "Structural glass replacement"
+      ],
+      "design_intent": "Show light scattering through genuine fibrous paper within proper wooden framing.",
+      "review_note_zh": "障子纸以透光面积体现，而不做白墙。",
+      "material_visual_identity": "Warm-white fine fibrous diffuse-transmitting paper, matte surface",
+      "global_unverified": "Actual paper product, fire/moisture suitability and sample reference unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "daiso-shoji-paper-01",
+      "material_name": "Shoji Paper",
+      "material_family": "Translucent paper",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A framed translucent reading-zone privacy screen",
+        "A full light-diffusing sliding panel"
+      ],
+      "secondary_candidates": [
+        "A backed music equipment storage door",
+        "A partition infill"
+      ],
+      "detail_candidates": [
+        "A single full cabinet-panel infill"
+      ],
+      "avoid": [
+        "Heat-near lamp without rating",
+        "Wet screen",
+        "Opaque painted wall"
+      ],
+      "design_intent": "Use paper translucency to create gentle reading atmosphere and personal privacy.",
+      "review_note_zh": "灯光穿透而不是照亮假纸板。",
+      "material_visual_identity": "Warm-white fine fibrous diffuse-transmitting paper, matte surface",
+      "global_unverified": "Actual paper product, fire/moisture suitability and sample reference unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "daiso-shoji-paper-01",
+      "material_name": "Shoji Paper",
+      "material_family": "Translucent paper",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A large framed shoji screen enclosing the tea setting",
+        "A translucent sliding divider in timber frame"
+      ],
+      "secondary_candidates": [
+        "A low tea-storage sliding infill",
+        "A diffuse light panel away from heat"
+      ],
+      "detail_candidates": [
+        "A full tea-cabinet paper inset"
+      ],
+      "avoid": [
+        "Wet tea wash area",
+        "Exposed kettle heat",
+        "Unframed paper structural partition"
+      ],
+      "design_intent": "Keep paper fiber and diffuse warm light strongly tied to Japanese domestic tea context.",
+      "review_note_zh": "茶室核心材料之一，功能身份明确。",
+      "material_visual_identity": "Warm-white fine fibrous diffuse-transmitting paper, matte surface",
+      "global_unverified": "Actual paper product, fire/moisture suitability and sample reference unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "daiso-shoji-paper-01",
+      "material_name": "Shoji Paper",
+      "material_family": "Translucent paper",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A translucent shoji closet or window-side screen",
+        "A full light-diffusing bedroom room divider"
+      ],
+      "secondary_candidates": [
+        "A framed wardrobe inset",
+        "A bedroom reading-area partition"
+      ],
+      "detail_candidates": [
+        "A full cabinet door inset"
+      ],
+      "avoid": [
+        "Wet wall",
+        "Load-bearing panel",
+        "Bare exposed hot lamp"
+      ],
+      "design_intent": "Use soft diffused daylight for calm privacy, preserving fibrous paper texture.",
+      "review_note_zh": "可创造卧室柔和光线。",
+      "material_visual_identity": "Warm-white fine fibrous diffuse-transmitting paper, matte surface",
+      "global_unverified": "Actual paper product, fire/moisture suitability and sample reference unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "daiso-shoji-paper-01",
+      "material_name": "Shoji Paper",
+      "material_family": "Translucent paper",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A protected door-side dry partition outside splash only if humidity conditions allow",
+        "A remote dry vanity storage front with framing"
+      ],
+      "detail_candidates": [
+        "A fully protected tiny paper-front storage compartment"
+      ],
+      "avoid": [
+        "Shower partition",
+        "Wet wall",
+        "Bathtub surround",
+        "Unrated moisture exposure"
+      ],
+      "design_intent": "If the entire room is wet, omit rather than fabricate moisture-resistant shoji.",
+      "review_note_zh": "对浴室尤其保守。",
+      "material_visual_identity": "Warm-white fine fibrous diffuse-transmitting paper, matte surface",
+      "global_unverified": "Actual paper product, fire/moisture suitability and sample reference unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "daiso-shoji-paper-01",
+      "material_name": "Shoji Paper",
+      "material_family": "Translucent paper",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A translucent framed focus-zone divider away from liquids",
+        "A paper sliding cabinet screen in a quiet design corner"
+      ],
+      "secondary_candidates": [
+        "A light diffusion screen separated from heat",
+        "A storage-unit door inset"
+      ],
+      "detail_candidates": [
+        "A full framed organizer door"
+      ],
+      "avoid": [
+        "Soldering/heat area",
+        "Chemical splash",
+        "Wet cleanup station"
+      ],
+      "design_intent": "Use paper to separate focused design zones while keeping tool activities safely apart.",
+      "review_note_zh": "工作室可用于分隔创作区。",
+      "material_visual_identity": "Warm-white fine fibrous diffuse-transmitting paper, matte surface",
+      "global_unverified": "Actual paper product, fire/moisture suitability and sample reference unknown",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "wool-felt-01",
+      "material_name": "Wool Felt",
+      "material_family": "Nonwoven wool textile",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A coherent sofa upholstery area with visible ivory nonwoven fibers",
+        "A substantial upholstered bench surface"
+      ],
+      "secondary_candidates": [
+        "A cushioned reading chair",
+        "A supported soft wall upholstery panel"
+      ],
+      "detail_candidates": [
+        "A functional large cushion upholstery"
+      ],
+      "avoid": [
+        "Wet floor",
+        "Fireproof claim",
+        "Smooth foam without wool texture"
+      ],
+      "design_intent": "Make soft tactile felt visible on close furniture without converting it into cotton weave.",
+      "review_note_zh": "不要仅变成白色无纹理沙发。",
+      "material_visual_identity": "Warm ivory white, dense short fine fuzzy nonwoven wool texture, diffused highlights",
+      "global_unverified": "Do not assume fire/sound proof performance without rating",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "wool-felt-01",
+      "material_name": "Wool Felt",
+      "material_family": "Nonwoven wool textile",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A plush lounge-chair upholstery",
+        "A large footstool or daybed soft surface"
+      ],
+      "secondary_candidates": [
+        "A padded reading bench",
+        "An upholstered acoustic-looking but uncertified cabinet face"
+      ],
+      "detail_candidates": [
+        "A substantial full-size lounge cushion"
+      ],
+      "avoid": [
+        "Soundproof certificate claim",
+        "Wet zones",
+        "Plastic foam appearance"
+      ],
+      "design_intent": "Use ivory nonwoven fuzz on the room's principal relaxation furniture.",
+      "review_note_zh": "个人休闲椅很适合用作主材料。",
+      "material_visual_identity": "Warm ivory white, dense short fine fuzzy nonwoven wool texture, diffused highlights",
+      "global_unverified": "Do not assume fire/sound proof performance without rating",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "wool-felt-01",
+      "material_name": "Wool Felt",
+      "material_family": "Nonwoven wool textile",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A large supported floor cushion facing",
+        "A low tea-room upholstered seat"
+      ],
+      "secondary_candidates": [
+        "A dry tea-rest bench",
+        "A removable textile seating pad"
+      ],
+      "detail_candidates": [
+        "A full kneeling cushion"
+      ],
+      "avoid": [
+        "Kettle heat",
+        "Wet tea basin",
+        "Fire-resistant claims",
+        "Floating sample square"
+      ],
+      "design_intent": "Express warmth through real seating where people would touch the wool surface.",
+      "review_note_zh": "白毡在茶室可读但避热和水。",
+      "material_visual_identity": "Warm ivory white, dense short fine fuzzy nonwoven wool texture, diffused highlights",
+      "global_unverified": "Do not assume fire/sound proof performance without rating",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "wool-felt-01",
+      "material_name": "Wool Felt",
+      "material_family": "Nonwoven wool textile",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A broad bed headboard upholstery",
+        "A complete upholstered reading bench or large bedding accessory"
+      ],
+      "secondary_candidates": [
+        "An upholstered lounge chair",
+        "A padded bed base surface"
+      ],
+      "detail_candidates": [
+        "A large cushion facing"
+      ],
+      "avoid": [
+        "Wet material",
+        "Flat synthetic foam",
+        "Certified acoustic claim"
+      ],
+      "design_intent": "Let short dense wool fibers define tactile bedroom comfort, not generic smooth white paint.",
+      "review_note_zh": "卧室软包优先。",
+      "material_visual_identity": "Warm ivory white, dense short fine fuzzy nonwoven wool texture, diffused highlights",
+      "global_unverified": "Do not assume fire/sound proof performance without rating",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "wool-felt-01",
+      "material_name": "Wool Felt",
+      "material_family": "Nonwoven wool textile",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A removable dry-side seat cushion only if separate protected dry zone",
+        "A closed linen-storage facing outside splash"
+      ],
+      "detail_candidates": [
+        "A protected removable personal-care pouch"
+      ],
+      "avoid": [
+        "Shower wet wall",
+        "Bath mat directly in persistent wet zone",
+        "Bathtub interior",
+        "Waterproof claims"
+      ],
+      "design_intent": "Do not force wool into a small entirely wet bath; dry-zone availability governs selection.",
+      "review_note_zh": "干区不足时可判无可行主材料。",
+      "material_visual_identity": "Warm ivory white, dense short fine fuzzy nonwoven wool texture, diffused highlights",
+      "global_unverified": "Do not assume fire/sound proof performance without rating",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "wool-felt-01",
+      "material_name": "Wool Felt",
+      "material_family": "Nonwoven wool textile",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A comfortable desk-chair upholstery",
+        "A padded studio rest-zone seating panel"
+      ],
+      "secondary_candidates": [
+        "A supported soft pinboard-looking surface without acoustic rating",
+        "A desk-side upholstered perch"
+      ],
+      "detail_candidates": [
+        "A complete organizer pouch facing"
+      ],
+      "avoid": [
+        "Cutting-resistant worktop",
+        "Soldering zone",
+        "Wet cleaning area"
+      ],
+      "design_intent": "Use wool softness on touchable rest or sitting elements, never tooling surfaces.",
+      "review_note_zh": "工作室的椅子、休息区比较可信。",
+      "material_visual_identity": "Warm ivory white, dense short fine fuzzy nonwoven wool texture, diffused highlights",
+      "global_unverified": "Do not assume fire/sound proof performance without rating",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "bamboo-slat-01",
+      "material_name": "Bamboo",
+      "material_family": "Bamboo rods / slats",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A visually coherent framed bamboo rod screen",
+        "A cabinet/room-divider grille made from aligned bamboo sticks"
+      ],
+      "secondary_candidates": [
+        "A furniture door bamboo-rhythm infill",
+        "A supported low-sideboard facing"
+      ],
+      "detail_candidates": [
+        "A full storage-door rod inset"
+      ],
+      "avoid": [
+        "Heavy structural column assumption",
+        "Solid bamboo sheet with wrong sample form",
+        "Wet bath screen"
+      ],
+      "design_intent": "Reveal individual linear rods/slats and spacing rather than rendering generic wood veneer.",
+      "review_note_zh": "竹形态尚未实物统一，应按细竹条V1假设。",
+      "material_visual_identity": "Fine bamboo sticks/slats in aligned rhythm, natural bamboo fiber color",
+      "global_unverified": "Physical example was chopsticks, gallery shows slats; format is provisional",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "bamboo-slat-01",
+      "material_name": "Bamboo",
+      "material_family": "Bamboo rods / slats",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A supported bamboo-rod privacy divider by reading area",
+        "A furniture/record-storage grille with aligned slender slats"
+      ],
+      "secondary_candidates": [
+        "A low cabinet sliding grille",
+        "A lounge side-screen"
+      ],
+      "detail_candidates": [
+        "A full display-cabinet bamboo door"
+      ],
+      "avoid": [
+        "Bare structural cane beams",
+        "Wet wall",
+        "Large solid wood panel replacement"
+      ],
+      "design_intent": "Use rhythmic bamboo slats for intimate light filtering and tactile identity.",
+      "review_note_zh": "音乐休闲空间可以有强纹理格栅。",
+      "material_visual_identity": "Fine bamboo sticks/slats in aligned rhythm, natural bamboo fiber color",
+      "global_unverified": "Physical example was chopsticks, gallery shows slats; format is provisional",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "bamboo-slat-01",
+      "material_name": "Bamboo",
+      "material_family": "Bamboo rods / slats",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A framed bamboo-slat tea-room partition",
+        "A coherent bamboo screen shading dry tea alcove"
+      ],
+      "secondary_candidates": [
+        "A tea storage door grille",
+        "A low furniture screen or shelf facing"
+      ],
+      "detail_candidates": [
+        "A full cabinet panel of aligned sticks"
+      ],
+      "avoid": [
+        "Wet tea washing zone",
+        "Direct kettle heat",
+        "Heavy structural frame claim"
+      ],
+      "design_intent": "Bamboo line rhythm should complement Japanese tea architecture without becoming furniture samples.",
+      "review_note_zh": "茶室天然搭配，但保持细竹形态。",
+      "material_visual_identity": "Fine bamboo sticks/slats in aligned rhythm, natural bamboo fiber color",
+      "global_unverified": "Physical example was chopsticks, gallery shows slats; format is provisional",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "bamboo-slat-01",
+      "material_name": "Bamboo",
+      "material_family": "Bamboo rods / slats",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A coherent bamboo rod headboard screen with support",
+        "A framed bedroom reading-area divider"
+      ],
+      "secondary_candidates": [
+        "A wardrobe-door bamboo grille",
+        "A dry bench facade of aligned slats"
+      ],
+      "detail_candidates": [
+        "A bedside cabinet door with slender rods"
+      ],
+      "avoid": [
+        "Structural bed beam",
+        "Bath wet area",
+        "Generic solid bamboo flooring"
+      ],
+      "design_intent": "Use a supported linear screen to bring natural tactile detail into the bedroom.",
+      "review_note_zh": "竹格栅床头可信但不能冒充承重床架。",
+      "material_visual_identity": "Fine bamboo sticks/slats in aligned rhythm, natural bamboo fiber color",
+      "global_unverified": "Physical example was chopsticks, gallery shows slats; format is provisional",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "bamboo-slat-01",
+      "material_name": "Bamboo",
+      "material_family": "Bamboo rods / slats",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A protected dry vanity door grille only if humidity suitability confirmed",
+        "A removable dry accessory organizer of bamboo sticks"
+      ],
+      "detail_candidates": [
+        "A framed dry storage inset"
+      ],
+      "avoid": [
+        "Continuous shower wet wall",
+        "Bathtub inner cladding",
+        "Unrated damp structural element"
+      ],
+      "design_intent": "No prominent wet bamboo assemblies without treatment evidence.",
+      "review_note_zh": "有湿区应用限制，必要时无需主材。",
+      "material_visual_identity": "Fine bamboo sticks/slats in aligned rhythm, natural bamboo fiber color",
+      "global_unverified": "Physical example was chopsticks, gallery shows slats; format is provisional",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "bamboo-slat-01",
+      "material_name": "Bamboo",
+      "material_family": "Bamboo rods / slats",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A framed maker-zone bamboo rod divider",
+        "A supported storage cabinet grille"
+      ],
+      "secondary_candidates": [
+        "A dry work-area storage front",
+        "A lightweight room zoning screen"
+      ],
+      "detail_candidates": [
+        "A full organizer-door slat infill"
+      ],
+      "avoid": [
+        "Cutting workbench surface",
+        "Heavy structural beams",
+        "Wet chemical zone"
+      ],
+      "design_intent": "Use aligned rods to organize studio zones without claiming fabricated structural capacity.",
+      "review_note_zh": "竹条用于创作区隔断与柜门。",
+      "material_visual_identity": "Fine bamboo sticks/slats in aligned rhythm, natural bamboo fiber color",
+      "global_unverified": "Physical example was chopsticks, gallery shows slats; format is provisional",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natsusobiku-ametsuchi-01",
+      "material_name": "Ametsuchi Linen",
+      "material_family": "Woven linen",
+      "space_type": "living-room",
+      "space_name": "Living Room",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A full drapery panel with accurate warm greige weave",
+        "A substantial sofa upholstery if abrasion suitability verified"
+      ],
+      "secondary_candidates": [
+        "A large cushion ensemble",
+        "A coherent textile privacy curtain"
+      ],
+      "detail_candidates": [
+        "A seat cushion facing"
+      ],
+      "avoid": [
+        "Wet bath surface",
+        "Fire-resistant assumption",
+        "Smooth synthetic leather"
+      ],
+      "design_intent": "Let warm gray-beige woven linen visibly soften the living room.",
+      "review_note_zh": "有明显织纹的窗帘最易读。",
+      "material_visual_identity": "Warm gray-beige fine crossed woven texture and dry matte relief",
+      "global_unverified": "SKU and exact hue unconfirmed",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natsusobiku-ametsuchi-01",
+      "material_name": "Ametsuchi Linen",
+      "material_family": "Woven linen",
+      "space_type": "personal-lounge",
+      "space_name": "Personal Lounge",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A substantial reading-chair textile upholstery if product suitable",
+        "A full window-side curtain in leisure zone"
+      ],
+      "secondary_candidates": [
+        "A footstool textile covering",
+        "A coherent lounge cushion"
+      ],
+      "detail_candidates": [
+        "A storage fabric lining visible at opening"
+      ],
+      "avoid": [
+        "Wet zone",
+        "Fire rating claim",
+        "Synthetic smooth appearance"
+      ],
+      "design_intent": "Use the woven surface to make the retreat intimate and tactile.",
+      "review_note_zh": "个人休闲区以软装为主。",
+      "material_visual_identity": "Warm gray-beige fine crossed woven texture and dry matte relief",
+      "global_unverified": "SKU and exact hue unconfirmed",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natsusobiku-ametsuchi-01",
+      "material_name": "Ametsuchi Linen",
+      "material_family": "Woven linen",
+      "space_type": "tea-room",
+      "space_name": "Tea Room",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A fabric-backed dry seating cushion",
+        "A full soft light-filtering curtain away from kettle"
+      ],
+      "secondary_candidates": [
+        "A dry storage curtain",
+        "A low seating fabric facing"
+      ],
+      "detail_candidates": [
+        "A functional tea-tool wrap stored dry"
+      ],
+      "avoid": [
+        "Hot kettle pad",
+        "Wet washcloth in bathing context",
+        "Fireproof claim"
+      ],
+      "design_intent": "Keep linen on comfortable dry soft elements rather than hot tea-preparation worktops.",
+      "review_note_zh": "茶室可用于坐垫与柔光织物。",
+      "material_visual_identity": "Warm gray-beige fine crossed woven texture and dry matte relief",
+      "global_unverified": "SKU and exact hue unconfirmed",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natsusobiku-ametsuchi-01",
+      "material_name": "Ametsuchi Linen",
+      "material_family": "Woven linen",
+      "space_type": "bedroom",
+      "space_name": "Bedroom",
+      "rule_version": "v1.0",
+      "suitability": "strong",
+      "primary_candidates": [
+        "A complete set of visible linen curtains",
+        "A substantial bedding textile surface"
+      ],
+      "secondary_candidates": [
+        "A bed-end woven cover",
+        "An upholstered reading chair"
+      ],
+      "detail_candidates": [
+        "A coherent pillow cover"
+      ],
+      "avoid": [
+        "Wet wall",
+        "Unverified fireproof drapery",
+        "Smooth synthetic sheen"
+      ],
+      "design_intent": "Use true woven cross-grain and warm gray beige to make sleeping zone tactile.",
+      "review_note_zh": "卧室非常自然的主要材料。",
+      "material_visual_identity": "Warm gray-beige fine crossed woven texture and dry matte relief",
+      "global_unverified": "SKU and exact hue unconfirmed",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natsusobiku-ametsuchi-01",
+      "material_name": "Ametsuchi Linen",
+      "material_family": "Woven linen",
+      "space_type": "bathroom",
+      "space_name": "Bathroom",
+      "rule_version": "v1.0",
+      "suitability": "limited",
+      "primary_candidates": [],
+      "secondary_candidates": [
+        "A removable dry vanity-zone curtain only if distinct protected dry area",
+        "A storage pouch in a closed dry cabinet"
+      ],
+      "detail_candidates": [
+        "A removable dry personal-care organizer"
+      ],
+      "avoid": [
+        "Shower curtain without waterproofing",
+        "Wet wall",
+        "Bath floor",
+        "Absorbent towel claim"
+      ],
+      "design_intent": "Do not force decorative linen into shower enclosure; it needs a separate dry area.",
+      "review_note_zh": "不可将普通亚麻自动定义为防水浴帘。",
+      "material_visual_identity": "Warm gray-beige fine crossed woven texture and dry matte relief",
+      "global_unverified": "SKU and exact hue unconfirmed",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    },
+    {
+      "material_id": "natsusobiku-ametsuchi-01",
+      "material_name": "Ametsuchi Linen",
+      "material_family": "Woven linen",
+      "space_type": "studio",
+      "space_name": "Studio",
+      "rule_version": "v1.0",
+      "suitability": "conditional",
+      "primary_candidates": [
+        "A dry textile curtain subdividing a design work area",
+        "An upholstered studio rest chair"
+      ],
+      "secondary_candidates": [
+        "A backed studio storage curtain",
+        "A studio window drape"
+      ],
+      "detail_candidates": [
+        "A functional tool-wrap cover stored dry"
+      ],
+      "avoid": [
+        "Soldering protection curtain",
+        "Chemical-resistant apron claim",
+        "Cutting-resistant table skin"
+      ],
+      "design_intent": "Use woven linen to soften a studio rest or focus zone, away from hazardous work.",
+      "review_note_zh": "设计Studio可用布帘与休息软装。",
+      "material_visual_identity": "Warm gray-beige fine crossed woven texture and dry matte relief",
+      "global_unverified": "SKU and exact hue unconfirmed",
+      "physical_verified": false,
+      "review_status": "design_candidate",
+      "is_enabled": false
+    }
+  ]
+}

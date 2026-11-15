@@ -64,3 +64,33 @@ test('duplicate real recognition stays intact while Discover is disabled', () =>
   assert.equal(liveState.positions[1].materialId, 'coke-can');
   assert.equal(getDiscoverEligibility(liveState).reason, 'duplicate-material');
 });
+
+test('unmapped Teachable Machine labels cannot enable Discover', () => {
+  const liveState = createLiveRecognitionState([
+    recognizedPosition(1, 'jute'),
+    recognizedPosition(2, 'tilte'),
+    recognizedPosition(3, 'tatami'),
+  ]);
+
+  assert.equal(liveState.positions[1].materialId, null);
+  assert.equal(getDiscoverEligibility(liveState).eligible, false);
+  assert.equal(getDiscoverEligibility(liveState).reason, 'unrecognized-position');
+});
+
+test('the Cork model class maps to the newly registered library material', () => {
+  const liveState = createLiveRecognitionState([
+    recognizedPosition(1, 'jute'),
+    recognizedPosition(2, 'cork'),
+    recognizedPosition(3, 'tatami'),
+  ]);
+
+  assert.deepEqual(
+    liveState.positions.map(({materialId, status}) => ({materialId, status})),
+    [
+      {materialId:'jute', status:'recognized'},
+      {materialId:'cork', status:'recognized'},
+      {materialId:'japanese-igusa', status:'recognized'},
+    ]
+  );
+  assert.equal(getDiscoverEligibility(liveState).eligible, true);
+});

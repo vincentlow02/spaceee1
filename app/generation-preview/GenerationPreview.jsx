@@ -37,6 +37,6 @@ export default function GenerationPreview({headingClassName}) {
     } finally { if (requestRef.current === controller) requestRef.current = null; }
   }
   return <main className={`${homeStyles.page} ${styles.previewPage}`}>
-    {resultPreview ? <GeneratedSpaceResult generation={{status:'success',snapshot,layoutPreview:true}} headingClassName={headingClassName} onRegenerate={() => {setResultPreview(false); setAttempt(current => current + 1); setGeneration({status:'generating',snapshot});}} onExplore={() => router.push('/')} /> : <GenerationExperience key={attempt} generation={generation} headingClassName={headingClassName} onRetry={generate} onExplore={() => router.push('/')} />}
+    {resultPreview ? <GeneratedSpaceResult generation={{status:'success',snapshot,layoutPreview:true}} headingClassName={headingClassName} onRegenerate={() => {setResultPreview(false); setAttempt(current => current + 1); setGeneration({status:'generating',snapshot});}} onExplore={() => router.push('/space-selection')} /> : <GenerationExperience key={attempt} generation={generation} headingClassName={headingClassName} onRetry={generate} onExplore={() => router.push('/space-selection')} />}
   </main>;
 }

@@ -1,0 +1,209 @@
+.composer { display: flex; flex-direction: column; gap: 20px; width: 100%; min-width: 0; color: var(--studio-ink); }
+.selection { min-width: 0; }
+.sectionHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.headingText { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
+.sectionHeading h2 { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.selectionCount { color: var(--studio-muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.libraryButton { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 5px 0; border: 0; background: none; color: #526b56; cursor: pointer; font-size: 12px; font-weight: 550; white-space: nowrap; }
+.libraryButton:hover { color: #304d36; }
+.materialChips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.chipGroup { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.materialChip { display: inline-flex; min-height: 34px; min-width: 0; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid #e6e4de; border-radius: 999px; background: #fff; color: #3e3b37; cursor: pointer; font-size: 11px; line-height: 1.2; transition: background-color .15s ease,border-color .15s ease; }
+.materialChip:hover { border-color: #c9c6bf; background: #faf9f7; }
+.materialChip[aria-pressed='true'] { border-color: #a9b5a8; background: #f7f9f6; }
+.materialChip:focus-visible,.removeButton:focus-visible,.libraryButton:focus-visible { outline: 2px solid #78937c; outline-offset: 3px; }
+.chipNumber { color: #8a857e; font-size: 10px; font-variant-numeric: tabular-nums; }
+.chipName { overflow: hidden; max-width: 180px; text-overflow: ellipsis; white-space: nowrap; }
+.chipCheck { flex: none; color: #63846b; }
+.chipManual { flex: none; color: #8a857e; font-size: 9px; font-weight: 500; }
+.chipPlus { flex: none; color: #77716a; }
+.removeButton { display: grid; width: 22px; height: 22px; flex: none; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #858079; cursor: pointer; }
+.removeButton:hover { background: #f0efec; color: #383632; }
+.generationActions { display: grid; justify-items: end; min-width: 0; }
+.hint { min-width: 0; margin: 8px 2px 0; color: var(--studio-muted); font-size: 11px; line-height: 1.4; }
+.generateButton { min-height: 40px; padding: 0 14px; border-radius: 12px; background: #263a2c; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.generateButton:hover:not(:disabled) { background: #354c3a; }
+.generateButton:disabled { background: #a8b0a8; color: #f9faf8; opacity: 1; }
+.exhibitionComposer .selection { display: flex; flex: 1 1 auto; align-items: center; gap: 14px; }
+.exhibitionComposer .sectionHeading { margin: 0; }
+.exhibitionComposer .headingText { display: none; }
+.exhibitionComposer .selectionCount { display: none; }
+.exhibitionComposer .libraryButton { display: grid; width: 48px; height: 48px; flex: none; place-items: center; padding: 0; border: 1px solid #e7e2d9; border-radius: 50%; background: #fff; font-size: 0; }
+.exhibitionComposer .libraryButton svg { width: 18px; height: 18px; }
+.exhibitionComposer .materialChips { flex-wrap: nowrap; gap: 10px; }
+.exhibitionComposer .chipName,.exhibitionComposer .chipCheck,.exhibitionComposer .chipPlus,.exhibitionComposer .chipManual { display: none; }
+.exhibitionComposer .generationActions { flex: none; }
+.exhibitionComposer .generateButton {
+  flex: none;
+  min-width: 190px;
+  min-height: 48px;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 18px;
+  border: 1px solid var(--gallery-line);
+  border-radius: var(--gallery-control-radius);
+  background: rgb(255 255 255 / 84%);
+  color: var(--gallery-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.exhibitionComposer .generateButton:hover:not(:disabled) {
+  border-color: var(--gallery-accent);
+  background: var(--gallery-paper);
+}
+.exhibitionComposer .generateButton svg { transition: transform .18s ease; }
+.exhibitionComposer .generateButton:hover:not(:disabled) svg { transform: translateX(3px); }
+.exhibitionComposer .generateButton:disabled { background: var(--gallery-paper); color: var(--gallery-muted); opacity: .65; }
+.exhibitionComposer .hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.exhibitionComposer .hint[data-visible='true'] {
+  inset: auto 16px calc(100% + 8px);
+  width: fit-content;
+  height: auto;
+  margin: 0 auto;
+  padding: 8px 12px;
+  border: 1px solid var(--gallery-line);
+  border-radius: var(--gallery-control-radius);
+  background: #fff;
+  color: var(--gallery-ink);
+  clip-path: none;
+  white-space: normal;
+}
+.exhibitionComposer .sampleFallback { display: none; }
+@media (max-width: 700px) {
+  .composer { gap: 18px; }
+  .exhibitionComposer { gap: 10px; padding: 9px 10px; }
+  .exhibitionComposer .selection { gap: 8px; }
+  .exhibitionComposer .materialChips { gap: 6px; }
+  .exhibitionComposer .materialChip,.exhibitionComposer .libraryButton { width: 40px; height: 40px; min-height: 40px; }
+  .exhibitionComposer .generateButton { min-width: 0; min-height: 42px; gap: 6px; padding-inline: 12px; font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .sectionHeading h2 { font-size: 12px; }
+  .materialChips { gap: 6px; }
+  .materialChip { gap: 5px; padding-inline: 8px; }
+  .chipName { max-width: 128px; }
+}
+@media (min-width: 701px) and (max-height: 700px) {
+  .composer { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .materialChip { transition: none; }
+}
+
+/* The exhibition dock keeps the existing controls while giving each material a physical well. */
+.exhibitionComposer {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 1.5vw, 24px);
+  padding: 12px 18px;
+  border: 1px solid var(--gallery-line);
+  border-radius: var(--gallery-card-radius);
+  background: rgb(255 255 255 / 90%);
+  color: var(--gallery-ink);
+}
+.exhibitionComposer .selection { flex: 0 0 auto; gap: 18px; }
+.exhibitionComposer .libraryButton {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--gallery-line);
+  border-radius: var(--gallery-control-radius);
+  color: var(--gallery-ink);
+  background: rgb(255 255 255 / 78%);
+  transition: background-color .18s, border-color .18s;
+}
+.exhibitionComposer .libraryButton:hover { border-color: var(--gallery-accent); background: var(--gallery-paper); }
+.exhibitionComposer .libraryButton svg { width: 20px; height: 20px; }
+.exhibitionComposer .materialChips { gap: 10px; width: auto; }
+.exhibitionComposer .chipGroup { position: relative; }
+.exhibitionComposer .materialChip {
+  position: relative;
+  display: block;
+  width: 76px;
+  height: 88px;
+  min-height: 88px;
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--gallery-line);
+  border-radius: var(--gallery-card-radius);
+  background: var(--gallery-paper);
+  box-shadow: inset 0 2px 5px #5747311c;
+}
+.exhibitionComposer .materialChip:hover { border-color: var(--gallery-accent); }
+.exhibitionComposer .materialChip[aria-pressed='true'] { outline: 2px solid var(--gallery-accent); outline-offset: 2px; }
+.exhibitionComposer .chipNumber { position: absolute; z-index: 3; top: 5px; left: 0; width: 100%; color: var(--gallery-muted); font-size: 10px; font-weight: 500; text-align: center; }
+.exhibitionComposer .sampleImage { position: absolute; inset: 23px 8px 9px; overflow: hidden; border: 1px solid #ffffffa8; border-radius: 14px; background: #ccc; box-shadow: 0 3px 2px #47433f55, 0 6px 7px #25252235, inset 0 1px 1px #ffffffa0; }
+.exhibitionComposer .samplePhoto { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.exhibitionComposer .sampleImage[data-kind='jute'] .samplePhoto { transform: scale(2.1); }
+.exhibitionComposer .removeButton { position: absolute; z-index: 5; top: -4px; right: -4px; width: 22px; height: 22px; border: 1px solid var(--gallery-line); border-radius: var(--gallery-control-radius); background: rgb(255 255 255 / 92%); color: var(--gallery-muted); }
+.exhibitionComposer .removeButton:hover { border-color: var(--gallery-accent); background: var(--gallery-paper); }
+.exhibitionComposer .generationActions { display: flex; align-items: center; gap: clamp(12px, 1.5vw, 22px); flex: 1 1 auto; }
+.selectedSpace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 1.35vw, 18px);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 0 0 clamp(10px, 1.6vw, 22px);
+  border: 0;
+  border-left: 1px solid var(--gallery-line);
+  background: transparent;
+  color: var(--gallery-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.spaceCopy { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.spaceLabel { color: var(--gallery-muted); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.spaceName { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.05; overflow-wrap: anywhere; }
+.spaceImage { width: clamp(54px, 8vw, 112px); height: auto; aspect-ratio: 7 / 5; flex: none; border-radius: var(--gallery-card-radius); object-fit: cover; }
+.selectedSpace:hover:not(:disabled) .spaceName { text-decoration: underline; text-decoration-color: var(--gallery-line); text-underline-offset: 4px; }
+.selectedSpace:disabled { cursor: not-allowed; opacity: .6; }
+@media (max-width: 1100px) {
+  .exhibitionComposer { gap: 10px; padding: 10px 12px; }
+  .exhibitionComposer .selection { gap: 10px; }
+  .exhibitionComposer .libraryButton { width: 52px; height: 52px; }
+  .exhibitionComposer .materialChips { gap: 6px; }
+  .exhibitionComposer .materialChip { width: 62px; height: 74px; min-height: 74px; }
+  .exhibitionComposer .sampleImage { inset: 21px 7px 8px; }
+  .exhibitionComposer .generateButton { min-width: 145px; min-height: 48px; }
+}
+@media (max-width: 700px) {
+  .exhibitionComposer .materialChip { width: 48px; height: 60px; min-height: 60px; }
+  .exhibitionComposer .sampleImage { inset: 19px 5px 6px; }
+  .exhibitionComposer .generateButton { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exhibitionComposer .libraryButton, .exhibitionComposer .generateButton svg { transition: none; }
+}
+@container exhibition-stage (max-width: 840px) {
+  .exhibitionComposer { gap: 8px; padding: 10px 12px; }
+  .exhibitionComposer .selection { gap: 8px; }
+  .exhibitionComposer .libraryButton { width: 42px; height: 42px; }
+  .exhibitionComposer .libraryButton svg { width: 19px; height: 19px; }
+  .exhibitionComposer .materialChips { gap: 6px; }
+  .exhibitionComposer .materialChip { width: 52px; height: 64px; min-height: 64px; }
+  .exhibitionComposer .sampleImage { inset: 20px 6px 7px; }
+  .exhibitionComposer .generationActions { gap: 8px; min-width: 0; }
+  .exhibitionComposer .generateButton { min-width: 0; min-height: 44px; padding-inline: 12px; font-size: 12px; }
+  .selectedSpace { gap: 8px; padding-left: 10px; }
+  .spaceName { font-size: 20px; }
+  .spaceImage { width: 54px; }
+}
+@container exhibition-stage (max-width: 600px) {
+  .exhibitionComposer { flex-wrap: wrap; justify-content: center; }
+  .exhibitionComposer .generationActions { flex: 1 1 100%; justify-content: space-between; }
+  .selectedSpace { padding-left: 0; border-left: 0; }
+}
+@container exhibition-stage (max-width: 460px) {
+  .spaceLabel { font-size: 9px; letter-spacing: .07em; }
+  .spaceName { font-size: 19px; }
+}
+@container exhibition-stage (max-width: 360px) {
+  .exhibitionComposer .libraryButton { width: 42px; height: 42px; }
+  .exhibitionComposer .materialChip { width: 44px; }
+  .exhibitionComposer .generationActions { flex-wrap: wrap; }
+  .selectedSpace, .exhibitionComposer .generateButton { width: 100%; }
+}
