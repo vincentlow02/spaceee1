@@ -1,0 +1,7 @@
+.rotate { display: none; }
+@media (orientation: portrait) {
+  .content { visibility: hidden; }
+  .rotate { position: fixed; z-index: 10000; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; background: #faf9f7; color: #29261f; text-align: center; touch-action: none; }
+  .rotate h1 { margin: 0; font-size: 20px; font-weight: 500; }
+  .rotate p { margin: 0; color: #77736d; font-size: 14px; line-height: 1.7; }
+}

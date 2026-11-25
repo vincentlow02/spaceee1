@@ -3,6 +3,11 @@ import {fileURLToPath} from 'node:url';
 
 const guestId='11111111-1111-4111-8111-111111111111';
 const pendingKey='spaceee-pending-generations-v1';
+const galleryName='空間を選択';
+const roomLabels={
+  'Living Room':'リビング','Personal Lounge':'パーソナルラウンジ','Tea Room':'茶室',
+  Bedroom:'寝室',Bathroom:'バスルーム',Studio:'スタジオ',
+};
 
 for (const [,name] of [
   ['living-room','Living Room'],['personal-lounge','Personal Lounge'],['tea-room','Tea Room'],
@@ -10,18 +15,17 @@ for (const [,name] of [
 ]) {
   test(`selected ${name} reaches the Material Scanner`,async({page})=>{
     await mockWorkspace(page);
-    await page.goto('/space-selection');
-    await page.getByRole('button',{name:`Select ${name}`,exact:true}).click();
-    await page.locator('[data-selected="true"]').getByRole('button',{name:'Enter Space'}).click();
+    await enterWorkspace(page,name);
     const selectedSpace=page.getByRole('button',{name:`Change selected space, current ${name}`});
     await expect(selectedSpace).toBeVisible();
     await selectedSpace.click();
-    await expect(page.locator('[data-selected="true"]')).toHaveCount(1);
-    await page.getByRole('button',{name:'Back',exact:true}).click();
+    await expect(page.getByRole('region',{name:galleryName}).locator('[data-featured="true"]')).toHaveCount(1);
+    await page.getByRole('button',{name:'戻る',exact:true}).click();
     await expect(selectedSpace).toBeVisible();
     await page.reload();
-    await expect(page.getByRole('region',{name:'Choose a space'})).toBeVisible();
-    await expect(page.locator('[data-selected="true"]')).toHaveCount(1);
+    const gallery=page.getByRole('region',{name:galleryName});
+    await expect(gallery).toBeVisible();
+    await expect(gallery.getByRole('button',{name:`${roomLabels[name]}に入る`,pressed:true})).toBeVisible();
   });
 }
 
@@ -37,8 +41,8 @@ test('missing or invalid space selection returns to the picker even with a pendi
   },{key:pendingKey,ownerId:guestId});
   await mockWorkspace(page);
   await page.goto('/space-selection');
-  await expect(page.getByRole('group',{name:'Choose a space type'})).toBeVisible();
-  await expect(page.getByText(/Selected Space:/)).toHaveCount(0);
+  await expect(page.getByRole('region',{name:galleryName})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Add material at position 1'})).toHaveCount(0);
 });
 
 test('selected studio reaches the generation request and stays with its pending ID',async({page})=>{
@@ -49,23 +53,22 @@ test('selected studio reaches the generation request and stays with its pending 
     await route.abort('connectionreset');
     return true;
   });
-  await page.goto('/space-selection');
-  await page.getByRole('button',{name:'Select Studio',exact:true}).click();
-  await page.locator('[data-selected="true"]').getByRole('button',{name:'Enter Space'}).click();
+  await enterWorkspace(page,'Studio');
   await selectThreeMaterials(page);
   await page.getByRole('button',{name:'Generate My Space'}).click();
-  await expect(page.getByText('Staff controls',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Return to Home',exact:true})).toBeVisible();
   expect(submissions).toHaveLength(1);
   expect(submissions[0].snapshot.spaceType).toBe('studio');
   const pending=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),pendingKey);
   expect(pending[0].snapshot.spaceType).toBe('studio');
   await page.reload();
-  await page.getByText('Staff controls',{exact:true}).click();
-  await expect(page.getByText(/Generation ID:/)).toBeVisible();
+  await expect(page.getByRole('button',{name:'Return to Home',exact:true})).toBeVisible();
+  expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key))[0].generationId,pendingKey)).toBe(pending[0].generationId);
   expect(submissions).toHaveLength(1);
 });
 
 async function mockWorkspace(page, handleGeneration = async () => false) {
+  page.setDefaultTimeout(8000);
   await page.addInitScript(()=>{
     sessionStorage.setItem('spaceee-auth-prompt-dismissed','true');
   });
@@ -106,16 +109,20 @@ async function mockWorkspace(page, handleGeneration = async () => false) {
   });
 }
 
-async function enterWorkspace(page) {
+async function enterWorkspace(page,name='Living Room') {
   await page.goto('/space-selection');
-  await page.getByRole('button',{name:'Select Living Room',exact:true}).click();
-  await page.locator('[data-selected="true"]').getByRole('button',{name:'Enter Space'}).click();
+  const gallery=page.getByRole('region',{name:galleryName});
+  await expect(gallery).toBeVisible();
+  const label=roomLabels[name];
+  const unfocused=gallery.getByRole('button',{name:`${label}を選択`,exact:true});
+  if (await unfocused.isVisible()) await unfocused.click();
+  await gallery.getByRole('button',{name:`${label}に入る`,exact:true}).last().click();
 }
 
 async function selectThreeMaterials(page) {
+  await page.getByRole('button',{name:'Add material at position 1',exact:true}).click();
   for (const [index,name] of ['Jute','Cork','Wool Felt'].entries()) {
     const position=index+1;
-    await page.getByRole('button',{name:'Add material at position '+position,exact:true}).click();
     const card=page.getByLabel('Select or drag '+name+' to a material slot',{exact:true});
     await card.getByRole('button',{name:'Use in position '+position,exact:true}).click();
   }
@@ -130,17 +137,22 @@ test('manual material selection remains consistent across History navigation',as
   const selectedPosition=page.getByRole('button',{name:/Position 1: .* Change/});
   await expect(selectedPosition).toContainText('Manual');
 
+  page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Spaces Library'}).click();
   await page.getByRole('button',{name:'Materials Library'}).click();
 
   await expect(selectedPosition).toBeVisible();
   await expect(selectedPosition).toContainText('Manual');
-  await expect(page.getByLabel('1 of 3 materials selected.')).toBeVisible();
+  await expect(page.getByLabel('1 of 3 materials selected.')).toHaveText('1/3');
 });
 
 test('three material slots submit once and recover the result after a lost response',async({page})=>{
   const submissions=[];
   const statusIds=[];
+  await page.addInitScript(()=>{
+    const schedule=window.setTimeout.bind(window);
+    window.setTimeout=(fn,ms,...args)=>schedule(fn,ms===10_000 ? 900 : ms,...args);
+  });
   await mockWorkspace(page,async(route,url)=>{
     if (url.pathname==='/api/generate-space') {
       submissions.push({
@@ -177,19 +189,16 @@ test('three material slots submit once and recover the result after a lost respo
   await selectThreeMaterials(page);
   await expect(generate).toBeEnabled();
   await generate.click();
-  await expect(page.getByText('Staff controls',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Return to Home',exact:true})).toBeVisible();
   expect(submissions).toHaveLength(1);
   expect(Object.keys(submissions[0].payload).sort()).toEqual(['persistence','snapshot']);
   expect(submissions[0].payload.snapshot.spaceType).toBe('living-room');
   expect(submissions[0].payload.snapshot.materials.map(({materialId})=>materialId)).toEqual(['jute','cork','wool-felt-01']);
 
   await page.reload();
-  await page.getByText('Staff controls',{exact:true}).click();
-  await expect(page.getByText('Generation ID: '+submissions[0].id)).toBeVisible();
-  expect(statusIds).toEqual([]);
-  await page.getByRole('button',{name:'Check status',exact:true}).click();
-  await expect(page.getByRole('img',{name:/Generated spatial interpretation using/})).toBeVisible();
-  expect(statusIds).toEqual([submissions[0].id]);
+  await expect(page.getByRole('img',{name:'生成された空間'})).toBeVisible();
+  expect(statusIds.length).toBeGreaterThan(0);
+  expect(new Set(statusIds)).toEqual(new Set([submissions[0].id]));
   expect(submissions).toHaveLength(1);
 });
 
@@ -203,19 +212,21 @@ test('a missing status keeps the original ID locked without resubmitting',async(
       snapshot:{status:'captured',materials:['jute','cork','wool-felt-01'].map((materialId,index)=>
         ({position:index+1,priority:index+1,materialId}))},
     }]));
+    const schedule=window.setTimeout.bind(window);
+    window.setTimeout=(fn,ms,...args)=>schedule(fn,ms===10_000 ? 100 : ms,...args);
   },{key:pendingKey,id,ownerId:guestId});
+  let statusChecks=0;
   await mockWorkspace(page,async(route,url)=>{
     if (url.pathname!=='/api/generation-jobs/status') return false;
+    statusChecks++;
     expect(url.searchParams.get('generation_id')).toBe(id);
     await route.fulfill({status:404,json:{generationId:id,errorCode:'GENERATION_NOT_FOUND'}});
     return true;
   });
   await page.goto('/space-selection');
-  await page.getByText('Staff controls',{exact:true}).click();
-  await page.getByRole('button',{name:'Check status',exact:true}).click();
-  await expect(page.getByRole('alert').filter({hasText:'No matching task was found for this account.'})).toBeVisible();
-  await expect(page.getByRole('button',{name:'New Space',exact:true})).toBeDisabled();
-  await expect(page.getByRole('button',{name:'Reset failed generation'})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Return to Home',exact:true})).toBeVisible();
+  await expect.poll(()=>statusChecks).toBeGreaterThan(0);
+  await expect(page.getByRole('button',{name:'New Space',exact:true})).toHaveCount(0);
   expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key))[0].generationId,pendingKey)).toBe(id);
 });
 
@@ -246,28 +257,32 @@ test('locks the exhibition while generating and unlocks after saved success',asy
   await enterWorkspace(page);
   await selectThreeMaterials(page);
   await page.getByRole('button',{name:'Generate My Space'}).click();
-  await expect(page.getByRole('button',{name:'New Space',exact:true})).toBeDisabled();
-  await expect(page.getByRole('button',{name:'Materials Library'})).toBeDisabled();
-  await expect(page.getByRole('button',{name:'Spaces Library'})).toBeDisabled();
-  await expect(page.getByRole('button',{name:'End experience'})).toHaveCount(0);
-  await expect(page.getByRole('button',{name:'Stop checking'})).toHaveCount(0);
+  await expect.poll(()=>submissions.length).toBe(1);
+  await expect(page.getByRole('button',{name:'New Space',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Materials Library'})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Spaces Library'})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'もう一度つくる'})).toHaveCount(0);
   await page.goBack();
   await expect(page).toHaveURL(/\/space-selection$/);
-  await expect(page.getByRole('button',{name:'New Space',exact:true})).toBeDisabled();
+  await expect(page.getByRole('button',{name:'New Space',exact:true})).toHaveCount(0);
   release();
-  await expect(page.getByRole('img',{name:/Generated spatial interpretation using/})).toBeVisible();
-  await page.getByRole('button',{name:'End experience'}).click();
+  await expect(page.getByRole('img',{name:'生成された空間'})).toBeVisible();
+  await page.getByRole('button',{name:'もう一度つくる'}).click();
   await expect(page).toHaveURL(/\/space-selection$/);
-  await expect(page.getByRole('button',{name:'Choose a space',exact:true})).toBeDisabled();
-  await expect(page.locator('[data-selected="true"]')).toHaveCount(0);
+  await expect(page.getByRole('region',{name:galleryName})).toBeVisible();
   await expect(page.getByRole('button',{name:'Add material at position 1'})).toHaveCount(0);
   expect(await page.evaluate(()=>sessionStorage.getItem('spaceee-selected-space-type'))).toBeNull();
   expect(submissions).toHaveLength(1);
 });
 
-test('cloud save failure stays hidden and a confirmed staff reset clears the draft',async({page})=>{
+test('cloud save failure stays hidden and an acknowledged return clears the draft',async({page})=>{
   const submissions=[];
   await mockWorkspace(page,async(route,url)=>{
+    if (url.pathname==='/api/generation-jobs/abandon') {
+      expect(route.request().postDataJSON().generationId).toBe(submissions[0]);
+      await route.fulfill({json:{abandoned:true}});
+      return true;
+    }
     if (url.pathname!=='/api/generate-space') return false;
     const id=route.request().headers()['x-spaceee-generation-id'];
     submissions.push(id);
@@ -279,20 +294,16 @@ test('cloud save failure stays hidden and a confirmed staff reset clears the dra
   await enterWorkspace(page);
   await selectThreeMaterials(page);
   await page.getByRole('button',{name:'Generate My Space'}).click();
-  await expect(page.getByRole('img',{name:/Generated spatial interpretation using/})).toHaveCount(0);
-  await page.getByText('Staff controls',{exact:true}).click();
-  await expect(page.getByText('Generation ID: '+submissions[0])).toBeVisible();
-  const reset=page.getByRole('button',{name:'Reset failed generation'});
-  page.once('dialog',dialog=>dialog.dismiss());
-  await reset.click();
-  await expect(reset).toBeVisible();
-  page.once('dialog',dialog=>dialog.accept());
-  await reset.click();
-  await expect(page.getByRole('button',{name:'Generate My Space'})).toBeDisabled();
+  const returnHome=page.getByRole('button',{name:/^(Try again|Return to Home)$/i});
+  await expect(returnHome).toBeVisible();
+  await expect(page.getByRole('img',{name:'生成された空間'})).toHaveCount(0);
+  await returnHome.click();
+  await expect(page.getByRole('region',{name:galleryName})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Generate My Space'})).toHaveCount(0);
   expect(submissions).toHaveLength(1);
 });
 
-test('unverified material references are identified and no image is shown',async({page})=>{
+test('unverified material references give a safe retry and retain the exact diagnostics',async({page})=>{
   let calls=0;
   await mockWorkspace(page,async(route,url)=>{
     if (url.pathname!=='/api/generate-space') return false;
@@ -306,12 +317,13 @@ test('unverified material references are identified and no image is shown',async
   await enterWorkspace(page);
   await selectThreeMaterials(page);
   await page.getByRole('button',{name:'Generate My Space'}).click();
-  await expect(page.getByRole('alert').filter({hasText:'Verified material reference unavailable:'}))
-    .toContainText('Verified material reference unavailable: Jute, Cork, Wool Felt.');
-  await expect(page.getByRole('img',{name:/Generated spatial interpretation using/})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Try again',exact:true})).toBeVisible();
+  const record=await page.evaluate(key=>JSON.parse(localStorage.getItem(key))[0],pendingKey);
+  expect(record.errorCode).toBe('MATERIAL_REFERENCE_UNAVAILABLE');
+  expect(record.unavailableMaterialIds).toEqual(['jute','cork','wool-felt-01']);
+  await expect(page.getByRole('img',{name:'生成された空間'})).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole('alert').filter({hasText:'Verified material reference unavailable:'}))
-    .toContainText('Verified material reference unavailable: Jute, Cork, Wool Felt.');
+  await expect(page.getByRole('button',{name:'Try again',exact:true})).toBeVisible();
   expect(calls).toBe(1);
 });
 
@@ -334,10 +346,9 @@ test('browser request timeout keeps the ID locked and never retries the POST',as
     await enterWorkspace(page);
     await selectThreeMaterials(page);
     await page.getByRole('button',{name:'Generate My Space'}).click();
-    await page.getByText('Staff controls',{exact:true}).click();
-    await expect(page.getByText('Generation ID: '+submissions[0])).toBeVisible();
-    await expect(page.getByRole('button',{name:'New Space',exact:true})).toBeDisabled();
-    await expect(page.getByRole('button',{name:'Reset failed generation'})).toHaveCount(0);
+    await expect(page.getByRole('button',{name:'Return to Home',exact:true})).toBeVisible();
+    expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key))[0].generationId,pendingKey)).toBe(submissions[0]);
+    await expect(page.getByRole('button',{name:'New Space',exact:true})).toHaveCount(0);
     expect(submissions).toHaveLength(1);
   } finally {release();}
 });

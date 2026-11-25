@@ -40,18 +40,18 @@ export function fromCloud(space) {
     id:space.id,ownerId:space.owner_id,title:space.title,createdAt:space.created_at,updatedAt:space.updated_at,
     latestVersion:versions[0]?.generation_index || 0,latestGenerationId:versions[0]?.id,
     thumbnail:versions[0] ? `/api/spaces/image?version=${versions[0].id}` : '',
-    materials:space.selected_materials,description:space.description,
+    materials:space.selected_materials,description:space.description,spaceType:versions[0]?.snapshot?.spaceType || null,
     published:Boolean(space.shared_spaces?.length || space.shared_spaces?.generation_id),cloud:true,
   };
 }
 
-export async function historyPage({page=0,query='',scope='private'}={}) {
+export async function historyPage({page=0,query='',scope='private',signal=AbortSignal.timeout(12_000)}={}) {
   if (scope === 'public') {
-    const result = await cloudRequest(`/api/spaces?scope=public&page=${page}`);
+    const result = await cloudRequest(`/api/spaces?scope=public&page=${page}`,{signal});
     return {spaces:result.spaces.map(s => ({id:s.space_id,title:s.title,description:s.description,materials:s.selected_materials,createdAt:s.published_at,thumbnail:`/api/spaces/image?shared=${s.space_id}`,published:true})),hasMore:result.spaces.length===20};
   }
   await ensureGuest();
-  const result = await cloudRequest(`/api/spaces?page=${page}&q=${encodeURIComponent(query)}`);
+  const result = await cloudRequest(`/api/spaces?page=${page}&q=${encodeURIComponent(query)}`,{signal});
   return {spaces:result.spaces.filter(s=>s.space_generations?.length).map(fromCloud),hasMore:result.spaces.length===20};
 }
 

@@ -1,0 +1,23 @@
+{
+  "version": "spaceee-evaluation-v1",
+  "cases": [
+    {"id":"living-01","spaceType":"living-room","materialIds":["jute","wool-felt-01","oak-knotty-e190"],"focus":"Separate similar textile treatments from wood grain."},
+    {"id":"living-02","spaceType":"living-room","materialIds":["cork","split-marble-gray","black-transparent-pvc-01"],"focus":"Preserve cabinet seams and avoid propagating repeating patterns."},
+    {"id":"living-03","spaceType":"living-room","materialIds":["natural-rubber-01","daiso-shoji-paper-01","bamboo-slat-01"],"focus":"Keep distinct textured, translucent and linear references identifiable."},
+    {"id":"lounge-01","spaceType":"personal-lounge","materialIds":["oak-knotty-e190","wool-felt-01","cork"],"focus":"Check where the tabletop and upholstery stop around existing objects."},
+    {"id":"lounge-02","spaceType":"personal-lounge","materialIds":["sekaido-silver-metallic-01","natural-rubber-01","natsusobiku-ametsuchi-01"],"focus":"Detect excessive reflections and changes to shelf contents."},
+    {"id":"lounge-03","spaceType":"personal-lounge","materialIds":["bamboo-slat-01","jute","acrylic-sheet-01"],"focus":"Keep material traits distinct under existing lighting."},
+    {"id":"tea-01","spaceType":"tea-room","materialIds":["bamboo-slat-01","wool-felt-01","daiso-shoji-paper-01"],"focus":"Preserve tatami, shoji and lamp illumination."},
+    {"id":"tea-02","spaceType":"tea-room","materialIds":["cork","japanese-igusa","oak-knotty-e190"],"focus":"Differentiate warm references and preserve all three floor cushions."},
+    {"id":"tea-03","spaceType":"tea-room","materialIds":["natsusobiku-ametsuchi-01","jute","acrylic-sheet-01"],"focus":"Avoid transferring visual finishes to the walls or glazing."},
+    {"id":"bedroom-01","spaceType":"bedroom","materialIds":["cork","jute","wool-felt-01"],"focus":"Preserve bedding folds and the line between headboard and pillows."},
+    {"id":"bedroom-02","spaceType":"bedroom","materialIds":["oak-knotty-e190","japanese-igusa","sekaido-silver-metallic-01"],"focus":"Keep drawers individually defined and retain original accessory placement."},
+    {"id":"bedroom-03","spaceType":"bedroom","materialIds":["cement-02-ea6652k","wool-felt-01","black-transparent-pvc-01"],"focus":"Check contrasting finishes without painting the surrounding room."},
+    {"id":"bathroom-01","spaceType":"bathroom","materialIds":["split-marble-gray","oak-knotty-e190","wool-felt-01"],"focus":"Distinguish apron, shelf and textile from surrounding tile."},
+    {"id":"bathroom-02","spaceType":"bathroom","materialIds":["tilepark-prague-rf400","natural-rubber-01","daiso-shoji-paper-01"],"focus":"Detect spread into wet or slippery surfaces and preserve fixtures."},
+    {"id":"bathroom-03","spaceType":"bathroom","materialIds":["cement-02-ea6652k","cork","jute"],"focus":"Preserve the basin interior and avoid claiming waterproof properties."},
+    {"id":"studio-01","spaceType":"studio","materialIds":["jute","cork","wool-felt-01"],"focus":"Keep finishes distinct across three large surfaces with similar tones."},
+    {"id":"studio-02","spaceType":"studio","materialIds":["sekaido-silver-metallic-01","black-transparent-pvc-01","oak-knotty-e190"],"focus":"Preserve divider openings and window glazing despite reflective materials."},
+    {"id":"studio-03","spaceType":"studio","materialIds":["tilepark-prague-rf400","acrylic-sheet-01","japanese-igusa"],"focus":"Check visible pattern scale differences while keeping table objects unchanged."}
+  ]
+}

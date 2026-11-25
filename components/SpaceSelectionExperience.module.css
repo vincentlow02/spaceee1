@@ -254,3 +254,12 @@
   .gallery[data-entering='true'] { transform: none; }
   .page[data-attracting='true'] .card[data-featured='true'] .cardArt img { animation: none; }
 }
+
+@media (max-width: 1100px) and (hover: none) {
+  .page { padding-top: clamp(78px, 11vh, 110px); }
+  .heading h1 { top: calc(-1 * clamp(54px, 7vh, 76px)); }
+  .heading p { font-size: clamp(20px, 3vw, 28px); }
+  .gallery { margin-top: clamp(20px, 3vh, 32px); }
+}
+
+@media (hover: none) { .cards { touch-action: pan-y; } }

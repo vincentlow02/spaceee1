@@ -7,6 +7,7 @@ export const DISK_POSITIONS = Object.freeze([1, 2, 3]);
 
 export const RECOGNITION_STATUSES = Object.freeze({
   RECOGNIZED: 'recognized',
+  EMPTY: 'empty',
   UNKNOWN: 'unknown',
 });
 

@@ -1,0 +1,32 @@
+{
+  "runtimeMigrations": [
+    "202610200001_space_history.sql",
+    "202610260001_generation_jobs.sql",
+    "202610260002_generation_queue.sql",
+    "202610280001_remove_generation_quota_limits.sql",
+    "202611050001_generation_lifecycle_controls.sql",
+    "202611110001_direct_generation_planner_mode.sql",
+    "202611170001_exhibition_generation_reservation.sql",
+    "202611170002_abandon_exhibition_generation.sql",
+    "202611180001_generation_trace_metadata.sql",
+    "202611180002_generation_usage_metadata.sql",
+    "202611200001_exhibition_remote_session.sql",
+    "202611200002_exhibition_admin_security.sql",
+    "202611210001_exhibition_preview_first.sql",
+    "202611220001_exhibition_safe_abandonment.sql",
+    "202611250001_exhibition_experience.sql",
+    "202611250002_exhibition_controller.sql",
+    "202611250003_exhibition_guardian.sql",
+    "202611250004_exhibition_api_admission.sql",
+    "202611250005_exhibition_runtime.sql",
+    "202611250006_exhibition_dashboard_events.sql",
+    "202611250007_exhibition_runtime_recovery.sql",
+    "202611250008_exhibition_display_broadcast.sql",
+    "202611250009_exhibition_budget_operator.sql"
+  ],
+  "excludedHistoricalMigrations": {
+    "202611090001_testing_account_generation_exemption.sql": "Requires an existing production identity. The exhibition does not grant a budget exemption.",
+    "202611100001_material_space_rules_v1.sql": "Pilot data for the abandoned material-rules workflow.",
+    "202611110001_remove_suiren_material_rules.sql": "Deletes pilot data and shares a version prefix with the required direct-generation schema migration."
+  }
+}

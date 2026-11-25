@@ -25,7 +25,7 @@ export default function WorkspaceShell(props) {
   </SidebarProvider>;
 }
 
-function WorkspaceShellContent({children,exhibitionMode = false,headingClassName,locked = false,isLocked,contentLayout = 'default',materialPanel,spacePanel,panelView = null,onPanelViewChange,onCloseMaterials,spaces = [],spacesError = false,activeSpaceId,activeView = 'create',onNewSpace,onOpenMaterials,onRetrySpaces,onOpenSpace,onShowHistory,onLogout,historyReady = true}) {
+function WorkspaceShellContent({children,exhibitionMode = false,hideNavigation = false,headingClassName,locked = false,isLocked,contentLayout = 'default',materialPanel,spacePanel,panelView = null,onPanelViewChange,onCloseMaterials,spaces = [],spacesError = false,activeSpaceId,activeView = 'create',onNewSpace,onOpenMaterials,onRetrySpaces,onOpenSpace,onShowHistory,onLogout,onConnectionManagement,historyReady = true}) {
   const {open:expanded,setOpen:setExpanded,isMobile,setOpenMobile:setMobileOpen} = useSidebar();
   const panelSidebarState = useRef(null);
   const [retryingSpaces,setRetryingSpaces] = useState(false);
@@ -209,16 +209,16 @@ function WorkspaceShellContent({children,exhibitionMode = false,headingClassName
   const materialsOpen = openPanel === 'materials';
   const inlinePanelOpen = panelOpen && openPanel !== 'spaces' && !(isMobile && materialsOpen);
   return <>
-    <Sidebar variant="floating" collapsible="icon" id="workspace-sidebar" className={`${styles.sidebar} ${materialsOpen && !isMobile ? styles.materialsRail : ''}`} role="complementary" aria-label={t('sidebar')} mobileClassName={`${styles.drawer} ${exhibitionMode ? styles.galleryDrawer : ''}`} mobileTitle={t('mobileDialog')} mobileDescription={t('mobileDescription')}>{sidebarContents()}</Sidebar>
+    {!hideNavigation && <Sidebar variant="floating" collapsible="icon" id="workspace-sidebar" className={`${styles.sidebar} ${materialsOpen && !isMobile ? styles.materialsRail : ''}`} role="complementary" aria-label={t('sidebar')} mobileClassName={`${styles.drawer} ${exhibitionMode ? styles.galleryDrawer : ''}`} mobileTitle={t('mobileDialog')} mobileDescription={t('mobileDescription')}>{sidebarContents()}</Sidebar>}
     <div className={`${styles.workspace} ${styles.workspaceWithLibrary} ${inlinePanelOpen ? styles.panelExpanded : styles.panelCollapsed} ${materialsOpen && !isMobile ? styles.materialsOpen : ''}`}>
       <div className={styles.materialPanel}>
         <div className={`${styles.panelContent} ${materialsOpen ? styles.panelContentActive : ''}`}>{isValidElement(materialPanel) ? cloneElement(materialPanel,{open:materialsOpen,gallery:exhibitionMode}) : materialPanel}</div>
       </div>
-      <header className={styles.topBar}><SidebarTrigger disabled={locked} type="button" className={styles.mobileToggle} aria-label={t('openSidebar')}><Menu size={18} aria-hidden="true"/></SidebarTrigger></header>
+      {!hideNavigation && <header className={styles.topBar}><SidebarTrigger disabled={locked} type="button" className={styles.mobileToggle} aria-label={t('openSidebar')}><Menu size={18} aria-hidden="true"/></SidebarTrigger></header>}
       <main className={`${styles.main} ${contentLayout === 'creation' ? styles.creationMain : ''} ${contentLayout === 'exhibition' ? styles.exhibitionMain : ''} ${inlinePanelOpen ? styles.withMaterialPanel : ''}`}>
         {openPanel === 'spaces' ? spacePanel : children}
       </main>
     </div>
-  <SettingsPage open={!locked && settingsOpen} user={user} focusSection={settingsFocus} onOpenAuth={() => openAuth('create')} onLogout={logOut} onOpenChange={setSettingsOpen}/>
+  <SettingsPage onConnectionManagement={onConnectionManagement} open={!locked && settingsOpen} user={user} focusSection={settingsFocus} onOpenAuth={() => openAuth('create')} onLogout={logOut} onOpenChange={setSettingsOpen}/>
   <EmailPasswordAuthDialog key={authDialogSession} open={!locked && authDialogOpen} onOpenChange={updateAuthDialog} user={user} initialMode={authDialogMode} onAuthenticated={onLogout}/></>;
 }

@@ -61,8 +61,29 @@ function createMemorySupabase({ownerId = 'owner-a',backing = {jobs:new Map(),eve
     }).then(resolve,reject);
     return query;
   }
-  return {from,jobs,events};
+  async function rpc(name,params) {
+    assert.equal(name,'reserve_exhibition_generation');
+    const id=params.p_generation_id;
+    if (jobs.has(id)) return {data:jobs.get(id).owner_id===params.p_owner_id?'duplicate':'occupied',error:null};
+    if ([...jobs.values()].some(job=>['running','image_generated','needs_review'].includes(job.status))) return {data:'occupied',error:null};
+    jobs.set(id,{generation_id:id,owner_id:params.p_owner_id,planner_mode:params.p_planner_mode,status:'running',history_version_id:null});
+    return {data:'reserved',error:null};
+  }
+  return {from,rpc,jobs,events};
 }
+
+test('different IDs compete for the exhibition slot until a confirmed terminal state',async()=>{
+  const db=createMemorySupabase();
+  const repository=createGenerationJobsRepository(db,'owner-a');
+  const first=createGenerationId(),second=createGenerationId();
+  const [a,b]=await Promise.all([first,second].map(generationId=>repository.reserve({generationId,ownerId:'owner-a',plannerMode:'direct'})));
+  assert.equal(a.reserved,true);
+  assert.deepEqual(b,{reserved:false,occupied:true});
+  db.jobs.get(first).status='needs_review';
+  assert.equal((await repository.reserve({generationId:second,ownerId:'owner-a',plannerMode:'direct'})).occupied,true);
+  db.jobs.get(first).status='failed';
+  assert.equal((await repository.reserve({generationId:second,ownerId:'owner-a',plannerMode:'direct'})).reserved,true);
+});
 
 test('persistence feature flag is opt-in and requires an exact server value', () => {
   assert.equal(persistentGenerationJobsEnabled({}),false);
@@ -114,6 +135,26 @@ test('events retain the P2 contract, drop unsafe metadata and deduplicate by eve
   assert.equal('authorization' in stored.safe_metadata,false);
 });
 
+test('realistic trace batch retains direct generation metadata and old events',async()=>{
+  const db=createMemorySupabase(), generationId=createGenerationId();
+  const repository=createGenerationJobsRepository(db,'owner-a');
+  await repository.reserve({generationId,ownerId:'owner-a',plannerMode:'direct'});
+  const events=[];
+  const trace=createGenerationTrace({generationId,scope:'backend',sink:event=>events.push(event)});
+  trace.record('prompt','prompt.compile','completed',{metadata:{prompt_version:'v3',material_prompt_version:'v1'}});
+  trace.record('image','image.base_selected','completed',{metadata:{base_image_path:'/images/space-bases/studio.png',base_image_sha256:'a'.repeat(64),space_type:'studio'}});
+  trace.record('image','image.provider','completed',{metadata:{model:'qwen-image-2.1-turbo',reasoning_tokens:4,image_count:1}});
+  trace.record('response','response.sent','completed',{metadata:{response_status:200}});
+  await repository.appendEvents({generationId,ownerId:'owner-a',events});
+  assert.equal(db.events.size,4);
+  assert.equal([...db.events.values()][0].safe_metadata.material_prompt_version,'v1');
+  assert.equal([...db.events.values()][2].safe_metadata.reasoning_tokens,4);
+  const sql=readFileSync(new URL('../../supabase/migrations/202611180001_generation_trace_metadata.sql',import.meta.url),'utf8');
+  for(const field of ['prompt_version','material_prompt_version','reasoning_tokens','base_image_path','base_image_sha256','space_type','response_status']) assert.ok(sql.includes(`'${field}'`),field);
+  assert.match(sql,/create or replace function public\.generation_metadata_is_safe/i);
+  assert.doesNotMatch(sql,/drop constraint/i);
+});
+
 test('storage retry events keep the generation ID and use only the supplied attempt ID', async () => {
   const ownerId='owner-a';
   const generationId=createGenerationId();
@@ -138,7 +179,9 @@ test('History version linkage is idempotent and separate from generation and att
   const db=createMemorySupabase({ownerId});
   const repository=createGenerationJobsRepository(db,ownerId);
   await repository.reserve({generationId,ownerId,plannerMode:'direct'});
-  assert.deepEqual(await repository.markSaved({generationId,ownerId,historyVersionId}),{saved:true});
+  await assert.rejects(repository.markSaved({generationId,ownerId,historyVersionId}),/UNRESOLVED_GENERATION_CANNOT_BE_SAVED/);
+  assert.equal(db.jobs.get(generationId).status,'running');
+  assert.deepEqual(await repository.markSaved({generationId,ownerId,historyVersionId,providerCompleted:true}),{saved:true});
   assert.deepEqual(await repository.linkHistoryVersion({generationId,ownerId,historyVersionId}),{linked:true});
   await assert.rejects(
     repository.linkHistoryVersion({generationId,ownerId,historyVersionId:createGenerationId()}),

@@ -74,9 +74,20 @@ test('provider usage is unknown unless actual numeric usage is returned', () => 
   assert.deepEqual(providerUsageMetadata({}),{usage_status:'unknown'});
   assert.deepEqual(providerUsageMetadata({usage:{prompt_tokens:23,completion_tokens:7}}),{input_tokens:23,output_tokens:7,usage_status:'reported'});
   assert.deepEqual(providerUsageMetadata({usage:{input_tokens:'23'}}),{usage_status:'unknown'});
+  assert.deepEqual(providerUsageMetadata({usage:{image_count:1}}),{reported_image_count:1,usage_status:'reported'});
+  assert.deepEqual(providerUsageMetadata({usage:{output_image_count:2,image_count:1}}),{reported_image_count:2,usage_status:'reported'});
+  assert.deepEqual(providerUsageMetadata({usage:{image_count:'2'}}),{usage_status:'unknown'});
   assert.deepEqual(providerUsageMetadata({usage:{
     prompt_tokens:23,completion_tokens:7,completion_tokens_details:{reasoning_tokens:3},
   }}),{input_tokens:23,output_tokens:7,reasoning_tokens:3,usage_status:'reported'});
+});
+
+test('direct generation metadata accepts versions and usage while excluding malformed values',()=>{
+  const valid={prompt_version:'v3.1',material_prompt_version:'materials-v1',reasoning_tokens:12,
+    base_image_path:'/images/space-bases/studio.png',base_image_sha256:'a'.repeat(64),space_type:'studio'};
+  assert.deepEqual(safeTraceMetadata({...valid,prompt:'private',imageUrl:'https://secret'}),valid);
+  assert.deepEqual(safeTraceMetadata({prompt_version:'bad value',material_prompt_version:'https://x',
+    reasoning_tokens:-1,base_image_path:'/private/file',base_image_sha256:'bad',space_type:'Studio'}),{});
 });
 
 test('importance observations allow bounded proportions and counts without loosening trace privacy', () => {

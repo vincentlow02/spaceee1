@@ -27,7 +27,7 @@
 .grid .cardNames { display: flex; }
 .grid .cardFooter { position: absolute; right: 0; bottom: 0; left: 0; align-items: flex-end; padding: 24px 8px 8px; border-radius: 0 0 11px 11px; background: linear-gradient(transparent, rgb(0 0 0 / 68%)); }
 .grid .name { color: #fff; }
-.grid .japaneseName { color: rgb(255 255 255 / 78%); }
+.grid .englishName { color: rgb(255 255 255 / 78%); }
 .grid .detailsButton { margin: 0; background: #fff; }
 .card { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: transparent; text-align: left; cursor: grab; }
 .card:active { cursor: grabbing; }
@@ -48,28 +48,33 @@
 .cardFooter { display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding-top: 9px; }
 .cardNames { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; gap: 3px; }
 .name { display: block; width: 100%; min-width: 0; margin: 0; padding: 0; overflow: hidden; border: 0; background: transparent; color: #303030; font-size: 14px; font-weight: 500; line-height: 1.5; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; user-select: none; }
-.japaneseName { overflow: hidden; margin: 0; color: #858585; font-size: 12px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.englishName { overflow: hidden; margin: 0; color: #858585; font-size: 11px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
 .detailsButton { display: grid; flex: 0 0 28px; width: 28px; height: 28px; margin-top: -3px; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #858585; cursor: pointer; transition: color 140ms, background-color 140ms; }
 .detailsButton:hover { background: #f7f7f7; color: #303030; }
 .mobilePanel { width: min(400px, 100vw); max-width: none; height: 100dvh; gap: 0; padding: 0; overflow: hidden; border: 0; border-right: 1px solid #e8e8e8; border-radius: 0; background: #fff; color: #303030; }
-.dialogContent { position: fixed; max-width: 820px; padding: 0; overflow-y: auto; width: min(820px, calc(100vw - 40px)); max-height: calc(100dvh - 48px); border: 1px solid #e8e8e8; border-radius: 18px; background: #fff; box-shadow: 0 18px 48px #17171120; }
-.dialogLayout { display: grid; grid-template-columns: 1.03fr .97fr; min-height: 480px; max-height: calc(100dvh - 48px); }
-.dialogImageFrame { position: relative; min-width: 0; min-height: 480px; overflow: hidden; background: #f5f5f5; }
-.dialogImage { display: block; width: 100%; height: 100%; min-height: 480px; object-fit: cover; }
-.dialogInfo { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 480px; padding: 54px 38px 32px; }
-.dialogIdentity { margin: 0 34px 35px 0; }
-.dialogTitle { margin: 0; color: #303030; font-size: 34px; font-weight: 500; line-height: 1.12; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.dialogContent { position: fixed; max-width: 920px; padding: 20px; overflow-y: auto; width: min(920px, calc(100vw - 40px)); max-height: calc(100dvh - 48px); border: 1px solid #e8e8e8; border-radius: 20px; background: #fff; box-shadow: 0 18px 48px #17171120; }
+.dialogLayout { display: grid; grid-template-columns: 1.1fr .9fr; min-height: 450px; }
+.dialogImageFrame { position: relative; min-width: 0; min-height: 450px; overflow: hidden; border-radius: 14px; background: #f5f5f5; }
+.dialogImage { display: block; width: 100%; height: 100%; min-height: 450px; object-fit: cover; }
+.dialogInfo { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 450px; padding: 38px 24px 16px 42px; }
+.dialogIdentity { margin: 0 30px 30px 0; }
+.dialogEyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: #858585; font-size: 10px; font-weight: 600; letter-spacing: .22em; }
+.dialogEyebrow::after { width: 38px; height: 1px; background: #cfcfcf; content: ''; }
+.dialogTitle { margin: 0; color: #303030; font-family: 'BIZ UDMincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif; font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .dialogSubtitle { margin-top: 9px; color: #858585; font-size: 13px; line-height: 1.4; }
 .dialogDescription { flex: 1 1 auto; }
 .dialogDescription dl { display: grid; gap: 0; margin: 0; border-top: 1px solid #e8e8e8; }
 .dialogDescription dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 15px 0; border-bottom: 1px solid #e8e8e8; }
-.dialogDescription dt { color: #858585; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
-.dialogDescription dd { margin: 0; color: #555; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.dialogDescription dt { display: flex; align-items: center; gap: 12px; color: #858585; font-size: 11px; line-height: 1.45; }
+.dialogDescription dd { display: flex; align-items: center; gap: 8px; margin: 0; color: #303030; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
 .productCode { margin: 12px 0 0; color: #858585; font-size: 11px; }
-.supplierLink { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 18px; color: #858585; font-size: 10px; text-decoration: underline; text-decoration-color: #e8e8e8; text-underline-offset: 3px; }
+.supplierLink { display: inline-flex; align-items: center; flex: none; color: #858585; }
 .supplierLink:hover { color: #303030; }
-.useButton { display: flex; flex: none; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: auto; padding: 0 16px; border: 1px solid #303030; border-radius: 999px; background: #303030; color: white; font-size: 12px; cursor: pointer; transition: background-color .18s, color .18s; }
+.useButton { display: flex; flex: none; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 24px; padding: 0 16px; border: 1px solid #303030; border-radius: 999px; background: #303030; color: white; font-size: 13px; cursor: pointer; transition: background-color .18s, color .18s; }
 .useButton:hover { background: white; color: #303030; }
+.useButton:disabled, .useButton:disabled:hover { border-color: #e8e8e8; background: #f5f5f5; color: #858585; cursor: default; }
+.cardSelected { cursor: default; }
+.addButton:disabled { cursor: default; }
 .empty { margin: 24px 4px; color: #858585; font-size: 12px; line-height: 1.5; }
 @media (hover: none) { .addButton { opacity: 1; transform: none; } }
 @media (max-width: 700px) {
@@ -77,7 +82,7 @@
   .resultsInner { padding: 12px 16px 20px; }
   .grid { gap: 16px 12px; }
   .dialogContent { width: min(520px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); }
-  .dialogLayout { grid-template-columns: minmax(0, 1fr); max-height: calc(100dvh - 28px); overflow-y: auto; }
+  .dialogLayout { grid-template-columns: minmax(0, 1fr); }
   .dialogImageFrame { min-height: 0; aspect-ratio: 4 / 3; }
   .dialogImage { min-height: 0; }
   .dialogInfo { min-height: 0; padding: 31px 24px 24px; }
@@ -108,3 +113,38 @@
 .grid .cardFooter { padding: 32px 10px 10px; border-radius: 0 0 var(--library-card-radius, 14px) var(--library-card-radius, 14px); }
 .grid .detailsButton { border-radius: 50%; background: #ffffffb0; color: #332d29; }
 .grid .addButton { top: 8px; right: 8px; border-radius: 50%; opacity: 1; background: #ffffffc9; }
+.grid .addButtonSelected, .grid .addButtonSelected:hover { background: #303030; border-color: #303030; color: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 25%); }
+
+.controllerLibrary .grid .imageFrame { aspect-ratio: 1; background: #f7f4ee; }
+.controllerLibrary .cardPhoto { position: absolute; inset: 0; width: auto; height: auto; }
+.library.controllerLibrary .grid .card .productImage { height: auto; aspect-ratio: 1; object-fit: cover; transform: none; scale: none; }
+.controllerLibrary .grid .cardFooter { position: static; align-items: center; padding: 6px 2px 0; border-radius: 0; background: none; }
+.controllerLibrary .grid .name { color: var(--library-ink, #303030); }
+.controllerLibrary .grid .englishName { color: var(--library-muted, #625850); }
+.dialogImage.catalogPhoto { object-fit: contain; }
+
+.dialogOverlay { position: fixed; inset: 0; z-index: 80; background: rgb(27 24 21 / 38%); }
+.cardPhoto { width: 100%; height: 100%; }
+.dialogContent { position: fixed; top: 50%; left: 50%; z-index: 90; width: min(880px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); padding: 18px; overflow: visible; transform: translate(-50%, -50%); border: 0; border-radius: 22px; background: transparent; box-shadow: none; outline: none; }
+.dialogSurface { position: absolute; inset: 0; border: 1px solid #ecebea; border-radius: inherit; background: #fff; box-shadow: 0 18px 50px rgb(37 29 22 / 18%); pointer-events: none; }
+.dialogLayout { position: relative; min-height: 410px; }
+.dialogImageFrame { min-height: 410px; overflow: visible; background: transparent; }
+.dialogImageMotion { width: 100%; height: 100%; min-height: 410px; overflow: hidden; border-radius: 14px; background: #efebe4; }
+.dialogImage { min-height: 410px; }
+.dialogInfo { min-height: 410px; padding: 38px 25px 16px 40px; }
+.dialogClose { position: absolute; top: 18px; right: 18px; z-index: 2; display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #635d56; cursor: pointer; }
+.dialogClose:hover { background: #ebe5dc; }
+.dialogClose:focus-visible { outline: 2px solid #303030; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .dialogContent { width: min(520px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow-y: auto; }
+  .dialogLayout { min-height: 0; }
+  .dialogImageFrame { min-height: 0; }
+  .dialogImageMotion { min-height: 0; height: 100%; }
+  .dialogImage { min-height: 0; }
+  .dialogInfo { min-height: 0; padding: 26px 14px 12px; }
+}
+@media (max-height: 540px) {
+  .dialogContent { overflow-y: auto; }
+  .dialogLayout, .dialogImageFrame, .dialogImageMotion, .dialogImage, .dialogInfo { min-height: 0; }
+  .dialogImageFrame { aspect-ratio: 1; }
+}

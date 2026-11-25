@@ -4,27 +4,21 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight, ChevronLeft } from 'lucide-react';
 import SpaceeHome from './SpaceeHome';
+import SpaceCardExpansion, {SPACE_CARD_EXPANSION_MS} from './SpaceCardExpansion';
 import { pendingInlineGeneration } from '@/features/exploration/generationRecovery';
 import { SPACE_TYPES } from '@/features/exploration/spaceTypes';
+import { japaneseSpaces } from '@/features/exploration/spacePresentation';
 import styles from './SpaceSelectionExperience.module.css';
 
 
 const selectedSpaceKey = 'spaceee-selected-space-type';
 const validSpace = id => SPACE_TYPES.some(space => space.id === id);
-const japaneseSpaces = {
-  'living-room': {name:'リビング', description:'集い、くつろぎ、心地よく過ごす場所。'},
-  'personal-lounge': {name:'パーソナルラウンジ', description:'自分だけの静かな時間を楽しむ場所。'},
-  'tea-room': {name:'茶室', description:'ひと息つき、穏やかな時間を分かち合う場所。'},
-  bedroom: {name:'寝室', description:'ゆっくり休み、心と体を整える場所。'},
-  bathroom: {name:'バスルーム', description:'心と体をリフレッシュする場所。'},
-  studio: {name:'スタジオ', description:'アイデアを自由に形にする場所。'},
-};
 
-export default function SpaceSelectionExperience({ headingClassName, navigationFontClassName }) {
-  const [selectedType, setSelectedType] = useState(null);
-  const [draftType, setDraftType] = useState(SPACE_TYPES[0].id);
-  const [workspaceMounted, setWorkspaceMounted] = useState(false);
-  const [inWorkspace, setInWorkspace] = useState(false);
+export default function SpaceSelectionExperience({ headingClassName, navigationFontClassName, remote }) {
+  const [selectedType, setSelectedType] = useState(remote?.initialState?.spaceType || null);
+  const [draftType, setDraftType] = useState(remote?.initialState?.featuredSpace || remote?.initialState?.spaceType || SPACE_TYPES[0].id);
+  const [workspaceMounted, setWorkspaceMounted] = useState(remote?.initialState?.stage === 'materials');
+  const [inWorkspace, setInWorkspace] = useState(remote?.initialState?.stage === 'materials');
   const [attractMode, setAttractMode] = useState(false);
   const [entering, setEntering] = useState(false);
   const [expandingCard, setExpandingCard] = useState(null);
@@ -34,16 +28,18 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
   const idleTimer = useRef(null);
   const cardsContainer = useRef(null);
   const cardElements = useRef({});
+  const swipeStart = useRef(null);
+  const swiped = useRef(false);
 
   useEffect(() => {
     let savedType = null;
     try { savedType = sessionStorage.getItem(selectedSpaceKey); } catch {}
-    if (validSpace(savedType)) {
+    if (!remote && validSpace(savedType)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSelectedType(savedType);
       setDraftType(savedType);
     }
-    if (pendingInlineGeneration()) {
+    if (!remote && pendingInlineGeneration()) {
       if (validSpace(savedType)) {
         setSelectedType(savedType);
         setDraftType(savedType);
@@ -52,7 +48,7 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
       }
     }
     return () => window.clearTimeout(selectionTimer.current);
-  }, []);
+  }, [remote]);
 
   useEffect(() => {
     if (inWorkspace) return undefined;
@@ -107,7 +103,8 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
     setRevealControls(false);
     setDraftType(selectedType);
     setInWorkspace(false);
-  }, [selectedType]);
+    remote?.onOpenSpaceSelection(selectedType);
+  }, [selectedType,remote]);
 
   const cancelSelection = useCallback(() => {
     window.clearTimeout(selectionTimer.current);
@@ -115,7 +112,12 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
     setEntering(false);
     setDraftType(selectedType);
     setInWorkspace(true);
-  }, [selectedType]);
+    remote?.onEnterSpace(selectedType);
+  }, [selectedType,remote]);
+
+  useEffect(()=>{
+    if (!inWorkspace && !entering) remote?.onGalleryFocus(draftType);
+  },[remote,draftType,inWorkspace,entering]);
 
   const enterSpace = useCallback(spaceId => {
     if (!validSpace(spaceId) || selectionTimer.current !== null) return;
@@ -129,9 +131,9 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
       const preload = new window.Image();
       preload.src = space.displayImage;
       const bounds = { top: rect.top, left: rect.left, width: rect.width, height: rect.height };
-      setExpandingCard({ spaceId, image: space.displayImage, position: space.position, bounds, expanded: false });
-      requestAnimationFrame(() => requestAnimationFrame(() => setExpandingCard(current => current?.spaceId === spaceId ? { ...current, expanded: true } : current)));
+      setExpandingCard({space,bounds});
     }
+    remote?.onEnterSpace(spaceId);
     const enter = () => {
       selectionTimer.current = null;
       setEntering(false);
@@ -144,9 +146,9 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
       setRevealControls(Boolean(useExpansion));
       setInWorkspace(true);
     };
-    selectionTimer.current = window.setTimeout(enter, useExpansion ? 860 :
+    selectionTimer.current = window.setTimeout(enter, useExpansion ? SPACE_CARD_EXPANSION_MS :
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280);
-  }, []);
+  }, [remote]);
 
   const selectSpace = useCallback(spaceId => {
     if (!validSpace(spaceId)) return;
@@ -167,7 +169,8 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
     setWorkspaceMounted(false);
     setInWorkspace(false);
     setExpandingCard(null);
-  }, []);
+    remote?.onEndExperience();
+  }, [remote]);
 
   const featuredSpace = SPACE_TYPES.find(space => space.id === draftType) ?? null;
   const featuredIndex = featuredSpace ? SPACE_TYPES.findIndex(space => space.id === featuredSpace.id) : -1;
@@ -191,7 +194,18 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
         <p className={styles.headline}><span className={styles.headlineFirst}><span className={styles.aiIcons} aria-hidden="true"><Image src="/space-selection/ai-claude.svg" alt="" width={38} height={38}/><span><Image src="/space-selection/ai-openai.svg" alt="" width={23} height={23}/></span><span><Image src="/space-selection/ai-gemini.svg" alt="" width={23} height={23}/></span></span>AIと素材が出会うと、</span><br/>いつもの空間はどう変わるだろう？</p>
       </header>
       <section className={styles.gallery} aria-label="空間を選択" data-entering={entering}>
-        <div className={styles.cards} ref={cardsContainer}>
+        <div className={styles.cards} ref={cardsContainer}
+          onTouchStart={event => {if (event.touches.length === 1) {swiped.current=false;swipeStart.current={x:event.touches[0].clientX,y:event.touches[0].clientY};}}}
+          onTouchEnd={event => {
+            if (!swipeStart.current || !event.changedTouches.length) return;
+            const dx=event.changedTouches[0].clientX-swipeStart.current.x;
+            const dy=event.changedTouches[0].clientY-swipeStart.current.y;
+            swipeStart.current=null;
+            if (Math.abs(dx)<45 || Math.abs(dx)<=Math.abs(dy)) return;
+            swiped.current=true;
+            const index=SPACE_TYPES.findIndex(space=>space.id===draftType);
+            selectSpace(SPACE_TYPES[Math.max(0,Math.min(SPACE_TYPES.length-1,index+(dx<0?1:-1)))].id);
+          }}>
           {SPACE_TYPES.map((space, index) => {
             const featured = space.id === featuredSpace?.id;
             const cardWidth = featured ? 23 : standardCardWidth;
@@ -207,7 +221,7 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
                   className={styles.cardSelect}
                   aria-label={featured ? `${japaneseSpaces[space.id].name}に入る` : `${japaneseSpaces[space.id].name}を選択`}
                   aria-pressed={featured}
-                  onClick={() => featured ? enterSpace(space.id) : selectSpace(space.id)}
+                  onClick={() => {if (swiped.current) {swiped.current=false;return;} featured ? enterSpace(space.id) : selectSpace(space.id);}}
                 >
                   <span className={styles.cardArt}>
                     <Image
@@ -258,32 +272,12 @@ export default function SpaceSelectionExperience({ headingClassName, navigationF
         selectedType={selectedType}
         selectedSpaceName={SPACE_TYPES.find(space => space.id === selectedType)?.name}
         exhibitionMode
+        workspaceVisible={inWorkspace}
+        remote={remote}
         onOpenSpaceSelection={openSelection}
         onEndExperience={endExperience}
       />}
     </div>
-    {expandingCard && (
-      <div
-        className={styles.expansionOverlay}
-        data-expanded={expandingCard.expanded}
-        style={{
-          top: expandingCard.expanded ? 0 : expandingCard.bounds.top,
-          left: expandingCard.expanded ? 0 : expandingCard.bounds.left,
-          width: expandingCard.expanded ? '100vw' : expandingCard.bounds.width,
-          height: expandingCard.expanded ? '100dvh' : expandingCard.bounds.height,
-          borderRadius: expandingCard.expanded ? 0 : 6,
-        }}
-        aria-hidden="true"
-      >
-        <Image
-          src={expandingCard.image}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectPosition: expandingCard.expanded ? 'center' : expandingCard.position }}
-        />
-      </div>
-    )}
+    {expandingCard && <SpaceCardExpansion space={expandingCard.space} bounds={expandingCard.bounds}/>}
   </>;
 }

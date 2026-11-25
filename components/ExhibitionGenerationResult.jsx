@@ -1,61 +1,180 @@
 'use client';
 
 /* eslint-disable @next/next/no-img-element */
-import {useEffect,useState} from 'react';
-import {ArrowRight, Download, QrCode, X} from 'lucide-react';
-import {QRCodeSVG} from 'qrcode.react';
+import {useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {ArrowRight, Compass, Download, X} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {isConfirmedGenerationFailure, canRecheckStatus} from '@/features/exploration/generationRecovery';
-import {createMaterialSlots} from '@/features/materials/materialViewModel';
-import MaterialPhoto from './MaterialPhoto';
+import {recordGenerationMilestone} from '@/features/exploration/generationMilestones';
+import {LATENCY_AUDIT_HEADER,browserLatencyTrace,downloadLatencyAudit,latencyAuditEnabled,observeLatencyImage} from '@/features/exploration/latencyAudit';
+import SelectedMaterialSamples from './SelectedMaterialSamples';
+import ExhibitionDownloadQr from './ExhibitionDownloadQr';
 import ImmersiveRoomViewer from './workspace/ImmersiveRoomViewer';
-import {sunlightDust} from './GenerationAnimationPreview';
+import ExhibitionGenerationBackdrop from './exhibition/ExhibitionGenerationBackdrop';
 import styles from './GenerationAnimationPreview.module.css';
 
-export default function ExhibitionGenerationResult({generation,selectedSpace,headingClassName,onRetry,onResetFailure,onExplore}) {
+export default function ExhibitionGenerationResult({generation,selectedSpace,headingClassName,onResetFailure,onRecreate,onLeave,onCheckStatus,onRetrySave,onPanChange,onExploreChange,initialExploring=false,initialPan,recurringHint=false,qrOnly=false}) {
   const t = useTranslations('home');
-  const [exploring,setExploring] = useState(false);
+  const [exploring,setExploring] = useState(initialExploring);
   const [downloadError,setDownloadError] = useState('');
+  const [downloadState,setDownloadState] = useState('ready');
+  const [imageAsset,setImageAsset] = useState(null);
+  const downloadPending=useRef(false);
   const [reveal,setReveal] = useState('waiting');
-  const [qrUrl,setQrUrl] = useState('');
-  const [qrOpen,setQrOpen] = useState(false);
-  const [qrLoading,setQrLoading] = useState(false);
   const [imageRetry,setImageRetry] = useState(0);
-  const materials = createMaterialSlots(generation.snapshot?.materials || []);
-  const image = generation.imageUrl;
-  const success = generation.status === 'success' && image;
-  const errorLabels = {needs_review:'needsReview',timeout:'pollingTimeout',request_timeout:'generationRequestTimeout',offline:'pollingOffline',unavailable:'statusUnavailable',unauthorized:'statusUnauthorized',not_found:'statusNotFound',invalid:'statusUnavailable',unknown:'statusUnknown',polling_paused:'pollingStopped',saved_without_result:'statusUnavailable',save_failed:'progressSaveFailed',session_unavailable:'sessionUnavailable'};
-  const errorMessage = t(errorLabels[generation.errorKind] || (generation.errorCode === 'QUOTA_LIMIT_REACHED' ? 'quotaFailed' : 'progressFailed'));
+  const [useSavedImage,setUseSavedImage] = useState(false);
+  const [expiredPreview,setExpiredPreview]=useState(null);
+  const resultImageRef = useRef(null);
+  const backdropRef = useRef(null);
+  const imageObserved = useRef(null);
+  const savedImageObserved = useRef(null);
+  const traceId = generation.persisted ? null : generation.generationId;
+  const traceStartedAt = generation.traceStartedAt;
+  const clickStartedAt = generation.clickStartedAt;
+  const savedReceivedAt = generation.savedReceivedAt;
+  const image = useSavedImage && generation.savedImageUrl ? generation.savedImageUrl : generation.imageUrl;
+  const temporary=generation.status==='preview_ready';
+  const previewExpired=temporary && expiredPreview===generation.generationId;
+  const localAsset=imageAsset && imageAsset.source===image ? imageAsset : null;
+  const finalImage=localAsset?.url || image;
+  const success = ['success','saving','save_failed','preview_ready'].includes(generation.status) && Boolean(image);
+  const saved = generation.status === 'success' && generation.serverPersisted===true;
+  const resultReady=saved || (temporary && Boolean(localAsset));
+  const revealed=success && reveal==='complete';
+  const loading=generation.status==='generating' || (success && reveal!=='unavailable');
+  const uncertain = canRecheckStatus(generation.errorKind);
+  const confirmedFailure = isConfirmedGenerationFailure(generation.errorKind);
+  const occupied = generation.errorCode === 'EXHIBITION_BUSY';
+  const showTryAgain = confirmedFailure && !occupied;
+  let errorDescription = 'generationErrorDescription';
+  if (occupied) errorDescription = 'generationOccupied';
+  else if (uncertain) errorDescription = 'generationOutcomeChecking';
+  else if (!confirmedFailure) errorDescription = 'generationStaffReview';
+  else if (generation.errorKind === 'save_failed') errorDescription = 'generationSaveError';
+
+  useEffect(()=>{
+    if (!temporary || !Number.isFinite(generation.previewExpiresAt)) return;
+    const timeout=setTimeout(()=>setExpiredPreview(generation.generationId),Math.max(0,generation.previewExpiresAt-Date.now()));
+    return ()=>clearTimeout(timeout);
+  },[temporary,generation.generationId,generation.previewExpiresAt]);
 
   useEffect(() => {
     if (!success) return;
-    let cancelled=false, timer;
-    const photo=new Image();
-    photo.src=image;
-    photo.decode().then(()=>{
-      if (cancelled) return;
-      setReveal('revealing');
-      timer=window.setTimeout(()=>{if(!cancelled)setReveal('complete');},window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2000);
-    }).catch(()=>{if(!cancelled)setReveal('unavailable');});
-    return ()=>{cancelled=true;window.clearTimeout(timer);};
-  },[success,image,imageRetry]);
+    const controller=new AbortController();
+    const audit=browserLatencyTrace(traceId);
+    let objectUrl,span;
+    async function load() {
+      let blob;
+      try {
+        if (temporary || image.startsWith('/api/spaces/image?')) {
+          if (temporary) span=audit?.span('image_download','latency.ipad_preview_transfer');
+          const response=await fetch(image,{cache:'no-store',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30_000)]),
+            ...(audit && {headers:{[LATENCY_AUDIT_HEADER]:'1'}})});
+          if (!response.ok) throw new Error(response.status===410 ? 'PREVIEW_EXPIRED' : 'PREVIEW_IMAGE_FAILED');
+          blob=await response.blob();
+          if (controller.signal.aborted) return;
+          span?.complete({metadata:{image_bytes:blob.size}});
+          objectUrl=URL.createObjectURL(blob);
+        }
+        span=audit?.span('frontend_result','latency.ipad_decode');
+        const photo=new Image();
+        photo.src=objectUrl || image;
+        await photo.decode();
+        if (controller.signal.aborted) return;
+        span?.complete();
+        if (objectUrl) setImageAsset({blob,url:objectUrl,source:image});
+        setReveal('complete');
+      } catch(error) {
+        if (controller.signal.aborted) return;
+        if (temporary && error?.message==='PREVIEW_EXPIRED') setExpiredPreview(generation.generationId);
+        span?.fail(error?.name==='TimeoutError' ? 'PREVIEW_IMAGE_TIMEOUT' :
+          error?.message==='PREVIEW_EXPIRED' ? 'PREVIEW_EXPIRED' : 'IMAGE_DECODE_FAILED');
+        setReveal('unavailable');
+      }
+    }
+    void load();
+    return ()=>{controller.abort();if(objectUrl)URL.revokeObjectURL(objectUrl);};
+  },[success,image,imageRetry,traceId,temporary,generation.generationId]);
 
-  async function openQr() {
-    if (qrLoading || generation.serverPersisted!==true || !generation.generationId) return;
-    setQrOpen(true); setQrUrl(''); setQrLoading(true); setDownloadError('');
+  useEffect(()=>{
+    if (resultReady && reveal==='complete') {
+      recordGenerationMilestone(traceId,'download_enabled',traceStartedAt);
+    }
+    if (reveal==='unavailable') {
+      recordGenerationMilestone(traceId,'image_unavailable',traceStartedAt,{errorCode:'IMAGE_DECODE_FAILED'});
+    }
+  },[resultReady,reveal,traceId,traceStartedAt]);
+
+  useEffect(()=>{
+    if (!traceId || !revealed || exploring || imageObserved.current===traceId) return;
+    return observeLatencyImage(()=>resultImageRef.current,()=>{
+      imageObserved.current=traceId;
+      recordGenerationMilestone(traceId,'image_visible',traceStartedAt);
+      if (Number.isFinite(clickStartedAt)) {
+        browserLatencyTrace(traceId)?.record('frontend_result','latency.click_to_first_visible','completed',{
+          durationMs:performance.now()-clickStartedAt,
+        });
+      }
+    },()=>backdropRef.current);
+  },[revealed,image,traceId,traceStartedAt,clickStartedAt,exploring]);
+
+  useEffect(()=>{
+    if (!resultReady || reveal!=='complete' || exploring || savedImageObserved.current===traceId) return;
+    const audit=browserLatencyTrace(traceId);
+    if (!audit) return;
+    return observeLatencyImage(()=>resultImageRef.current,()=>{
+      savedImageObserved.current=traceId;
+      audit.record('frontend_result','latency.ipad_result_visible','completed',{
+        durationMs:Number.isFinite(clickStartedAt) ? performance.now()-clickStartedAt : null,
+      });
+      if (Number.isFinite(savedReceivedAt)) {
+        audit.record('frontend_result','latency.ipad_saved_to_visible','completed',{durationMs:performance.now()-savedReceivedAt});
+      }
+    },()=>backdropRef.current);
+  },[resultReady,reveal,exploring,traceId,clickStartedAt,savedReceivedAt]);
+
+  async function downloadPreview() {
+    if (downloadPending.current) return;
+    const audit=browserLatencyTrace(traceId);
+    const span=audit?.span('image_download','latency.optional_download_ready');
+    setDownloadError('');
+    setDownloadState('preparing_download');
+    downloadPending.current=true;
     try {
-      const response=await fetch('/api/spaces/mobile-download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({generationId:generation.generationId})});
-      const data=await response.json();
-      if (!response.ok || !data.url) throw new Error('unavailable');
-      setQrUrl(data.url);
-    } catch {setDownloadError(t('downloadFailed'));}
-    finally {setQrLoading(false);}
+      if (!localAsset?.blob || generation.previewExpiresAt<=Date.now()) throw new Error('PREVIEW_EXPIRED');
+      const {blob,url}=localAsset;
+      const extension=blob.type==='image/jpeg' ? 'jpg' : blob.type==='image/webp' ? 'webp' : 'png';
+      const file=new File([blob],`spaceee-space.${extension}`,{type:blob.type});
+      span?.complete({metadata:{image_bytes:blob.size}});
+      if (navigator.share && navigator.canShare?.({files:[file]})) {
+        await navigator.share({files:[file]});
+      } else {
+        const link=document.createElement('a');
+        link.href=url;
+        link.download=file.name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+      setDownloadState('download_ready');
+    } catch(error) {
+      if (error?.name==='AbortError') {
+        setDownloadState('ready');
+        return;
+      }
+      audit?.record('image_download','latency.optional_download_failed','failed',{errorCode:'DOWNLOAD_HANDOFF_FAILED'});
+      setDownloadState('download_failed');
+      setDownloadError(error?.message==='PREVIEW_EXPIRED' ? '画像の有効期限が切れました。' : '画像を渡せませんでした。もう一度お試しください。');
+    } finally { downloadPending.current=false; }
   }
 
   async function downloadImage() {
+    if (!saved) return;
     setDownloadError('');
     try {
-      const response = image.startsWith('blob:') || image.startsWith('/api/spaces/image?') ? await fetch(image) : await fetch('/api/download-space', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({imageUrl:image})});
+      const downloadSource=generation.savedImageUrl || image;
+      const response = downloadSource.startsWith('blob:') || downloadSource.startsWith('/api/spaces/image?') ? await fetch(downloadSource) : await fetch('/api/download-space', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({imageUrl:downloadSource})});
       if (!response.ok) throw new Error(t('downloadError'));
       const blob = await response.blob();
       const url = URL.createObjectURL(blob);
@@ -67,35 +186,57 @@ export default function ExhibitionGenerationResult({generation,selectedSpace,hea
     } catch { setDownloadError(t('downloadFailed')); }
   }
 
-  if (!success || reveal!=='complete') return <section className={styles.preview} aria-label="空間の生成状況">
-    {selectedSpace?.displayImage && <img className={styles.base} src={selectedSpace.displayImage} alt=""/>}
-    <div className={styles.ambient}/>
-    {(generation.status==='generating' || success) && <><div className={styles.sunlight} data-phase={reveal} aria-hidden="true"/><div className={styles.dust} data-tea-room={selectedSpace?.displayImage?.endsWith('/tea-room.png')} data-fading={reveal==='revealing'} aria-hidden="true">{sunlightDust.map(({near,style},index)=><span key={index} data-near={near} style={style}/>)}</div></>}
-    {success && reveal==='revealing' && <img className={styles.result} src={image} alt=""/>}
-    <div className={styles.status} role="status">
-      {generation.status === 'generating' || (success && reveal!=='unavailable') ? <p className={headingClassName}>空間をつくっています...</p> : success ? <><p>保存された画像を読み込めませんでした。</p><button type="button" onClick={()=>{setReveal('waiting');setImageRetry(value=>value+1);}}>画像の読み込みを再試行</button></> : <>
-        <p>{errorMessage}</p>
-        {generation.errorCode && <span>{generation.errorCode}</span>}
-        {canRecheckStatus(generation.errorKind) && <button type="button" onClick={onRetry}>{t('checkStatus')}</button>}
-        {isConfirmedGenerationFailure(generation.errorKind) && <button type="button" onClick={onResetFailure}>{t('resetFailedGeneration')}</button>}
-      </>}
-    </div>
-  </section>;
+  function changeExplore(next) {
+    setExploring(next);
+    onExploreChange?.(next,generation.generationId);
+  }
 
-  return <section className={styles.resultPage} aria-label="生成された空間">
-    {exploring ? <><ImmersiveRoomViewer baseImage={image} spaceId={generation.spaceId || 'result'} spaceName={selectedSpace?.name || ''}/><button type="button" className={styles.exitExplore} onClick={() => setExploring(false)}>結果に戻る <X size={16}/></button></> : <>
-      <header className={styles.resultHeader}><span className={headingClassName}>Spaceee</span><div className={styles.resultActions}><button type="button" className={styles.download} aria-label="画像をダウンロード" onClick={downloadImage}><Download size={20}/></button>{generation.serverPersisted===true && <button type="button" className={styles.download} aria-label="Download on phone" onClick={openQr}><QrCode size={20}/></button>}</div></header>
-      <main className={styles.resultMain}>
-        <img className={styles.resultPhoto} src={image} alt="生成された空間"/>
-        {downloadError && <p role="alert">{downloadError}</p>}
-        <div className={styles.resultDock}>
-          <div className={styles.resultMaterials} aria-label="選択した素材">{materials.map(({position,material}) => <div key={position} className={styles.materialWell}><span>{position}</span>{material && <div className={styles.materialFrame} data-jute={material.id === 'jute'}><MaterialPhoto material={material} className={styles.materialPhoto}/></div>}</div>)}</div>
-          <div className={styles.resultSpace}><span>選択した空間</span><strong className={headingClassName}>{selectedSpace?.name}</strong></div>
-          <button type="button" className={styles.exploreButton} onClick={() => setExploring(true)}>空間を探索する <ArrowRight size={16}/></button>
+  if (typeof document==='undefined') return null;
+  const backdrop=createPortal(<ExhibitionGenerationBackdrop ref={backdropRef} image={selectedSpace?.displayImage}
+    resultImage={finalImage} generating={generation.status==='generating'}
+    label="空間の生成状況" headingClassName={headingClassName} ready={revealed} error={!loading}>
+      {previewExpired && !revealed ? <><p>プレビューの公開期間が終了しました。</p><button type="button" onClick={onRecreate}>{t('returnHome')}</button></> :
+        loading ? null : success ? <><p>画像を読み込めませんでした。</p><button type="button" onClick={()=>{setReveal('waiting');if(generation.savedImageUrl && image!==generation.savedImageUrl)setUseSavedImage(true);else setImageRetry(value=>value+1);}}>画像の読み込みを再試行</button>{generation.status==='save_failed' && <button type="button" onClick={onRetrySave}>{t('progressiveRetrySaving')}</button>}<button type="button" onClick={saved || temporary ? onRecreate : onLeave}>{t('returnHome')}</button></> : (
+        <div className={styles.errorCard}>
+          <p className={styles.errorTitle}>{t(showTryAgain ? 'generationErrorTitle' : 'generationUnconfirmedTitle')}</p>
+          <p className={styles.errorDescription}>{t(errorDescription)}</p>
+          {qrOnly && uncertain && onCheckStatus && <button type="button" onClick={onCheckStatus}>もう一度確認する</button>}
+          <button type="button" onClick={confirmedFailure ? onResetFailure : onLeave}>
+            {t(showTryAgain ? 'tryAgain' : 'returnHome')}
+          </button>
         </div>
-        {onExplore && <button type="button" className={styles.backButton} onClick={onExplore}>最初に戻る</button>}
+      )}
+  </ExhibitionGenerationBackdrop>,document.body);
+
+  if (revealed && exploring && !previewExpired) return createPortal(
+    <section className={styles.explorationPage} aria-label="生成された空間">
+      <ImmersiveRoomViewer baseImage={finalImage} spaceId={generation.spaceId || 'result'} spaceName={selectedSpace?.name || ''} recurringHint={recurringHint} onPanChange={onPanChange} initialPan={initialPan}/>
+      <button type="button" className={styles.exitExplore} onClick={()=>changeExplore(false)}>結果に戻る <X size={16} aria-hidden="true"/></button>
+    </section>,document.body);
+
+  const result=revealed && <section className={styles.resultPage} data-exhibition aria-label="生成された空間">
+      <header className={styles.resultHeader}><span className={headingClassName}>Spaceee</span><div className={styles.resultActions}>
+        <button type="button" className={styles.exploreAction} disabled={!resultReady || previewExpired} onClick={()=>changeExplore(true)}><Compass size={18} aria-hidden="true"/>
+          <span>空間を探索する{onExploreChange && <small>2Dビューを上下左右にドラッグ</small>}</span>
+        </button>
+        {!qrOnly && <button type="button" className={styles.download} aria-label="画像をダウンロード" onClick={temporary ? downloadPreview : downloadImage} disabled={!resultReady || previewExpired || downloadState==='preparing_download'}><Download size={20} aria-hidden="true"/></button>}
+        {!previewExpired && <ExhibitionDownloadQr key={generation.generationId} generationId={generation.generationId}
+          temporary={temporary} souvenir={qrOnly} disabled={!resultReady} onResultExpired={()=>setExpiredPreview(generation.generationId)}/>}
+      </div></header>
+      <main className={styles.resultMain}>
+        <img ref={resultImageRef} className={styles.resultPhoto} src={finalImage} alt="生成された空間"/>
+        {previewExpired && <p className={styles.savingNotice} role="status">プレビューの公開期間が終了しました。</p>}
+        {!saved && !temporary && <p className={styles.savingNotice} role="status">{t(generation.status==='saving' ? 'progressiveSaving' : 'progressiveSavePending')}</p>}
+        {generation.status==='save_failed' && <div className={styles.savingActions}><button type="button" onClick={onRetrySave}>{t('progressiveRetrySaving')}</button><button type="button" onClick={onLeave}>{t('returnHome')}</button></div>}
+        {downloadError && <p role="alert">{downloadError}</p>}
+        {downloadState==='download_ready' && <p role="status">画像を端末に渡しました。</p>}
+        <div className={styles.resultDock}>
+          <SelectedMaterialSamples entries={generation.snapshot?.materials || []}/>
+          <div className={styles.resultSpace}><span>選択した空間</span><strong className={headingClassName}>{selectedSpace?.name}</strong></div>
+          <button type="button" className={styles.exploreButton} disabled={!resultReady} onClick={onRecreate}>もう一度つくる <ArrowRight size={16}/></button>
+        </div>
+        {resultReady && traceId && latencyAuditEnabled() && <button type="button" className={styles.backButton} onClick={()=>downloadLatencyAudit(traceId)}>Export latency trace</button>}
       </main>
-      {qrOpen && <div className={styles.qrOverlay} onClick={()=>setQrOpen(false)}><div className={styles.qrDialog} role="dialog" aria-modal="true" aria-label="Download on phone" onClick={event=>event.stopPropagation()}><button type="button" className={styles.qrClose} aria-label="Close QR code" onClick={()=>setQrOpen(false)}><X size={18}/></button><h2 className={headingClassName}>Take your space with you</h2>{qrLoading ? <p>Preparing your link…</p> : qrUrl ? <><QRCodeSVG value={qrUrl} size={192} marginSize={4}/><p>Scan to download. This link expires in 5 minutes.</p></> : <><p role="alert">{downloadError}</p><button type="button" onClick={openQr}>Try again</button></>}</div></div>}
-    </>}
-  </section>;
+    </section>;
+  return <>{result}{backdrop}</>;
 }

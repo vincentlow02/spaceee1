@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Camera from '@/components/Camera';
 import { loadModel, startRegionPredictionLoop } from '@/lib/teachableMachine';
-import { RECOGNITION_THRESHOLD } from '@/features/recognition/recognitionConfig';
+import { RECOGNITION_MODEL_URL, RECOGNITION_THRESHOLD, USE_LEGACY_RECOGNITION_MODEL } from '@/features/recognition/recognitionConfig';
 import {
   CAMERA_PREVIEW_MIRRORED,
   RECOGNITION_CROP_SIZE,
@@ -20,8 +20,6 @@ import {
   getDiscoverEligibility,
 } from '@/features/recognition/positionRecognition';
 import styles from './recognition-test.module.css';
-
-const MODEL_URL = process.env.NEXT_PUBLIC_TEACHABLE_MODEL_URL;
 
 function createUnknownPosition(position) {
   return {
@@ -106,7 +104,7 @@ export default function RecognitionTestPage() {
   const eligibility = getDiscoverEligibility(recognitionFrame.liveState);
 
   const handleVideoReady = useCallback(async (videoElement) => {
-    if (!MODEL_URL) {
+    if (!RECOGNITION_MODEL_URL) {
       setModelStatus('error');
       setRecognitionStatus('stopped');
       setError('NEXT_PUBLIC_TEACHABLE_MODEL_URL is not configured.');
@@ -119,7 +117,7 @@ export default function RecognitionTestPage() {
     setError('');
 
     try {
-      const model = await loadModel(MODEL_URL);
+      const model = await loadModel(RECOGNITION_MODEL_URL);
       if (!mountedRef.current) return;
 
       setModelStatus('loaded');
@@ -141,6 +139,7 @@ export default function RecognitionTestPage() {
               adaptTeachableMachinePredictions(predictions, {
                 position,
                 threshold: RECOGNITION_THRESHOLD,
+                requireExactNames: !USE_LEGACY_RECOGNITION_MODEL,
                 observedAt,
               })
             );
@@ -413,6 +412,7 @@ export default function RecognitionTestPage() {
 }
 
 function PositionCard({ recognition, predictions }) {
+  const status = recognition.status === 'recognized' ? 'recognized' : 'unknown';
   return (
     <article className={styles.positionCard}>
       <div className={styles.positionBanner}>
@@ -421,15 +421,15 @@ function PositionCard({ recognition, predictions }) {
       </div>
 
       <dl className={styles.recognitionData}>
-        <div><dt>Material</dt><dd>{recognition.status === 'recognized' ? displayName(recognition.className) : 'Unknown'}</dd></div>
-        <div><dt>Status</dt><dd className={recognition.status === 'recognized' ? styles.recognized : styles.unknown}>{displayName(recognition.status)}</dd></div>
+        <div><dt>Material</dt><dd>{status === 'recognized' ? displayName(recognition.className) : 'Unknown'}</dd></div>
+        <div><dt>Status</dt><dd className={status === 'recognized' ? styles.recognized : styles.unknown}>{displayName(status)}</dd></div>
       </dl>
 
-      {recognition.status === 'unknown' && recognition.className && (
+      {status === 'unknown' && recognition.className && (
         <p className={styles.candidate}>Highest candidate: {displayName(recognition.className)}</p>
       )}
 
-      {recognition.status === 'unknown' && (
+      {status === 'unknown' && (
         <p className={styles.waiting}>Waiting for material</p>
       )}
 

@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { useLiveRecognition } from '../recognition/useLiveRecognition.js';
 import { useMaterialSelection } from '../materials/useMaterialSelection.js';
 
-export function useSpaceWorkspaceMaterials() {
+export function useSpaceWorkspaceMaterials(remoteLiveState) {
   const recognition=useLiveRecognition();
   const {resetRecognition}=recognition;
   const [cameraStarted,setCameraStarted]=useState(false);
@@ -12,7 +12,8 @@ export function useSpaceWorkspaceMaterials() {
   const [cameraStatus,setCameraStatus]=useState('idle');
   const [activePosition,setActivePosition]=useState(null);
   const cameraAvailable=cameraStatus==='active' && recognition.status==='running' && !recognition.error;
-  const materialsState=useMaterialSelection(recognition.liveState,cameraAvailable);
+  const liveState=remoteLiveState || recognition.liveState;
+  const materialsState=useMaterialSelection(liveState,Boolean(remoteLiveState) || cameraAvailable);
 
   const stopCamera=useCallback(()=>{
     setCameraStarted(false);
@@ -29,6 +30,7 @@ export function useSpaceWorkspaceMaterials() {
   return {
     ...recognition,
     ...materialsState,
+    liveState,
     cameraStarted,setCameraStarted,cameraKey,cameraStatus,setCameraStatus,
     activePosition,setActivePosition,stopCamera,restartCamera,
   };

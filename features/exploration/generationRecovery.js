@@ -3,6 +3,7 @@ import { getSpaceType } from './spaceTypes.js';
 
 export const PENDING_GENERATIONS_KEY='spaceee-pending-generations-v1';
 const MAX_RECORDS=8;
+const dismissedThisPage=new Set();
 
 function validRecord(value) {
   return value && isGenerationId(value.generationId) && isGenerationId(value.ownerId) &&
@@ -24,6 +25,7 @@ function compactRecord(value) {
   return {
     generationId:value.generationId,ownerId:value.ownerId,spaceId:value.spaceId,
     version:value.version,mode:value.mode,createdAt:value.createdAt,
+    ...(value.deferred === true ? {deferred:true} : {}),
     ...(value.mode==='inline' && isConfirmedGenerationFailure(value.failure)
       ? {failure:value.failure} : {}),
     ...(value.failure && /^[A-Z][A-Z0-9_]{0,63}$/.test(value.errorCode || '')
@@ -66,7 +68,8 @@ export function pendingForOwner(ownerId,storage=null) {
 }
 
 export function pendingInlineGeneration(storage=null) {
-  return readPendingGenerations(storage).filter(record=>record.mode!=='queue')
+  return readPendingGenerations(storage).filter(record=>record.mode!=='queue' && !record.deferred &&
+      !dismissedThisPage.has(record.generationId))
     .sort((a,b)=>b.createdAt-a.createdAt)[0] || null;
 }
 
@@ -97,6 +100,14 @@ export function removePendingGeneration(generationId,ownerId,storage=null) {
   } catch {return false;}
 }
 
+export function dismissPendingGeneration(record, confirmedFailure) {
+  if (!record?.ownerId) return;
+  const persisted = confirmedFailure
+    ? removePendingGeneration(record.generationId,record.ownerId)
+    : savePendingGeneration({...record,deferred:true});
+  if (!persisted) dismissedThisPage.add(record.generationId);
+}
+
 export function projectGenerationStatus(status,progress=null,result=null) {
   if (status==='queued' || status==='claimed') {
     return {state:'queued',progress:progress==='planning'?'planning':'queued',terminal:false};
@@ -122,51 +133,72 @@ export function progressFromBackend(status,progress=null,result=null) {
 }
 
 export function canRecheckStatus(kind) {
-  return ['timeout','offline','unavailable','unknown','polling_paused','saved_without_result','invalid'].includes(kind);
+  return ['timeout','request_timeout','offline','unavailable','unknown','not_found','polling_paused','saved_without_result','invalid'].includes(kind);
 }
 
 export async function pollExistingGeneration({generationId,fetchStatus,sleep,signal,onStatus,
-  now=Date.now,timeoutMs=10*60*1000}={}) {
+  now=Date.now,timeoutMs=10*60*1000,requestTimeoutMs=5000,retryNotFound=0}={}) {
   if (!isGenerationId(generationId)) throw new Error('INVALID_GENERATION_ID');
   const deadline=now()+timeoutMs;
   let delay=1000;
-  let lastNetworkError=false;
+  let outcome='timeout',missing=0;
   while (now()<deadline) {
     if (signal?.aborted) throw new DOMException('Status checking stopped.','AbortError');
     try {
-      const response=await fetchStatus(generationId,signal);
-      if (response.status===401 || response.status===403) return {kind:'unauthorized'};
+      const deadlineSignal=AbortSignal.timeout(Math.min(requestTimeoutMs,Math.max(1,deadline-now())));
+      const requestSignal=signal ? AbortSignal.any([signal,deadlineSignal]) : deadlineSignal;
+      const response=await fetchStatus(generationId,requestSignal);
+      if (response.status===401) return {kind:'unauthorized'};
+      if (response.status===403) return {kind:'forbidden'};
+      if (response.status===429) {
+        const value=response.headers.get('Retry-After');
+        const retryAfterMs=value && /^\d+$/.test(value) ? Number(value)*1000 : Date.parse(value)-now();
+        return {kind:'rate_limited',retryAfterMs:Number.isFinite(retryAfterMs)?Math.max(0,retryAfterMs):0};
+      }
       if (response.status===404) {
         const body=await response.json().catch(()=>null);
-        return body?.errorCode==='GENERATION_NOT_FOUND' && body.generationId===generationId
-          ? {kind:'not_found',body}
-          : {kind:'unavailable'};
+        if (body?.errorCode!=='GENERATION_NOT_FOUND' || body.generationId!==generationId) return {kind:'unavailable'};
+        if (++missing>retryNotFound) return {kind:'not_found',body};
+        outcome='not_found';
+      } else if (!response.ok) {
+        missing=0;
+        outcome='unavailable';
+        onStatus?.({generationId,status:'network_unavailable',progress:null});
+      } else {
+        const body=await response.json();
+        if (body.generationId!==generationId) return {kind:'invalid'};
+        missing=0;
+        outcome='timeout';
+        onStatus?.(body);
+        if (body.status==='preview_ready' && body.result?.previewReady===true) return {kind:'preview_ready',body};
+        if (body.status==='abandoned') return {kind:body.reservationPending ? 'needs_review' : 'failed',body};
+        const projection=projectGenerationStatus(body.status,body.progress,body.result);
+        if (projection.terminal && ['image_generated','saved'].includes(projection.state)) {
+          return body.result?.imageUrl ? {kind:'completed',body} : {kind:'saved_without_result',body};
+        }
+        if (['failed','needs_review','save_failed'].includes(projection.state)) return {kind:projection.state,body};
       }
-      if (!response.ok) throw new Error('STATUS_NETWORK_ERROR');
-      const body=await response.json();
-      if (body.generationId!==generationId) return {kind:'invalid'};
-      lastNetworkError=false;
-      onStatus?.(body);
-      const projection=projectGenerationStatus(body.status,body.progress,body.result);
-      if (projection.state==='image_generated') {
-        return body.result?.imageUrl ? {kind:'completed',body} : {kind:'saved_without_result',body};
-      }
-      if (projection.terminal && projection.state==='saved') {
-        return body.result?.imageUrl ? {kind:'completed',body} : {kind:'saved_without_result',body};
-      }
-      if (projection.state==='failed') return {kind:'failed',body};
-      if (projection.state==='needs_review') return {kind:'needs_review',body};
-      if (projection.state==='save_failed') return {kind:'save_failed',body};
     } catch(error) {
       if (signal?.aborted || error?.name==='AbortError') throw error;
-      lastNetworkError=true;
+      missing=0;
+      outcome=error?.name==='TimeoutError' ? 'timeout' : 'offline';
       onStatus?.({generationId,status:'network_unavailable',progress:null});
     }
     if (now()>=deadline) break;
     await sleep(Math.min(delay,Math.max(0,deadline-now())),signal);
     delay=Math.min(Math.round(delay*1.5),5000);
   }
-  return {kind:lastNetworkError?'offline':'timeout'};
+  return {kind:outcome};
+}
+
+export async function recordGenerationDismissal(generationId,{signal,exhibition=false}={}) {
+  const deadline=AbortSignal.timeout(6000);
+  const response=await fetch('/api/generation-jobs/abandon',{
+    method:'POST',headers:{'Content-Type':'application/json',...(exhibition && {'X-Spaceee-Exhibition-Control':'1'})},
+    body:JSON.stringify({generationId}),
+    signal:signal ? AbortSignal.any([signal,deadline]) : deadline,
+  });
+  if (!response.ok || !(await response.json()).abandoned) throw new Error('ABANDON_FAILED');
 }
 
 export function waitForStatus(ms,signal) {

@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createPanSender,PAN_SEND_INTERVAL_MS} from './panSender.js';
+
+test('dispatches immediately, coalesces movement, and reserves one slot for a release',async()=>{
+  const sent=[],pending=[];
+  let ready=true,time=0;
+  const sender=createPanSender({getSessionId:()=>ready ? 'session' : null,now:()=>time,send(id,{sequence}){
+    const promise=Promise.withResolvers();
+    pending.push(promise);
+    sent.push([id,sequence]);
+    return promise.promise;
+  }});
+  const offer=(sequence,final)=>sender.offer({sequence},final);
+  offer(1);
+  await Promise.resolve();
+  assert.deepEqual(sent,[['session',1]]);
+  offer(2);offer(3);
+  time+=PAN_SEND_INTERVAL_MS;
+  sender.wake();
+  await Promise.resolve();
+  assert.equal(sent.at(-1)[1],3);
+  time+=PAN_SEND_INTERVAL_MS;
+  offer(4);offer(5);offer(6,true);offer(7,true);offer(8,true);
+  await Promise.resolve();
+  assert.deepEqual(sent.map(([,sequence])=>sequence),[1,3,4,6]);
+  time+=PAN_SEND_INTERVAL_MS;
+  pending[0].resolve();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(sent.at(-1)[1],8);
+  sender.clear();
+  ready=false;
+  offer(9,true);offer(10,true);
+  for (const request of pending) request.resolve();
+  await new Promise(resolve=>setImmediate(resolve));
+  ready=true;
+  sender.wake();
+  await Promise.resolve();
+  assert.equal(sent.at(-1)[1],10);
+  sender.close();
+  pending.at(-1).resolve();
+});
