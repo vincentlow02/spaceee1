@@ -24,6 +24,8 @@
 .video { width: 100%; height: auto; object-fit: contain; }
 .preview svg { pointer-events: none; }
 .preview circle { fill: none; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.preview polygon { fill: none; stroke: #ffb32f; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.preview polygon[data-assigned='true'] { stroke: #48ff99; }
 .preview text { fill: #fff; stroke: #171717; paint-order: stroke; stroke-width: 2; text-anchor: middle; font: bold 4vmin system-ui; }
 .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
 .slots section { border: 1px solid #d9d4cd; padding: 8px; }

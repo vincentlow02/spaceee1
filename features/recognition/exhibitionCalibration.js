@@ -6,9 +6,9 @@ export const DEFAULT_CALIBRATION = {
   deviceId: '', mirrored: false, regions: INITIAL_EXHIBITION_REGIONS, reference: null,
 };
 
-export function loadExhibitionCalibration() {
+export function loadExhibitionCalibration(aruco = false) {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(aruco ? STORAGE_KEY + '.aruco' : STORAGE_KEY));
     if (saved && typeof saved.deviceId === 'string' && typeof saved.mirrored === 'boolean' &&
         saved.regions?.length === 3 && saved.regions.every((region, index) =>
           region.position === index + 1 && [region.x, region.y, region.size].every(Number.isFinite) &&
@@ -18,16 +18,16 @@ export function loadExhibitionCalibration() {
   return DEFAULT_CALIBRATION;
 }
 
-export function saveExhibitionCalibration(calibration) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(calibration));
+export function saveExhibitionCalibration(calibration, aruco = false) {
+  localStorage.setItem(aruco ? STORAGE_KEY + '.aruco' : STORAGE_KEY, JSON.stringify(calibration));
 }
 
-export function exhibitionAutomaticMode() {
-  try {return localStorage.getItem(MODE_KEY)!=='1';} catch {return true;}
+export function exhibitionAutomaticMode(aruco = false) {
+  try {return localStorage.getItem(aruco ? MODE_KEY + '.aruco' : MODE_KEY)!=='1';} catch {return true;}
 }
 
-export function saveExhibitionAutomaticMode(automatic) {
-  localStorage.setItem(MODE_KEY,automatic ? '0' : '1');
+export function saveExhibitionAutomaticMode(automatic, aruco = false) {
+  localStorage.setItem(aruco ? MODE_KEY + '.aruco' : MODE_KEY,automatic ? '0' : '1');
 }
 
 export function referenceMatchesCamera(reference, deviceId, width, height) {

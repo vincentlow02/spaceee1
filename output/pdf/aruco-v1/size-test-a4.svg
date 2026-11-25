@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="210" height="297" fill="#ffffff"/>
+<text x="16" y="16" font-size="3.4" text-anchor="start" font-weight="bold">SPACEEE / ARUCO V1</text>
+<text x="16" y="26" font-size="7" text-anchor="start" font-weight="bold">Marker size test</text>
+<text x="16" y="33" font-size="3.1" text-anchor="start" font-weight="normal">DICT_4X4_50 / ID 0 / Show only one copy to the camera at a time.</text>
+<rect x="40.333333333333336" y="66.33333333333333" width="13.333333333333334" height="13.333333333333334" fill="#ffffff"/>
+<rect x="42" y="68" width="10" height="10" fill="#000000"/>
+<rect x="43.666666666666664" y="69.66666666666667" width="1.6666666666666667" height="1.6666666666666667" fill="#ffffff"/>
+<rect x="47" y="69.66666666666667" width="1.6666666666666667" height="1.6666666666666667" fill="#ffffff"/>
+<rect x="48.666666666666664" y="69.66666666666667" width="1.6666666666666667" height="1.6666666666666667" fill="#ffffff"/>
+<rect x="45.333333333333336" y="71.33333333333333" width="1.6666666666666667" height="1.6666666666666667" fill="#ffffff"/>
+<rect x="48.666666666666664" y="71.33333333333333" width="1.6666666666666667" height="1.6666666666666667" fill="#ffffff"/>
+<rect x="47" y="73" width="1.6666666666666667" height="1.6666666666666667" fill="#ffffff"/>
+<rect x="48.666666666666664" y="73" width="1.6666666666666667" height="1.6666666666666667" fill="#ffffff"/>
+<rect x="47" y="74.66666666666667" width="1.6666666666666667" height="1.6666666666666667" fill="#ffffff"/>
+<text x="47" y="107" font-size="2.9" text-anchor="middle" font-weight="normal">10 mm</text>
+<rect x="95" y="65.5" width="20" height="20" fill="#ffffff"/>
+<rect x="97.5" y="68" width="15" height="15" fill="#000000"/>
+<rect x="100" y="70.5" width="2.5" height="2.5" fill="#ffffff"/>
+<rect x="105" y="70.5" width="2.5" height="2.5" fill="#ffffff"/>
+<rect x="107.5" y="70.5" width="2.5" height="2.5" fill="#ffffff"/>
+<rect x="102.5" y="73" width="2.5" height="2.5" fill="#ffffff"/>
+<rect x="107.5" y="73" width="2.5" height="2.5" fill="#ffffff"/>
+<rect x="105" y="75.5" width="2.5" height="2.5" fill="#ffffff"/>
+<rect x="107.5" y="75.5" width="2.5" height="2.5" fill="#ffffff"/>
+<rect x="105" y="78" width="2.5" height="2.5" fill="#ffffff"/>
+<text x="105" y="107" font-size="2.9" text-anchor="middle" font-weight="normal">15 mm</text>
+<rect x="149.66666666666666" y="64.66666666666667" width="26.666666666666668" height="26.666666666666668" fill="#ffffff"/>
+<rect x="153" y="68" width="20" height="20" fill="#000000"/>
+<rect x="156.33333333333334" y="71.33333333333333" width="3.3333333333333335" height="3.3333333333333335" fill="#ffffff"/>
+<rect x="163" y="71.33333333333333" width="3.3333333333333335" height="3.3333333333333335" fill="#ffffff"/>
+<rect x="166.33333333333334" y="71.33333333333333" width="3.3333333333333335" height="3.3333333333333335" fill="#ffffff"/>
+<rect x="159.66666666666666" y="74.66666666666667" width="3.3333333333333335" height="3.3333333333333335" fill="#ffffff"/>
+<rect x="166.33333333333334" y="74.66666666666667" width="3.3333333333333335" height="3.3333333333333335" fill="#ffffff"/>
+<rect x="163" y="78" width="3.3333333333333335" height="3.3333333333333335" fill="#ffffff"/>
+<rect x="166.33333333333334" y="78" width="3.3333333333333335" height="3.3333333333333335" fill="#ffffff"/>
+<rect x="163" y="81.33333333333333" width="3.3333333333333335" height="3.3333333333333335" fill="#ffffff"/>
+<text x="163" y="107" font-size="2.9" text-anchor="middle" font-weight="normal">20 mm</text>
+<rect x="59.333333333333336" y="132.83333333333334" width="33.333333333333336" height="33.333333333333336" fill="#ffffff"/>
+<rect x="63.5" y="137" width="25" height="25" fill="#000000"/>
+<rect x="67.66666666666667" y="141.16666666666666" width="4.166666666666667" height="4.166666666666667" fill="#ffffff"/>
+<rect x="76" y="141.16666666666666" width="4.166666666666667" height="4.166666666666667" fill="#ffffff"/>
+<rect x="80.16666666666667" y="141.16666666666666" width="4.166666666666667" height="4.166666666666667" fill="#ffffff"/>
+<rect x="71.83333333333333" y="145.33333333333334" width="4.166666666666667" height="4.166666666666667" fill="#ffffff"/>
+<rect x="80.16666666666667" y="145.33333333333334" width="4.166666666666667" height="4.166666666666667" fill="#ffffff"/>
+<rect x="76" y="149.5" width="4.166666666666667" height="4.166666666666667" fill="#ffffff"/>
+<rect x="80.16666666666667" y="149.5" width="4.166666666666667" height="4.166666666666667" fill="#ffffff"/>
+<rect x="76" y="153.66666666666666" width="4.166666666666667" height="4.166666666666667" fill="#ffffff"/>
+<text x="76" y="176" font-size="2.9" text-anchor="middle" font-weight="normal">25 mm</text>
+<rect x="114" y="132" width="40" height="40" fill="#ffffff"/>
+<rect x="119" y="137" width="30" height="30" fill="#000000"/>
+<rect x="124" y="142" width="5" height="5" fill="#ffffff"/>
+<rect x="134" y="142" width="5" height="5" fill="#ffffff"/>
+<rect x="139" y="142" width="5" height="5" fill="#ffffff"/>
+<rect x="129" y="147" width="5" height="5" fill="#ffffff"/>
+<rect x="139" y="147" width="5" height="5" fill="#ffffff"/>
+<rect x="134" y="152" width="5" height="5" fill="#ffffff"/>
+<rect x="139" y="152" width="5" height="5" fill="#ffffff"/>
+<rect x="134" y="157" width="5" height="5" fill="#ffffff"/>
+<text x="134" y="176" font-size="2.9" text-anchor="middle" font-weight="normal">30 mm</text>
+<rect x="16" y="265" width="50" height="0.3" fill="#000000"/>
+<rect x="16" y="263" width="0.3" height="4.3" fill="#000000"/>
+<rect x="65.7" y="263" width="0.3" height="4.3" fill="#000000"/>
+<text x="71" y="266.2" font-size="3.1" text-anchor="start" font-weight="normal">50 mm calibration rule (measure between outer edges)</text>
+<text x="16" y="276" font-size="3.1" text-anchor="start" font-weight="normal">Print on A4 at Actual Size / 100%. Disable Fit to Page.</text>
+<text x="16" y="282" font-size="3.1" text-anchor="start" font-weight="normal">Measure the rule before cutting. Keep the white margin around every black square.</text>
+</svg>

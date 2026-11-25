@@ -10,19 +10,23 @@ import {
   exhibitionCrop, readOccupancy, readSlotSignature, signatureDifference,
 } from './exhibitionRecognition';
 import {referenceMatchesCamera} from './exhibitionCalibration';
+import {advanceArucoSlots,arucoCombinationConfirmed,observeArucoSlots} from './arucoRecognition';
+import {startArucoLoop} from './startArucoLoop';
 
-export function useExhibitionRecognition({calibration, enabled, cropPreviews}) {
+export function useExhibitionRecognition({calibration, enabled, cropPreviews, aruco = false}) {
   const [slots,setSlots]=useState(createExhibitionSlots);
   const [video,setVideo]=useState(null);
   const [cameraRun,setCameraRun]=useState(0);
   const [cameraOpen,setCameraOpen]=useState(true);
   const [camera,setCamera]=useState(null);
+  const [cameraStatus,setCameraStatus]=useState('idle');
   const [health,setHealth]=useState('Waiting for camera');
   const [details,setDetails]=useState(null);
   const [errors,setErrors]=useState([]);
   const [devices,setDevices]=useState([]);
   const slotsRef=useRef(slots);
   const latest=useRef(null);
+  const activeArucoVideo=useRef(null);
   const inferenceStarted=useRef(null);
   const retry=useRef({count:0,timer:null});
   const report=useCallback(message=>{
@@ -33,9 +37,16 @@ export function useExhibitionRecognition({calibration, enabled, cropPreviews}) {
     inferenceStarted.current=null;
     setVideo(null);
     setCamera(null);
+    if (aruco) {
+      activeArucoVideo.current=null;
+      slotsRef.current=createExhibitionSlots();
+      setSlots(slotsRef.current);
+      setDetails(null);
+      setCameraStatus('requesting');
+    }
     setCameraOpen(true);
     setCameraRun(run=>run+1);
-  },[]);
+  },[aruco]);
   const restart=useCallback(()=>{
     clearTimeout(retry.current.timer);
     retry.current={count:0,timer:null};
@@ -49,6 +60,13 @@ export function useExhibitionRecognition({calibration, enabled, cropPreviews}) {
     report(message);
     setVideo(null);
     setCamera(null);
+    if (aruco) {
+      activeArucoVideo.current=null;
+      slotsRef.current=createExhibitionSlots();
+      setSlots(slotsRef.current);
+      setDetails(null);
+      setCameraStatus('error');
+    }
     setCameraOpen(false);
     if (canRetry && retry.current.count<config.retryMs.length) {
       retry.current.timer=setTimeout(()=>{
@@ -56,7 +74,7 @@ export function useExhibitionRecognition({calibration, enabled, cropPreviews}) {
         stopVideo();
       },config.retryMs[retry.current.count++]);
     }
-  },[report,stopVideo]);
+  },[aruco,report,stopVideo]);
   const reset=useCallback(()=>{
     const next=createExhibitionSlots();
     slotsRef.current=next;
@@ -80,10 +98,11 @@ export function useExhibitionRecognition({calibration, enabled, cropPreviews}) {
     const track=element.srcObject?.getVideoTracks()[0];
     setCamera({deviceId:track?.getSettings?.().deviceId || '',label:track?.label || 'Camera',
       width:element.videoWidth,height:element.videoHeight});
-    setHealth('Loading model');
+    setHealth(aruco ? 'Starting ArUco worker' : 'Loading model');
+    if (aruco) activeArucoVideo.current=element;
     setVideo(element);
     refreshDevices();
-  },[refreshDevices]);
+  },[aruco,refreshDevices]);
 
   useEffect(()=>{
     if (!enabled || !video) return;
@@ -127,6 +146,59 @@ export function useExhibitionRecognition({calibration, enabled, cropPreviews}) {
 
   useEffect(()=>{
     if (!video || !enabled) return;
+    if (aruco) {
+      let previousSignatures, healthySince, frozen;
+      const deviceId=camera?.deviceId || '';
+      latest.current=null;
+      slotsRef.current=createExhibitionSlots();
+      let loop;
+      try {
+        loop=startArucoLoop(video,calibration,{
+          cropPreviews,
+          onFrame:frame=>{
+            if (activeArucoVideo.current!==video || performance.now()-frame.at>config.healthMs) return;
+            const previous=previousSignatures;
+            previousSignatures=frame.signatures;
+            const saved=calibration.reference;
+            const reference=saved?.width===frame.width && saved.height===frame.height &&
+              referenceMatchesCamera(saved,deviceId,frame.width,frame.height) ? saved : null;
+            const {observations,detections}=observeArucoSlots(
+              frame.markers,calibration,frame,frame.signatures,previous,reference,
+            );
+            latest.current={frame,signatures:frame.signatures,deviceId,
+              steady:Boolean(!frame.incomplete && previous && detections.every(marker=>marker.reason==='Outside slots') &&
+                frame.signatures.every((signature,index)=>signatureDifference(signature,previous[index])<=config.emptyDifference))};
+            frozen=false;
+            healthySince ??= frame.at;
+            if (frame.at-healthySince>config.healthMs) retry.current.count=0;
+            setHealth(reference ? 'Live' : 'Empty reference required');
+            slotsRef.current=advanceArucoSlots(slotsRef.current,observations,frame);
+            setSlots(slotsRef.current);
+            setDetails({at:Date.now(),latency:frame.inferenceMs,detectionMs:frame.detectionMs,
+              width:frame.width,height:frame.height,fps:frame.fps,dropped:frame.dropped,
+              ...(cropPreviews && {detections}),
+              publishReady:arucoCombinationConfirmed(slotsRef.current),calibration});
+          },
+          onFreeze:()=>{
+            if (activeArucoVideo.current!==video || frozen) return;
+            frozen=true;
+            latest.current=null;
+            previousSignatures=undefined;
+            healthySince=undefined;
+            slotsRef.current=createExhibitionSlots();
+            setSlots(slotsRef.current);
+            setDetails(null);
+            const warning='Camera is delivering identical frames. Check the live Camo preview.';
+            setHealth(warning);
+            report(warning);
+          },
+          onError:fault,
+        });
+      } catch {
+        fault('Could not start the ArUco worker');
+      }
+      return ()=>loop?.stop();
+    }
     let cancelled=false, loop, signatures, previousSignatures, framePixels, previousFramePixels;
     let identicalSince=null, repeatedWarning=false, healthySince=null;
     let failedRounds=0;
@@ -224,8 +296,9 @@ export function useExhibitionRecognition({calibration, enabled, cropPreviews}) {
       inferenceStarted.current=null;
       slotsRef.current=slotsRef.current.map(slot=>({...slot,pending:null}));
     };
-  },[video,enabled,calibration,camera?.deviceId,cropPreviews,fault,report]);
+  },[video,enabled,calibration,camera?.deviceId,cropPreviews,aruco,fault,report]);
 
-  return {slots,camera,devices,health,details,errors,latest,cameraRun,cameraOpen,onVideoReady,
+  return {slots,camera,cameraStatus,devices,health,details,errors,latest,cameraRun,cameraOpen,onVideoReady,
+    onCameraStatusChange:setCameraStatus,
     restart,reset,onCameraError:fault};
 }

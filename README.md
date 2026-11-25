@@ -1,5 +1,8 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+For the ArUco V1 experiment, follow the [Camo startup and print guide](docs/ARUCO_RECOGNITION_V1.md).
+The standalone camera test runs without Supabase or a Qwen API key.
+
 ## Getting Started
 
 Create `.env.local` and add a Singapore-region Alibaba Cloud Model Studio

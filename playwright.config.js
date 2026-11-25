@@ -22,6 +22,7 @@ export default defineConfig({
     env:{
       SPACEEE_DIST_DIR:production?(process.env.SPACEEE_DIST_DIR || '.next-hardening'):'.next-playwright',
       SPACEEE_EXHIBITION_GENERATION_PAUSED:'1',
+      SPACEEE_ARUCO_V1:'1',
       NODE_OPTIONS:`${process.env.NODE_OPTIONS || ''} --import=./scripts/noPaidNetworkGuard.mjs`.trim(),
       NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:54321',
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'test-publishable-key',

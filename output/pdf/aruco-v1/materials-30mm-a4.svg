@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="210" height="297" fill="#ffffff"/>
+<text x="16" y="16" font-size="3.4" text-anchor="start" font-weight="bold">SPACEEE / ARUCO V1</text>
+<text x="16" y="26" font-size="7" text-anchor="start" font-weight="bold">Material markers / 30 mm</text>
+<text x="16" y="33" font-size="3.1" text-anchor="start" font-weight="normal">DICT_4X4_50 / 15 materials / Size refers to the outer black square.</text>
+<rect x="26" y="38" width="40" height="40" fill="#ffffff"/>
+<rect x="31" y="43" width="30" height="30" fill="#000000"/>
+<rect x="36" y="48" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="48" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="48" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="53" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="53" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="58" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="58" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="63" width="5" height="5" fill="#ffffff"/>
+<text x="46" y="81" font-size="2.9" text-anchor="middle" font-weight="normal">ID 0 / Japanese Igusa</text>
+<rect x="85" y="38" width="40" height="40" fill="#ffffff"/>
+<rect x="90" y="43" width="30" height="30" fill="#000000"/>
+<rect x="95" y="53" width="5" height="5" fill="#ffffff"/>
+<rect x="100" y="53" width="5" height="5" fill="#ffffff"/>
+<rect x="105" y="53" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="53" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="58" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="58" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="63" width="5" height="5" fill="#ffffff"/>
+<rect x="105" y="63" width="5" height="5" fill="#ffffff"/>
+<text x="105" y="81" font-size="2.9" text-anchor="middle" font-weight="normal">ID 1 / Jute</text>
+<rect x="144" y="38" width="40" height="40" fill="#ffffff"/>
+<rect x="149" y="43" width="30" height="30" fill="#000000"/>
+<rect x="164" y="48" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="48" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="53" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="53" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="58" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="63" width="5" height="5" fill="#ffffff"/>
+<rect x="159" y="63" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="63" width="5" height="5" fill="#ffffff"/>
+<text x="164" y="81" font-size="2.9" text-anchor="middle" font-weight="normal">ID 2 / Cork</text>
+<rect x="26" y="81" width="40" height="40" fill="#ffffff"/>
+<rect x="31" y="86" width="30" height="30" fill="#000000"/>
+<rect x="36" y="91" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="91" width="5" height="5" fill="#ffffff"/>
+<rect x="36" y="96" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="96" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="101" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="106" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="106" width="5" height="5" fill="#ffffff"/>
+<text x="46" y="124" font-size="2.9" text-anchor="middle" font-weight="normal">ID 3 / Split Marble Gray</text>
+<rect x="85" y="81" width="40" height="40" fill="#ffffff"/>
+<rect x="90" y="86" width="30" height="30" fill="#000000"/>
+<rect x="100" y="91" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="91" width="5" height="5" fill="#ffffff"/>
+<rect x="100" y="96" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="101" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="101" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="106" width="5" height="5" fill="#ffffff"/>
+<rect x="100" y="106" width="5" height="5" fill="#ffffff"/>
+<rect x="105" y="106" width="5" height="5" fill="#ffffff"/>
+<text x="105" y="124" font-size="2.9" text-anchor="middle" font-weight="normal">ID 4 / Oak Knotty E190</text>
+<rect x="144" y="81" width="40" height="40" fill="#ffffff"/>
+<rect x="149" y="86" width="30" height="30" fill="#000000"/>
+<rect x="159" y="91" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="91" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="91" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="96" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="96" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="101" width="5" height="5" fill="#ffffff"/>
+<rect x="159" y="101" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="106" width="5" height="5" fill="#ffffff"/>
+<rect x="159" y="106" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="106" width="5" height="5" fill="#ffffff"/>
+<text x="164" y="124" font-size="2.9" text-anchor="middle" font-weight="normal">ID 5 / Cement 02 / EA6652K</text>
+<rect x="26" y="124" width="40" height="40" fill="#ffffff"/>
+<rect x="31" y="129" width="30" height="30" fill="#000000"/>
+<rect x="36" y="134" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="134" width="5" height="5" fill="#ffffff"/>
+<rect x="36" y="139" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="139" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="139" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="144" width="5" height="5" fill="#ffffff"/>
+<rect x="36" y="149" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="149" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="149" width="5" height="5" fill="#ffffff"/>
+<text x="46" y="167" font-size="2.9" text-anchor="middle" font-weight="normal">ID 6 / Sekaido Silver Metallic Finish</text>
+<rect x="85" y="124" width="40" height="40" fill="#ffffff"/>
+<rect x="90" y="129" width="30" height="30" fill="#000000"/>
+<rect x="95" y="134" width="5" height="5" fill="#ffffff"/>
+<rect x="100" y="134" width="5" height="5" fill="#ffffff"/>
+<rect x="100" y="139" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="144" width="5" height="5" fill="#ffffff"/>
+<rect x="100" y="144" width="5" height="5" fill="#ffffff"/>
+<rect x="105" y="144" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="144" width="5" height="5" fill="#ffffff"/>
+<rect x="105" y="149" width="5" height="5" fill="#ffffff"/>
+<text x="105" y="167" font-size="2.9" text-anchor="middle" font-weight="normal">ID 7 / Black Transparent PVC</text>
+<rect x="144" y="124" width="40" height="40" fill="#ffffff"/>
+<rect x="149" y="129" width="30" height="30" fill="#000000"/>
+<rect x="154" y="134" width="5" height="5" fill="#ffffff"/>
+<rect x="159" y="134" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="134" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="134" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="139" width="5" height="5" fill="#ffffff"/>
+<rect x="159" y="139" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="139" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="144" width="5" height="5" fill="#ffffff"/>
+<rect x="159" y="144" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="144" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="149" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="149" width="5" height="5" fill="#ffffff"/>
+<text x="164" y="167" font-size="2.9" text-anchor="middle" font-weight="normal">ID 8 / Acrylic Sheet</text>
+<rect x="26" y="167" width="40" height="40" fill="#ffffff"/>
+<rect x="31" y="172" width="30" height="30" fill="#000000"/>
+<rect x="36" y="177" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="177" width="5" height="5" fill="#ffffff"/>
+<rect x="36" y="182" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="182" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="182" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="182" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="187" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="187" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="192" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="192" width="5" height="5" fill="#ffffff"/>
+<text x="46" y="210" font-size="2.9" text-anchor="middle" font-weight="normal">ID 9 / Natural Rubber</text>
+<rect x="85" y="167" width="40" height="40" fill="#ffffff"/>
+<rect x="90" y="172" width="30" height="30" fill="#000000"/>
+<rect x="95" y="177" width="5" height="5" fill="#ffffff"/>
+<rect x="100" y="177" width="5" height="5" fill="#ffffff"/>
+<rect x="105" y="177" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="177" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="182" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="182" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="187" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="187" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="192" width="5" height="5" fill="#ffffff"/>
+<text x="105" y="210" font-size="2.9" text-anchor="middle" font-weight="normal">ID 10 / Prague Tile</text>
+<rect x="144" y="167" width="40" height="40" fill="#ffffff"/>
+<rect x="149" y="172" width="30" height="30" fill="#000000"/>
+<rect x="169" y="177" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="182" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="187" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="187" width="5" height="5" fill="#ffffff"/>
+<rect x="159" y="192" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="192" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="192" width="5" height="5" fill="#ffffff"/>
+<text x="164" y="210" font-size="2.9" text-anchor="middle" font-weight="normal">ID 11 / Shoji Paper</text>
+<rect x="26" y="210" width="40" height="40" fill="#ffffff"/>
+<rect x="31" y="215" width="30" height="30" fill="#000000"/>
+<rect x="36" y="225" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="225" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="225" width="5" height="5" fill="#ffffff"/>
+<rect x="36" y="230" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="230" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="230" width="5" height="5" fill="#ffffff"/>
+<rect x="41" y="235" width="5" height="5" fill="#ffffff"/>
+<rect x="46" y="235" width="5" height="5" fill="#ffffff"/>
+<rect x="51" y="235" width="5" height="5" fill="#ffffff"/>
+<text x="46" y="253" font-size="2.9" text-anchor="middle" font-weight="normal">ID 12 / Wool Felt</text>
+<rect x="85" y="210" width="40" height="40" fill="#ffffff"/>
+<rect x="90" y="215" width="30" height="30" fill="#000000"/>
+<rect x="105" y="220" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="225" width="5" height="5" fill="#ffffff"/>
+<rect x="105" y="225" width="5" height="5" fill="#ffffff"/>
+<rect x="95" y="235" width="5" height="5" fill="#ffffff"/>
+<rect x="100" y="235" width="5" height="5" fill="#ffffff"/>
+<rect x="105" y="235" width="5" height="5" fill="#ffffff"/>
+<rect x="110" y="235" width="5" height="5" fill="#ffffff"/>
+<text x="105" y="253" font-size="2.9" text-anchor="middle" font-weight="normal">ID 13 / Bamboo</text>
+<rect x="144" y="210" width="40" height="40" fill="#ffffff"/>
+<rect x="149" y="215" width="30" height="30" fill="#000000"/>
+<rect x="164" y="220" width="5" height="5" fill="#ffffff"/>
+<rect x="159" y="225" width="5" height="5" fill="#ffffff"/>
+<rect x="154" y="230" width="5" height="5" fill="#ffffff"/>
+<rect x="164" y="230" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="230" width="5" height="5" fill="#ffffff"/>
+<rect x="169" y="235" width="5" height="5" fill="#ffffff"/>
+<text x="164" y="253" font-size="2.9" text-anchor="middle" font-weight="normal">ID 14 / Ametsuchi Linen</text>
+<rect x="16" y="265" width="50" height="0.3" fill="#000000"/>
+<rect x="16" y="263" width="0.3" height="4.3" fill="#000000"/>
+<rect x="65.7" y="263" width="0.3" height="4.3" fill="#000000"/>
+<text x="71" y="266.2" font-size="3.1" text-anchor="start" font-weight="normal">50 mm calibration rule (measure between outer edges)</text>
+<text x="16" y="276" font-size="3.1" text-anchor="start" font-weight="normal">Print on A4 at Actual Size / 100%. Disable Fit to Page.</text>
+<text x="16" y="282" font-size="3.1" text-anchor="start" font-weight="normal">Measure the rule before cutting. Keep the white margin around every black square.</text>
+</svg>
