@@ -2,6 +2,8 @@
 
 核对日期为 2026 年 11 月 25 日。生产放行结论为 **NO-GO**。本地候选版本已完成关键恢复和权限修复。隔离 HTTPS、真实设备、供应商账单及展场连续运行仍待验收。
 
+这份记录对应集成前的识别版本。当前候选、Git 来源及放行条件见 [Exhibition Integration V1](EXHIBITION_INTEGRATION_V1.md)。
+
 ## 1. 系统架构与职责
 
 ```mermaid
