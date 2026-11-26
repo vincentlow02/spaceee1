@@ -33,7 +33,8 @@ const exportSources={
   api_usage:['attempts','traces'],
   system_events:['events','traces'],
 };
-export const exportLimited=(dashboard,name)=>Boolean(dashboard.limitedSources?.some(source=>exportSources[name].includes(source)));
+export const exportLimited=(dashboard,name)=>[...(dashboard.limitedSources??[]),...(dashboard.unavailableSources??[])]
+  .some(source=>exportSources[name].includes(source));
 export function duration(milliseconds) {
   if (milliseconds == null) return '—';
   const s = Math.max(0,Math.floor(milliseconds/1000));

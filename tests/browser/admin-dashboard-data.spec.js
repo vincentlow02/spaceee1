@@ -18,7 +18,8 @@ const routeURL='**/api/exhibition/dashboard';
 const response=(route,dashboard)=>route.fulfill({json:{dashboard,expiresAt:'2099-01-01T00:00:00Z'}});
 const go=(page,name)=>page.getByRole('navigation',{name:'Dashboard pages'}).getByRole('link',{name,exact:true}).click();
 
-test.skip(process.env.SPACEEE_E2E_PRODUCTION==='1','The isolated e2e server does not enable production admin routes.');
+test.skip(process.env.SPACEEE_E2E_PRODUCTION==='1' && process.env.SPACEEE_ADMIN_DASHBOARD_ENABLED!=='1',
+  'The isolated e2e server must enable the production admin routes.');
 test.beforeEach(async ({page})=>{await page.route('https://unpkg.com/react-grab@**',route=>route.abort());});
 
 test('normal dashboard reads backend data, refreshes and clears private data when auth expires',async({page})=>{
@@ -107,6 +108,16 @@ test('real controls require confirmation and show server failure without inventi
   await expect(page.getByRole('alert').filter({hasText:'Runtime unavailable.'})).toBeVisible();
   await expect(page.getByText('Running',{exact:true})).toBeVisible();
   expect(requests).toBe(1);
+});
+
+test('the mobile dashboard keeps emergency controls available after a report source fails',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.route(routeURL,route=>response(route,{...snapshot,unavailableSources:['versions']}));
+  await page.goto('/admin-dashboard#experience-history');
+  await expect(page.getByText('Some data sources are temporarily unavailable (saved images)',{exact:false})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Export CSV'})).toBeDisabled();
+  await page.evaluate(()=>{window.location.hash='settings';});
+  await expect(page.getByRole('button',{name:'Emergency stop',exact:true})).toBeEnabled();
 });
 
 test('reset confirmation targets the visitor and revision shown when it opened',async({page})=>{

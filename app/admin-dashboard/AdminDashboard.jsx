@@ -162,6 +162,7 @@ export default function AdminDashboard({mock,dispatch}) {
         </div>}
         {demo&&!mock&&state.phase!=='ready'&&<p role="status" className={styles.notice}>Showing the last successful read. {state.message??'The device is offline.'}</p>}
         {demo?.limitedSources?.length>0&&<p role="status" className={styles.notice}>Some data sources reached the dashboard read limit ({demo.limitedSources.map(source=>sourceLabels[source]??source).join(', ')}). Reports cover the loaded records, and affected CSV exports are disabled.</p>}
+        {demo?.unavailableSources?.length>0&&<p role="status" className={styles.notice}>Some data sources are temporarily unavailable ({demo.unavailableSources.map(source=>sourceLabels[source]??source).join(', ')}). Reports cover the loaded records, and affected CSV exports are disabled.</p>}
         {view}
       </div>
     </SidebarInset>
