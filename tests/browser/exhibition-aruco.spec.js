@@ -112,7 +112,7 @@ test('ArUco Camo publishes complete position changes, preserves manual input and
     await expect(tablet.getByRole('button', {name: 'Add material at position 1'})).toBeVisible();
     await expect.poll(() => Boolean(controller)).toBe(true);
 
-    const path = '/display?scanner=camo&recognition=aruco&staff=1';
+    const path = '/display?scanner=camo&staff=1';
     await display.goto(path);
     const staff = display.getByRole('complementary', {name: 'Exhibition scanner maintenance'});
     await expect(staff.getByRole('heading', {name: 'ArUco V1 exhibition scanner'})).toBeVisible();
@@ -190,7 +190,7 @@ test('ArUco Camo publishes complete position changes, preserves manual input and
     await expect.poll(() => display.evaluate(() => window.tracks.every(track => track.readyState === 'ended'))).toBe(true);
     await expect(tablet.getByRole('button', {name: /Position 2: Cork/})).toBeVisible();
     expect(generationCalls).toBe(0);
-    await display.goto('/display?scanner=camo&recognition=aruco');
+    await display.goto('/display?scanner=camo');
     await expect(displayDock).toBeVisible();
     await expect(staff).toHaveCount(0);
   } finally {

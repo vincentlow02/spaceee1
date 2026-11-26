@@ -20,7 +20,7 @@ import ExhibitionGenerationBackdrop from './ExhibitionGenerationBackdrop';
 import CamoMaterialScanner from './CamoMaterialScanner';
 import styles from './RemoteDisplay.module.css';
 
-export default function RemoteDisplay({headingClassName,navigationFontClassName,camoScanner=false,scannerStaff=false,scannerAruco=false,healthTracking=false}) {
+export default function RemoteDisplay({headingClassName,navigationFontClassName,camoScanner=false,scannerStaff=false,healthTracking=false}) {
   const [state,setState]=useState(null);
   const [candidate,setCandidate]=useState(null);
   const [expiredResultId,setExpiredResultId]=useState(null);
@@ -355,8 +355,8 @@ export default function RemoteDisplay({headingClassName,navigationFontClassName,
   }
   return <main className={styles.display}><ImmersiveRoomViewer key={viewKey} baseImage={space.displayImage} spaceId={space.id} spaceName={space.name} locked displayHint subscribeToPan={subscribeToPan}/>
     {camoScanner && topic && state.stage==='materials' && state.panScope &&
-      <CamoMaterialScanner key={state.panScope + (scannerAruco ? ':aruco' : '')} spaceType={state.spaceType} panScope={state.panScope} healthTracking={healthTracking}
-        sendScan={sendScan} clearScan={clearScan} scanConnection={scanConnection} staff={scannerStaff} aruco={scannerAruco}/>}
+      <CamoMaterialScanner key={state.panScope} spaceType={state.spaceType} panScope={state.panScope} healthTracking={healthTracking}
+        sendScan={sendScan} clearScan={clearScan} scanConnection={scanConnection} staff={scannerStaff}/>}
     <div className={styles.materials} aria-label="選択した素材">{[0,1,2].map(index=>{
       const material=getMaterialById(state.materialSlots ? state.materialSlots[index].materialId : state.materialIds[index]);
       return <div key={index} className={styles.material}><span className={styles.materialNumber}>{index+1}</span>{material&&<div className={styles.materialSample} data-jute={material.id==='jute'}><MaterialPhoto material={material} className={styles.materialPhoto}/></div>}</div>;

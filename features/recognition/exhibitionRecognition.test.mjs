@@ -2,11 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   advanceExhibitionSlot,createExhibitionSlots,exhibitionCrop,INITIAL_EXHIBITION_REGIONS,
-  readOccupancy,signatureDifference,
+  signatureDifference,
 } from './exhibitionRecognition.js';
 import {referenceMatchesCamera} from './exhibitionCalibration.js';
 import {mergeExhibitionScan,readExhibitionScan,scanMatchesView} from '../exhibition/recognitionState.js';
-import {startRegionPredictionLoop} from '../../lib/teachableMachine.js';
 
 const empty={kind:'empty'};
 const unknown={kind:'unknown'};
@@ -48,17 +47,9 @@ test('duplicates, older observations and long recovery gaps cannot accumulate co
   assert.deepEqual(observe(recovered,jute,11000).confirmed,jute);
 });
 
-test('empty depends on evidence rather than low confidence, and motion interrupts evidence',()=>{
+test('empty reference matches the camera and adapts to modest lighting shifts',()=>{
   const reference=[100,110,120,110,120,130];
-  const materialPixels=[38,45,51,210,218,223];
-  const materialPrediction={status:'recognized',materialId:'cork'};
   assert.equal(signatureDifference(reference,reference.map(value=>value+7)),0);
-  assert.equal(readOccupancy({signature:reference,reference,prediction:materialPrediction}).kind,'empty');
-  assert.equal(readOccupancy({signature:materialPixels,reference,prediction:{status:'unknown'}}).kind,'unknown');
-  assert.equal(readOccupancy({signature:reference,reference,previousSignature:materialPixels,prediction:{status:'empty'}}).kind,'unknown');
-  assert.equal(readOccupancy({signature:materialPixels,reference,previousSignature:materialPixels,prediction:materialPrediction}).materialId,'cork');
-  assert.equal(readOccupancy({signature:materialPixels,prediction:{status:'empty'}}).kind,'empty');
-  assert.equal(readOccupancy({signature:materialPixels,prediction:{status:'unknown'}}).kind,'unknown');
   const calibration={deviceId:'fixture',aspect:16/9,signatures:[reference,reference,reference]};
   assert.equal(referenceMatchesCamera(calibration,'fixture',1280,720),true);
   assert.equal(referenceMatchesCamera(calibration,'fixture',720,1280),false);
@@ -89,45 +80,4 @@ test('cloud merges only confirmed positions and ignores older or duplicate scann
   assert.equal(mergeExhibitionScan(state,merged,scan),merged);
   assert.equal(scanMatchesView({...state,stage:'generation'},scan),false);
   assert.equal(readExhibitionScan({...scan,confirmedSlots:[false,false,true]}),null);
-});
-
-test('the frame loop copies one frame, isolates a failed ROI and cancels pending callbacks',async()=>{
-  const previousDocument=globalThis.document;
-  const previousMedia=globalThis.HTMLMediaElement;
-  const draws=[];
-  globalThis.document={createElement:()=>({getContext:()=>({setTransform(){},drawImage(...args){draws.push(args);}})})};
-  globalThis.HTMLMediaElement={HAVE_CURRENT_DATA:2};
-  let scheduled;
-  let cancelled=0;
-  const video={readyState:2,videoWidth:1280,videoHeight:720,
-    requestVideoFrameCallback(callback){scheduled=callback;return 1;},
-    cancelVideoFrameCallback(){cancelled++;scheduled=null;}};
-  const sets=[];
-  const model={};
-  let predictions=0;
-  const loop=startRegionPredictionLoop(model,video,INITIAL_EXHIBITION_REGIONS,{
-    freshFrames:true,resolveRegion:exhibitionCrop,intervalMs:500,
-    predictCrop:async()=>{
-      assert.equal(draws.length%3,0);
-      if (++predictions===2) throw new Error('slot failed');
-      return [{className:'Jute',probability:0.95}];
-    },
-    onPredictionSet:(set,frame)=>sets.push({set,frame}),
-  });
-  try {
-    await scheduled(1000,{mediaTime:1});
-    await scheduled(1600,{mediaTime:1});
-    assert.equal(sets.length,1);
-    assert.equal(sets[0].set[1].error.message,'slot failed');
-    assert.equal(sets[0].set[2].predictions[0].className,'Jute');
-    await scheduled(1700,{mediaTime:1.7});
-    assert.equal(sets.length,2);
-    assert.equal(draws.length,6);
-  } finally {
-    loop.stop();
-    globalThis.document=previousDocument;
-    globalThis.HTMLMediaElement=previousMedia;
-  }
-  assert.equal(cancelled,1);
-  assert.equal(scheduled,null);
 });

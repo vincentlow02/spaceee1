@@ -58,8 +58,7 @@ export function advanceExhibitionSlot(previous, observation, frame, config = EXH
     : {...state, pending: {...candidate, since}};
 }
 
-// A small spatial RGB signature inside the circular slot is used only for
-// occupancy. The classifier continues to receive its full square crop.
+// A spatial RGB signature inside the circular slot supports empty-slot checks.
 export function readSlotSignature({data, width, height}) {
   const signature = [];
   for (let row = 0; row < 12; row++) {
@@ -79,15 +78,4 @@ export function signatureDifference(left, right) {
   const shift = Math.max(-12, Math.min(12,
     left.reduce((sum, value, index) => sum + value - right[index], 0) / left.length));
   return left.reduce((sum, value, index) => sum + Math.abs(value - right[index] - shift), 0) / (255 * left.length);
-}
-
-export function readOccupancy({signature, reference, previousSignature, prediction}, config = EXHIBITION_RECOGNITION) {
-  const difference = reference ? signatureDifference(signature, reference) : null;
-  const unknown = {kind: 'unknown', difference};
-  if (previousSignature && signatureDifference(signature, previousSignature) > config.motionDifference) return unknown;
-  if (prediction.status === 'empty' || (difference !== null && difference <= config.emptyDifference)) {
-    return {kind: 'empty', difference};
-  }
-  if (prediction.status !== 'recognized' || (difference !== null && difference < config.occupiedDifference)) return unknown;
-  return {kind: 'occupied', materialId: prediction.materialId, difference};
 }

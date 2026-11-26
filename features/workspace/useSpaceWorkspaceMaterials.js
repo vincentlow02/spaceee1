@@ -5,9 +5,9 @@ import { useLiveRecognition } from '../recognition/useLiveRecognition.js';
 import { useMaterialSelection } from '../materials/useMaterialSelection.js';
 
 export function useSpaceWorkspaceMaterials(remoteLiveState) {
-  const recognition=useLiveRecognition();
-  const {resetRecognition}=recognition;
   const [cameraStarted,setCameraStarted]=useState(false);
+  const recognition=useLiveRecognition(cameraStarted);
+  const {resetRecognition}=recognition;
   const [cameraKey,setCameraKey]=useState(0);
   const [cameraStatus,setCameraStatus]=useState('idle');
   const [activePosition,setActivePosition]=useState(null);
@@ -31,7 +31,8 @@ export function useSpaceWorkspaceMaterials(remoteLiveState) {
     ...recognition,
     ...materialsState,
     liveState,
-    cameraStarted,setCameraStarted,cameraKey,cameraStatus,setCameraStatus,
+    cameraStarted,setCameraStarted,cameraKey: cameraKey + recognition.cameraRun,
+    cameraOpen: recognition.cameraOpen,cameraStatus,setCameraStatus,
     activePosition,setActivePosition,stopCamera,restartCamera,
   };
 }

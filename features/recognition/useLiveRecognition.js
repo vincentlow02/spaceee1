@@ -1,93 +1,59 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
-import { loadModel, startRegionPredictionLoop } from '@/lib/teachableMachine';
-import { MATERIAL_RECHECK_INTERVAL_MS, RECOGNITION_MODEL_URL, RECOGNITION_THRESHOLD, USE_LEGACY_RECOGNITION_MODEL } from './recognitionConfig';
-import { CAMERA_PREVIEW_MIRRORED, RECOGNITION_CROP_SIZE, RECOGNITION_REGION_LIST, resolveRegionToVideoPixels } from './recognitionRegions';
-import { adaptTeachableMachinePredictions } from './teachableMachineAdapter';
-import { createLiveRecognitionState } from './positionRecognition';
-import { stabilizeRecognitionState } from './stableRecognition';
-import { captureAppFailure } from '@/lib/monitoring/captureAppFailure';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {createLiveRecognitionState} from './positionRecognition';
+import {loadExhibitionCalibration} from './exhibitionCalibration';
+import {useExhibitionRecognition} from './useExhibitionRecognition';
 
 function emptyState() {
   return createLiveRecognitionState([1, 2, 3].map(position => ({
-    position, priority: position, materialId: null, confidence: 0, status: 'unknown', observedAt: null,
+    position, priority: position, materialId: null, confidence: 0, status: 'unknown',
   })));
 }
 
-export function useLiveRecognition() {
-  const t = useTranslations('camera');
-  const loopRef = useRef(null);
-  const videoRef = useRef(null);
-  const mountedRef = useRef(false);
-  const versionRef = useRef(0);
-  const [status, setStatus] = useState('waiting');
-  const [error, setError] = useState('');
+export function useLiveRecognition(enabled = false) {
+  const [calibration, setCalibration] = useState(() => loadExhibitionCalibration(true));
   const [liveState, setLiveState] = useState(emptyState);
+  const videoRef = useRef(null);
+  const previousCombination = useRef(null);
+  const onConfirmed = useCallback(slots => {
+    const combination = JSON.stringify(slots.map(({confirmed}) => confirmed.materialId ?? null));
+    if (combination === previousCombination.current) return;
+    previousCombination.current = combination;
+    setLiveState(createLiveRecognitionState(slots.map(({position, confirmed}) => ({
+      position, priority: position, materialId: confirmed.materialId ?? null,
+      status: confirmed.kind === 'occupied' ? 'recognized' : 'unknown', confidence: 1,
+    }))));
+  }, []);
+  const scanner = useExhibitionRecognition({calibration, enabled, onConfirmed});
+  const {onVideoReady: startScanner, reset} = scanner;
 
   useEffect(() => {
-    mountedRef.current = true;
-    return () => { mountedRef.current = false; versionRef.current += 1; loopRef.current?.stop(); };
-  }, []);
+    if (!enabled) return;
+    const update = () => setCalibration(loadExhibitionCalibration(true));
+    window.addEventListener('storage', update);
+    return () => window.removeEventListener('storage', update);
+  }, [enabled]);
 
-  const onVideoReady = useCallback(async video => {
-    const version = ++versionRef.current;
-    loopRef.current?.stop();
+  const onVideoReady = useCallback(video => {
     videoRef.current = video;
-    setStatus('loading');
-    setError('');
-    try {
-      const model = await loadModel(RECOGNITION_MODEL_URL);
-      if (!mountedRef.current || versionRef.current !== version) return;
-      setStatus('running');
-      loopRef.current = startRegionPredictionLoop(model, video, RECOGNITION_REGION_LIST, {
-        cropSize: RECOGNITION_CROP_SIZE, intervalMs: MATERIAL_RECHECK_INTERVAL_MS,
-        mirrored: CAMERA_PREVIEW_MIRRORED, resolveRegion: resolveRegionToVideoPixels,
-        onPredictionSet: results => {
-          if (!mountedRef.current || versionRef.current !== version) return;
-          const observedAt = new Date().toISOString();
-          setError('');
-          const candidates = results.map(({position, predictions}) =>
-            adaptTeachableMachinePredictions(predictions, {
-              position, observedAt, threshold: RECOGNITION_THRESHOLD,
-              requireExactNames: !USE_LEGACY_RECOGNITION_MODEL,
-            })
-          );
-          setLiveState(previous => stabilizeRecognitionState(previous, candidates));
-        },
-        onError: error => {
-          if (!mountedRef.current || versionRef.current !== version) return;
-          captureAppFailure(error,{area:'camera',operation:'recognition_prediction'});
-          loopRef.current?.stop();
-          setLiveState(emptyState());
-          setStatus('error');
-          setError(t('recognitionPaused'));
-        },
-      });
-    } catch (error) {
-      if (!mountedRef.current || versionRef.current !== version) return;
-      captureAppFailure(error,{area:'camera',operation:'recognition_model_load'});
-      if (mountedRef.current && versionRef.current === version) { setStatus('error'); setError(t('unavailable')); }
-    }
-  }, [t]);
-
-  const onCameraError = useCallback(() => {
-    versionRef.current += 1;
-    loopRef.current?.stop();
-    setLiveState(emptyState());
-    setStatus('error');
-    setError(t('cameraUnavailable'));
-  }, [t]);
+    startScanner(video);
+  }, [startScanner]);
 
   const resetRecognition = useCallback(() => {
-    versionRef.current += 1;
-    loopRef.current?.stop();
     videoRef.current = null;
+    previousCombination.current = null;
     setLiveState(emptyState());
-    setStatus('waiting');
-    setError('');
-  }, []);
+    reset();
+  }, [reset]);
 
-  return { liveState, status, error, videoRef, onVideoReady, onCameraError, resetRecognition };
+  return {
+    liveState, videoRef, onVideoReady, resetRecognition, calibration,
+    cameraRun: scanner.cameraRun, cameraOpen: scanner.cameraOpen,
+    onCameraError: scanner.onCameraError,
+    status: scanner.health === 'Live' ? 'running' : scanner.camera ? 'loading' : 'waiting',
+    error: scanner.health === 'Empty reference required'
+      ? 'Calibrate empty slots at /recognition-test/aruco before using the camera.'
+      : scanner.cameraStatus === 'error' ? scanner.health : '',
+  };
 }

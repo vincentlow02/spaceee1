@@ -156,7 +156,7 @@ export function normalizeDashboard({runtime,session,experiences,attempts,version
       device('controller','iPad Controller','Last persisted installation state · no heartbeat','unverified',snapshot?.updatedAt),
       device('display','Windows Display','Pairing authorization · no heartbeat',snapshot?.displayExpiresAt>now?'paired':'unverified'),
       device('camera','Camo Camera','No persisted heartbeat'),
-      device('model','Teachable Machine','No persisted heartbeat'),
+      device('model','ArUco','No persisted heartbeat'),
       device('sync','Realtime / WebSocket','No persisted heartbeat'),
       {id:'backend',name:'Backend',platform:'Dashboard read succeeded',status:'observed',seen:now},
       {id:'database',name:'Supabase',platform:'Dashboard read succeeded',status:'observed',seen:now},

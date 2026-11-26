@@ -35,7 +35,8 @@ function useCameraLease() {
   return leased;
 }
 
-export default function CamoMaterialScanner({spaceType,panScope,sendScan,clearScan,scanConnection,staff=false,healthTracking=false,aruco=false}) {
+export default function CamoMaterialScanner({spaceType,panScope,sendScan,clearScan,scanConnection,staff=false,healthTracking=false}) {
+  const aruco=true;
   const [calibration,setCalibration]=useState(()=>loadExhibitionCalibration(aruco));
   const [running,setRunning]=useState(()=>exhibitionAutomaticMode(aruco));
   const [notice,setNotice]=useState('');
@@ -112,7 +113,6 @@ export default function CamoMaterialScanner({spaceType,panScope,sendScan,clearSc
       <p>Processing FPS {details?.fps.toFixed(1) ?? '—'} · Detection latency {details ? Math.round(details.detectionMs)+' ms' : '—'} · Dropped frames {details?.dropped ?? '—'}</p>
       <p>Recognition {publishReady ? 'Confirmed combination' : 'Waiting for all three slots'}</p>
     </>}
-    {details?.memory && <p>TensorFlow.js {details.memory.numTensors} tensors · {details.memory.numBytes} bytes (reported)</p>}
     {running && health!=='Live' && <p>Displayed materials may be stale. Manual selection is available on the iPad.</p>}
     <div className={styles.actions}>
       <label>Camera device <select value={calibration.deviceId} onChange={event=>{

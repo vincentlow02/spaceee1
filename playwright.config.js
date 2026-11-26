@@ -26,7 +26,6 @@ export default defineConfig({
       NODE_OPTIONS:`${process.env.NODE_OPTIONS || ''} --import=./scripts/noPaidNetworkGuard.mjs`.trim(),
       NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:54321',
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'test-publishable-key',
-      NEXT_PUBLIC_TEACHABLE_MODEL_URL:'',
     },
   },
 });

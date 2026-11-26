@@ -6,9 +6,12 @@ import { useEffect, useRef, useState } from 'react';
 import Camera from '../Camera';
 import MaterialPhoto from '../MaterialPhoto';
 import { getContainedVideoRect, RECOGNITION_REGION_LIST } from '@/features/recognition/recognitionRegions';
+import {exhibitionCrop} from '@/features/recognition/exhibitionRecognition';
 import styles from './CameraRecognitionPanel.module.css';
 
-export default function CameraRecognitionPanel({cameraStarted,cameraKey,cameraStatus,recognitionStatus,liveState,materials,videoRef,activePosition,onEnableCamera,onSelectPosition,onVideoReady,onCameraError,onCameraStatusChange,onRestart,error}) {
+const VIDEO_SETTINGS = {width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24,max:30}};
+
+export default function CameraRecognitionPanel({cameraStarted,cameraOpen=true,cameraKey,cameraStatus,recognitionStatus,liveState,materials,videoRef,calibration,activePosition,onEnableCamera,onSelectPosition,onVideoReady,onCameraError,onCameraStatusChange,onRestart,error}) {
   const t = useTranslations('camera');
   const previewRef = useRef(null);
   const [videoRect,setVideoRect] = useState(null);
@@ -18,7 +21,8 @@ export default function CameraRecognitionPanel({cameraStarted,cameraKey,cameraSt
     const preview = previewRef.current;
     const video = videoRef.current;
     if (!preview || !video || cameraStatus !== 'active') return;
-    const update = () => setVideoRect(getContainedVideoRect(preview.clientWidth,preview.clientHeight,video.videoWidth,video.videoHeight));
+    const update = () => setVideoRect({...getContainedVideoRect(preview.clientWidth,preview.clientHeight,video.videoWidth,video.videoHeight),
+      sourceWidth:video.videoWidth,sourceHeight:video.videoHeight});
     update();
     const observer = new ResizeObserver(update);
     observer.observe(preview);
@@ -27,7 +31,9 @@ export default function CameraRecognitionPanel({cameraStarted,cameraKey,cameraSt
 
   return <section className={styles.panel} aria-label={t('recognition')}>
     <div className={styles.preview} ref={previewRef} aria-label={t('liveCamera')} data-node-id="140:114">
-      {cameraStarted ? <Camera key={cameraKey} onVideoReady={onVideoReady} onError={onCameraError} onStatusChange={onCameraStatusChange} videoClassName={styles.video} /> : <div className={styles.emptyPreview}>
+      {cameraStarted ? cameraOpen && <Camera key={cameraKey} camoOnly={calibration?.deviceId === ''}
+        deviceId={calibration?.deviceId === 'default' ? undefined : calibration?.deviceId}
+        videoSettings={VIDEO_SETTINGS} onVideoReady={onVideoReady} onError={onCameraError} onStatusChange={onCameraStatusChange} videoClassName={styles.video} /> : <div className={styles.emptyPreview}>
         <div className={styles.frameCorners} aria-hidden="true"/>
         <div className={styles.cameraPrompt}>
           <button type="button" className={styles.pasteButton} onClick={onEnableCamera}>
@@ -38,7 +44,14 @@ export default function CameraRecognitionPanel({cameraStarted,cameraKey,cameraSt
         </div>
       </div>}
       {recognitionStatus === 'loading' && <span className={styles.cameraBadge}>{t('preparing')}</span>}
-      {(hasManualMaterial || cameraActive) && RECOGNITION_REGION_LIST.map(region => {
+      {(hasManualMaterial || cameraActive) && (calibration?.regions || RECOGNITION_REGION_LIST).map(sourceRegion => {
+        const crop = cameraActive && videoRect && calibration
+          ? exhibitionCrop(sourceRegion, videoRect.sourceWidth, videoRect.sourceHeight, calibration)
+          : null;
+        const region = crop ? {...sourceRegion, x: crop.x / videoRect.sourceWidth, y: crop.y / videoRect.sourceHeight,
+          width: crop.width / videoRect.sourceWidth, height: crop.height / videoRect.sourceHeight}
+          : sourceRegion.width ? sourceRegion : {...sourceRegion, x: sourceRegion.x - sourceRegion.size / 2,
+            y: sourceRegion.y - sourceRegion.size / 2, width: sourceRegion.size, height: sourceRegion.size};
         const slot = materials.find(entry => entry.position === region.position);
         const material = slot?.material;
         const manual = slot?.source === 'library' && Boolean(material);

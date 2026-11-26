@@ -33,8 +33,8 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
   const home = useTranslations('home');
   const scanner = useTranslations('camera');
   const composer = useTranslations('composer');
-  const {liveState,status,error,videoRef,onVideoReady,onCameraError,
-    cameraStarted,setCameraStarted,cameraKey,cameraStatus,setCameraStatus,activePosition,
+  const {liveState,status,error,videoRef,onVideoReady,onCameraError,calibration,
+    cameraStarted,setCameraStarted,cameraKey,cameraOpen,cameraStatus,setCameraStatus,activePosition,
     setActivePosition,selection,selectLibrary,removeLibrary,restoreSelection,clearSelection,
     stopCamera,restartCamera} = useSpaceWorkspaceMaterials(remote?.scanLiveState);
   // Keep the Result view after a restored task releases its temporary UI lock.
@@ -344,7 +344,7 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
           </div>
         </header>}
         {exhibitionMode && selectedSpace && <ImmersiveRoomViewer key={selectedType} baseImage={selectedSpace.displayImage} spaceId={selectedType} spaceName={selectedSpace.name} locked={locked} active={workspaceVisible && view==='create'} recurringHint={Boolean(remote)} onPanChange={remote?.onPanChange} initialPan={remote?.getMaterialCamera(selectedType)}/>}
-        {!exhibitionMode && <CameraRecognitionPanel cameraStarted={cameraStarted} cameraKey={cameraKey} cameraStatus={cameraStatus} recognitionStatus={status} liveState={liveState} materials={materials} videoRef={videoRef} activePosition={activePosition} onEnableCamera={() => setCameraStarted(true)} onSelectPosition={position => {setActivePosition(position); setPanelView('materials'); setSelectionNotice('');}} onVideoReady={onVideoReady} onCameraError={onCameraError} onCameraStatusChange={setCameraStatus} error={error} onRestart={restartCamera}/>}
+        {!exhibitionMode && <CameraRecognitionPanel cameraStarted={cameraStarted} cameraOpen={cameraOpen} cameraKey={cameraKey} cameraStatus={cameraStatus} recognitionStatus={status} liveState={liveState} materials={materials} videoRef={videoRef} calibration={calibration} activePosition={activePosition} onEnableCamera={() => setCameraStarted(true)} onSelectPosition={position => {setActivePosition(position); setPanelView('materials'); setSelectionNotice('');}} onVideoReady={onVideoReady} onCameraError={onCameraError} onCameraStatusChange={setCameraStatus} error={error} onRestart={restartCamera}/>}
         <MaterialComposer
           presentation={exhibitionMode ? 'exhibition' : 'default'}
           selectedSpace={exhibitionMode ? selectedSpace : null}

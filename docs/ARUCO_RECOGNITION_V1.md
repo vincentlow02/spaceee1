@@ -8,7 +8,6 @@
 
 ```powershell
 Set-Location D:/spaceee-aruco-v1
-$env:SPACEEE_ARUCO_V1 = '1'
 $env:SPACEEE_EXHIBITION_GENERATION_PAUSED = '1'
 $env:SPACEEE_WEBPACK_MEMORY_CACHE = '1'
 $env:NODE_OPTIONS = '--use-system-ca'
@@ -23,9 +22,11 @@ npm run dev -- --hostname 127.0.0.1 --port 3891
 
 若已构建当前候选，可用相同的开关运行 `npm run start -- --hostname 127.0.0.1 --port 3891`。资源受限机器上可用 `node --use-system-ca node_modules/next/dist/bin/next build --webpack` 配合 `SPACEEE_WEBPACK_MEMORY_CACHE=1` 构建。ArUco 的脚本由当前应用同源提供。
 
+普通工作区使用同一浏览器保存的 ArUco 校准。先在调试页校准，关闭调试页以释放相机，再进入工作区启用相机。
+
 ## 完整运行入口
 
-在已有隔离的 Spaceee 测试环境配置 Supabase 所需连接和测试账号，按现有配对流程从 iPad 打开 `/control`。Camo 主机上的配对显示端打开 `/display?scanner=camo&recognition=aruco&staff=1` 完成相机校准。日常显示使用 `/display?scanner=camo&recognition=aruco`。两台设备使用同一个测试环境的 origin，Camo 扫描端浏览器需要 localhost 或可信 HTTPS。独立测试和配对版在同一 origin 共用相机锁，切换时关闭先前的扫描页面。运行时的数据库、后台设置和配对说明见 [iPad/Display](IPAD_DISPLAY_DEPLOYMENT.md)和[迁移清单](../supabase/exhibition-release-manifest.json)。
+在已有隔离的 Spaceee 测试环境配置 Supabase 所需连接和测试账号，按现有配对流程从 iPad 打开 `/control`。Camo 主机上的配对显示端打开 `/display?scanner=camo&staff=1` 完成相机校准。日常显示使用 `/display?scanner=camo`。两台设备使用同一个测试环境的 origin，Camo 扫描端浏览器需要 localhost 或可信 HTTPS。独立测试和配对版在同一 origin 共用相机锁，切换时关闭先前的扫描页面。运行时的数据库、后台设置和配对说明见 [iPad/Display](IPAD_DISPLAY_DEPLOYMENT.md)和[迁移清单](../supabase/exhibition-release-manifest.json)。
 
 现场识别验收期间保留 `SPACEEE_EXHIBITION_GENERATION_PAUSED=1`。如需验证生成链路，使用项目已有的隔离 mock provider。浏览器测试使用模拟设备及传输接口验证了该运行路径，实体设备联调在验收清单中记录。
 
@@ -34,7 +35,7 @@ npm run dev -- --hostname 127.0.0.1 --port 3891
 | 现有层 | 接入位置及实际路径 |
 | --- | --- |
 | Camo Capture | [Camera](../components/Camera.jsx)负责设备选择、权限、视频 track 和清理。工作人员面板与正式显示端使用同一相机锁。 |
-| Teachable Machine | `useExhibitionRecognition` 的默认路径仍调用 `startRegionPredictionLoop`，使用原有模型及校准。ArUco 切换发生在该 hook 的推理端。旧 `/recognition-test` 和普通单机识别仍使用原有流程。 |
+| 识别 | 展览及普通工作区均使用 ArUco Worker。旧 `/recognition-test` 重定向到 ArUco 测试页。旧模型、代码和依赖已从本实验分支移除。 |
 | ROI / Slot Detection | 复用 `exhibitionCrop` 的三槽坐标及镜像校准。检测全帧，要求四角在单一槽的内圈，对重复 ID 和近边界多槽命中暂停发布。 |
 | Material Registry | `arucoMaterials.js` 的 0–14 对应 15 个正式 generation candidate；名字从现有材料注册表读取。检测、打印和测试共用映射。 |
 | Material State | 复用槽位时间状态机和 `confirmedSlots` 传输契约。只发布三个槽位均有当前证据的完整组合。未知、待稳定或争议中的槽位保留上次对外确认状态。 |
@@ -73,10 +74,11 @@ npm run dev -- --hostname 127.0.0.1 --port 3891
 
 ## 验证与回滚
 
-- 最新已提交的本机展览基线为 `e5d5058`，检查时远程展览分支为 `f8993be`。独立 worktree 的 `afaafc6` 捕获本机运行中的展览、Recovery、Admin 和相机代码及测试依赖，作为可重现的 Teachable Machine 兼容底座。原工作树保留原有修改。未复制本机环境文件和密钥、缓存、个人图片或冻结产物。
-- `npm test -- --test-concurrency=4` 通过 418 项，跳过原套件中的 1 项。独立 ArUco 测试覆盖 15 个 ID、三槽几何和镜像、交换和移除、重复码、遮挡、近边界、损坏码、旋转、透视、模糊和过量候选保护。
-- 生产构建及类型检查通过。以构建后的应用运行 12 项 Playwright Chromium 测试，全部通过。使用模拟 Camo 视频、配对传输和生成响应，验证了 ArUco 发布及无重复更新、原 Teachable Machine、iPad/Display 手动覆盖、会话配对、刷新、断线重连、生成恢复和访客预览。生产模式下的 Admin Dashboard 浏览器套件按原配置跳过。线上数据库、付费生成和实体设备没有参与上述测试。
+- 最新已提交的本机展览基线为 `e5d5058`，检查时远程展览分支为 `f8993be`。独立 worktree 的 `afaafc6` 捕获本机运行中的展览、Recovery、Admin 和相机代码及测试依赖，作为可重现的实验前运行底座。原工作树保留原有修改。未复制本机环境文件和密钥、缓存、个人图片或冻结产物。
+- 删除旧识别前，`npm test -- --test-concurrency=4` 通过 418 项，跳过原套件中的 1 项。独立 ArUco 测试覆盖 15 个 ID、三槽几何和镜像、交换和移除、重复码、遮挡、近边界、损坏码、旋转、透视、模糊和过量候选保护。
+- 删除旧识别前，生产构建及类型检查通过。以构建后的应用运行 12 项 Playwright Chromium 测试，全部通过。使用模拟 Camo 视频、配对传输和生成响应，验证了 ArUco 发布及无重复更新、当时的原 Teachable Machine、iPad/Display 手动覆盖、会话配对、刷新、断线重连、生成恢复和访客预览。生产模式下的 Admin Dashboard 浏览器套件按原配置跳过。线上数据库、付费生成和实体设备没有参与上述测试。
+- 删除旧识别后，生产构建及类型检查通过。Node 测试通过 405 项，跳过 1 项。22 项浏览器回归覆盖展览 ArUco、恢复和材料工作流，最新构建另通过展览 ArUco 模拟相机测试。普通工作区的独立相机面板没有当前路由入口，其 ArUco 适配器尚未在浏览器中端到端验证。
 - 静态打印物由 `node scripts/generate-aruco-sheets.mjs` 构建，可用 `SPACEEE_PDF_PYTHON` 指定安装 ReportLab 的 Python。运行 `node scripts/verify-aruco-sheets.mjs`，使用 Poppler 和 SVG 渲染后，以运行时同一检测器校验每个 ID、位置、边长和 50 mm 线。10 张文件共 130/130 次解码。五页 PDF 已渲染检查。
-- 回退识别时去掉 `recognition=aruco` 并重新打开配对显示，或关闭 `SPACEEE_ARUCO_V1` 后重启服务器。原 TM 校准和手动模式单独保存。若现场需要立即继续，优先使用 **Stop recognition / Manual mode**。Git 层以 `afaafc6` 为实验前运行底座。
+- 若现场需要继续，使用 **Stop recognition / Manual mode**。需要旧识别版本时可从原工作树或提交 `afaafc6` 启动，并保留当前实验分支。
 - 已知风险包括亮面反光、镜头失焦、标签投影过小、托盘背景与被遮挡材料过于接近、标签贴错、圆形区域重叠，以及 Camo 换镜头但设备 ID 不变。空槽依赖实际光学环境，400 ms 的连续证据窗口和 1250 ms 的移除门槛在现场重点量测。若 Camo 反复冻结、场景里存在不可移除的重复码，或无法辨别空槽，按原手动模式继续。
 - 实体测试步骤、判定标准及记录表见 [现场验收清单](ARUCO_PHYSICAL_TEST.md)。

@@ -120,7 +120,7 @@ const deviceSamples = [
   ['controller','iPad Controller','iPadOS · Safari','online',2,22],
   ['display','Windows Display','Windows · Chrome','online',4,38],
   ['camera','Camo Camera','Virtual camera · 720p','stale',56,null],
-  ['model','Teachable Machine','Local WebGL inference','online',8,125],
+  ['model','ArUco','Local marker recognition','online',8,125],
   ['sync','Realtime Sync','WebSocket + HTTP fallback','online',3,46],
   ['backend','Backend','Guardian · Next.js','online',1,62],
   ['storage','Image Storage','Private result transport','online',6,87],

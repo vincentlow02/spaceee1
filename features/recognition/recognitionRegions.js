@@ -17,7 +17,7 @@ export const RECOGNITION_REGION_LIST = Object.freeze(
   )
 );
 
-/** Fixed canvas size passed to Teachable Machine for every ROI. */
+/** Legacy fixed canvas size for region geometry. */
 export const RECOGNITION_CROP_SIZE = 224;
 
 /** Limit React updates and avoid starting another three-ROI pass too quickly. */
