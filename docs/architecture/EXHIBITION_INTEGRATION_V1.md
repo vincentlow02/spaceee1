@@ -109,11 +109,19 @@ Vercel Hobby 专用项目已从提交 `6001e15` 部署一个独立 Preview。使
 | Healthchecks.io | 已创建 `Spaceee Exhibition Candidate`，周期 1 分钟、宽限 3 分钟、仅接受 POST。控制台记录 New 到 Paused 的状态变化，启用了收到 ping 仍保持暂停的规则。收件人确认、watcher 接入及真实告警投递待验收。 |
 | 本地回归 | Node 415 项通过、1 项条件跳过。构建与改动范围 ESLint 通过。云端路由测试验证急停不触发 RPC，归档图片必须经过管理员会话和 Owner RLS。 |
 
-下一轮使用获准空白 Supabase 完成迁移、Owner、私有图片写入和 Windows 同步，再复测真实手机、离线历史和实际告警。生产仍为 **NO-GO**。未推送或合并 Git，未创建生产部署，无新增支出。
+## 2026-11-27 复用现有 Spaceee Supabase
+
+用户指定复用 `tjtiwumzsjeozqbzyzef`。通过原项目的本地机密配置，把 Supabase URL、公钥和服务端密钥注入独立 Vercel Preview，沿用已有 Preview 的 Owner 与管理员哈希配置。已发布构建为 `2cd23ee`，部署 ID 为 `dpl_Fic6cjUqQCSngy76CBvgKLDNjPVS`。 [已连接的候选 Dashboard](https://spaceee-remote-preview-20261120-izoes7adh-vincentlows-projects.vercel.app/admin-dashboard)
+
+- 托管 Supabase 只读核实有 36 个已保存空间、35 个已保存作品版本、非匿名 Owner、私有图片桶和管理员尝试次数 RPC。该时点无有效展示配对或管理员会话，且按 Guardian 启用条件计算的未解除旧任务数为 0。迁移账本、Guardian、体验、专用 API 账本、监控事件和心跳表尚未存在。旧数据未发生写入或迁移。
+- Vercel Preview 为 Ready，后台返回 200。未登录数据接口返回 401 `SIGN_IN`，管理员与私有图片返回 401，并禁止缓存。运行态写入、生成、会话和设备入口返回 404。检查后台首页和 18 个公开 JS 文件，确认客户端连接目标项目，未发现本次部署的服务端密钥。实际 Owner 登录、管理员解锁和已认证数据读取仍待验证。
+- 完整 Runtime 启用会把共享体验重置为选择页、使旧展示配对失效，并阻断旧入口直接写入会话、预约和派发生成、发布预览及取消任务。迁移本身还会调整旧表的触发器及函数。按[切换与回退步骤](EXHIBITION_OPERATIONS_RUNBOOK.md#共享-supabase-切换)处理。候选后台已可进入登录流程，无需先切换 Runtime。
+
+生产仍为 **NO-GO**。未推送或合并 Git，未创建生产部署，无新增支出。
 
 ## 下一阶段与回退
 
-1. 取得独立 Supabase 免费槽位并核对 [迁移清单](../../supabase/exhibition-release-manifest.json)，验证托管网关、私有 Realtime、Storage 和角色权限。在独立 Vercel Preview 与 Windows 测试，以专用 Owner 和测试数据复验。保持生成暂停。
+1. 在候选 Preview 验证现有 Owner 登录、管理员解锁及历史作品读取。排定共享库切换窗口，核对 [迁移清单](../../supabase/exhibition-release-manifest.json)，用标记测试数据复验托管网关、私有 Realtime、Storage 和 Windows 同步。保持生成暂停。
 2. 以已打印的 Marker、手机及 Camo 执行 [实体识别检查](../ARUCO_PHYSICAL_TEST.md)。用实际 iPad/Windows、现场网络及手机蜂窝网验证配对、断线、急停、复位、权限到期和二维码。
 3. 负责人批准展期、UTC 日限额、总额、凭证及付费次数后才验证供应商终态和账单。核对派发记录与供应商订单，保留未知费用占位。
 4. 在同一候选构建进行 72 小时预演。观察隔夜复位、配对到期、异常后的下一轮、内存、连接、预算、报表读取及故障恢复；记录每轮最多一次生成。操作步骤见 [值班手册](EXHIBITION_OPERATIONS_RUNBOOK.md)。

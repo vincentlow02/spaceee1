@@ -86,9 +86,16 @@ select public.update_guarded_exhibition_budget(
 ## 正式候选 HTTPS 与持久化
 
 1. 记录获批 Supabase 项目标识、候选域名、目标主机、版本及操作人。在 Supabase 只读核对迁移账本、Owner 隔离、Storage 私有策略与 Realtime 策略。用[运行时迁移清单](../../supabase/exhibition-release-manifest.json)逐项比对。先验证可恢复的备份及私有对象。缺失迁移和样本写入各按目标授权执行。相同版本号的历史试验 SQL 按清单排除。 [Supabase 迁移 CLI](https://supabase.com/docs/reference/cli/supabase-db-push)
-2. 管理后台部署到现有 Spaceee 专用 Vercel 项目，使用 `--target preview` 和该部署自带的 HTTPS 地址。Vercel 设置 `SPACEEE_EXHIBITION_CLOUD_DASHBOARD=1`，保留私有或无缓存策略，限制为七页后台、管理员登录、健康和作品读取。Windows 单独启动本地 Runtime，省略云端角色开关。设备路由、识别和本地 Guardian 控制由 Windows 运行。两端各自配置自己的来源，共用经批准的独立 Supabase。 [Vercel Hobby 使用条件](https://vercel.com/docs/plans/hobby)
-3. 构建时使用该项目的 `NEXT_PUBLIC_SUPABASE_URL` 和公开密钥。运行时使用独立 Owner、服务端角色密钥、scrypt 管理员哈希、设备授权和配对码。只在目标机密配置中放置密钥。保持 `SPACEEE_EXHIBITION_GENERATION_PAUSED=1`、隔离旧 Qwen 密钥，核对 Guardian、Dashboard、设备心跳与 QR 事件开关。对已有 Vercel Preview 的遗留变量使用候选专用配置，核对付费入口无可达路径。
+2. 管理后台部署到现有 Spaceee 专用 Vercel 项目，使用 `--target preview` 和该部署自带的 HTTPS 地址。Vercel 设置 `SPACEEE_EXHIBITION_CLOUD_DASHBOARD=1`，保留私有或无缓存策略，限制为七页后台、管理员登录、健康和作品读取。Windows 单独启动本地 Runtime，省略云端角色开关。设备路由、识别和本地 Guardian 控制由 Windows 运行。用户已指定复用现有 Spaceee Supabase。 [Vercel Hobby 使用条件](https://vercel.com/docs/plans/hobby)
+3. 构建时使用该项目的 `NEXT_PUBLIC_SUPABASE_URL` 和公开密钥。运行时复用获准的 Owner、服务端角色密钥与 scrypt 管理员哈希。设备授权和配对码在 Windows 使用。只在目标机密配置中放置密钥。保持 `SPACEEE_EXHIBITION_GENERATION_PAUSED=1`，检查候选部署覆盖旧 Qwen 配置且付费入口不可达。
 4. 用专用测试身份完成一轮样本体验，记录同一体验及 Generation ID。重启应用后从手机读取相同记录、账本、QR／保存事件及已有私有样本图。用未登录和其他访客身份核对拒绝结果。用真实蜂窝网络验证管理员锁定、到期、断线重连和急停，再记录目标链接与证据。
+
+## 共享 Supabase 切换
+
+1. **先验收云端读路径。** 使用原 Owner 和既有 Preview 管理员密码解锁。管理员限流和解锁会话按 Owner 共用。同一 Owner 在候选解锁会替换该 Owner 当前的管理员会话，现场有活跃会话时等操作员结束后再试。版面能显示旧归档记录时，核对私有作品与匿名拒绝。缺失新版表时，完整体验、健康和费用仍待验收。
+2. **维护窗口安装结构。** 盘点同库旧部署和旧入口，暂停并排空旧付费请求。备份数据库和私有图片并验证可恢复。逐项核对已手工应用的迁移、旧 RPC、授权及 Realtime RLS。只执行确认缺失且已批准的 SQL，重点复核 `202611250001` 至 `202611250009` 对共享会话、任务、预览和 Realtime 的影响。结构安装后保持 `exhibition_runtime` 为空，先验收旧版配对与写入兼容。
+3. **经批准后启用运行时。** 复核待处理任务、Owner、展期和限额。执行 `provision_exhibition_guardian` 会创建初始 `stopped` 运行态，重置共享体验并撤销旧展示与配对凭证。旧版无法再直接写入会话、预约与派发生成、发布预览或取消任务。随后切换 Windows 和 iPad 到 Guardian 版本，重新授权和配对，在付费暂停状态下完成验证。
+4. **回退。** 仅回退云端后台时，停止使用该 Preview 的 URL；此步骤与数据库切换独立。Guardian 启用后，保留守卫、账本和体验记录，回退到兼容 Guardian 的版本。旧二进制不能通过切换 URL 恢复被数据库拒绝的写入。
 
 ## Healthchecks.io 值班流程
 
@@ -102,7 +109,7 @@ select public.update_guarded_exhibition_budget(
 
 - 出现故障时先在 Windows 保持环境级生成暂停。需要急停时使用既有本地 Guardian，核对其持久化状态与 Windows 响应。Vercel 候选的运行态写接口关闭，不能以网页显示作为执行确认。
 - 回退目标须通过相同的云端角色和权限验收，再让 watcher 指向该候选 URL。没有可用回退目标时暂停 Check 并保留 Windows 的本地使用。保持当前迁移、账本、Storage 和 Owner 隔离。若临时停止监控，按上节先停 watcher 再暂停 Check。
-- [ ] 独立 Supabase 完成迁移、专用 Owner、访客隔离和私有作品校验。用同一匿名体验和 Generation ID 核对重启、断网续存及重复请求。
+- [ ] 现有 Supabase 完成获批准的增量迁移、Owner、访客隔离和私有作品校验。用同一匿名体验和 Generation ID 核对重启、断网续存及重复请求。
 - [ ] 固定 Vercel HTTPS 用真实手机展示同一记录与 Analytics。Windows 离线时历史仍可读，设备心跳超过 120 秒展示 Stale。恢复后核对心跳与同步。急停另行验证授权、持久化、Windows 确认和失联行为。
 - [ ] Healthchecks 收件人已确认。记录真实连接故障、漏心跳、恢复、重复信号和计划暂停结果。
 - [ ] 实体 ArUco、Camo、真实付费链路及 72 小时验收另有签核。
