@@ -34,7 +34,7 @@
 | E-D07 费用 | UTC 日额度和展期总额由数据库事务控制。未知账单保留占位，操作员限额修改带运行版本和审计。实际报价、预算批准与账单对账待做。 |
 | E-D08 匿名记录 | 体验、槽位变化、QR 和去重事件已集成。现场告知与留存安排待确认。 |
 | E-D09 可观测性 | Dashboard 读取账本、trace、设备心跳和事件。局部报表故障仍可监控活跃状态。外部数据量和网络待实测。 |
-| E-D10 控制中心 | 七页使用真实数据 API 和管理员认证。临时公网 HTTPS 已通过浏览器演练，真机蜂窝网络与目标环境待验收。 |
+| E-D10 控制中心 | 七页使用真实数据 API 和管理员认证。用户已确认临时公网真机演练通过，固定公网来源与目标环境仍待验收。 |
 | E-D11 应急控制 | 暂停、急停、恢复、撤销及按当前体验版本复位。旧确认无法取消新急停。 |
 | E-D12 自恢复 | 观众可退出失败体验，已知终态可释放，迟到结果无法覆盖下一轮。供应商持续未知时，下一次付费派发仍保留守卫，操作员需取得独立终态证据。 |
 | E-D13 设备可靠性 | 模拟双屏、相机和网络恢复已覆盖。实体 Marker、手机、Camo 和场地 Wi‑Fi 为 PENDING。 |
@@ -67,7 +67,7 @@
 - 历史和漏斗的已选空间取自进入选材阶段后的体验记录。仅浏览轮播后退出的体验仍计入启动，空间字段留空。
 - 使用 Guardian 完成一轮隔离体验后，备份并恢复数据库，再从恢复的记录读取现有报表。核对 Studio、三个有序材料、体验时长、生成状态、估算费用、QR 打开、保存触发和重复操作去重。另一条已保存作品通过现有私有 History 关联。
 - 生成预览继续受原会话和有效期限制。已持久保存的作品可在历史中查看。QR 保存触发表示点击保存或分享，无法确认手机操作系统最终写入了相册。估算与确认费用保持原字段，未知费用保留未知状态。
-- 通过临时公网 TLS，用手机尺寸 WebKit 验证已有 Dashboard 的管理员解锁、七页、历史和费用、私有样本图、设备状态、急停和锁定。未授权读取和跨站急停被拒绝。演练用独立 PGlite 和测试 Owner，生成路由不对公网开放。真机蜂窝网络结果待登记。 [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+- 通过临时公网 TLS，用手机尺寸 WebKit 验证已有 Dashboard 的管理员解锁、七页、历史和费用、私有样本图、设备状态、急停和锁定。未授权读取和跨站急停被拒绝。演练用独立 PGlite 和测试 Owner，生成路由不对公网开放。用户随后确认手机公网演练通过。 [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 - 最新 Node 回归为 409 通过、1 项条件跳过。生产浏览器回归为 46 通过、6 项开发原型测试按生产配置跳过。短时演练完成 12 轮，注入的 QR 失败恢复。生产构建、TypeScript、改动范围 ESLint、隔离数据库备份恢复和管理员限速验证通过。
 
 ### 手机验收
@@ -77,6 +77,26 @@
 3. 在 System Health 核对心跳时间、状态和恢复事件。仅在明确隔离的测试库操作急停，确认运行态和审计记录更新。实地设备心跳和手机相册另行验收。
 
 演练保持 `SPACEEE_EXHIBITION_GENERATION_PAUSED=1`，供应商密钥为空。按变量名核查现有 Vercel 预览，项目仍声明 Qwen 密钥，清单没有 Guardian 和生成暂停开关。临时演练使用本机隔离后端。长期远程监控仍需在独立目标环境验证真实 Supabase 登录、私有存储、实时连接和管理员生命周期。实体 Marker、Camo、场地与 72 小时连续运行均未验收。生产放行仍为 **NO-GO**。
+
+## 2026-11-27 Deployment & Persistence V1
+
+以 `86bc39b` 为基线。用户已确认原临时公网演练通过。原 Quick Tunnel、演练进程和凭证已撤销，旧地址验证已无法到达应用。正式候选使用专用凭证与固定 HTTPS 来源，付费生成继续暂停。
+
+| 工作项 | 候选实现与证据 | 外部依赖 |
+| --- | --- | --- |
+| AP-01 Supabase | 复用 23 项运行时迁移。真实 PostgREST 验证发现全新项目关闭默认授权时，服务端角色读取保存作品会被拒绝。候选改用已验证 Owner 的现有 RLS 读取保存作品，运行与账本仍走原有服务端权限。无需新迁移。 [Supabase 默认授权说明](https://supabase.com/docs/guides/api/securing-your-api#default-privileges) | 专用项目标识、只读核查权限，以及创建测试身份、写入样本和应用已批准缺失迁移的授权。托管 Auth、Storage 和 Realtime 待验收。 |
+| AP-02 固定公网入口 | 已在本机确认 cloudflared 可用。拟用展览主机的环回 Next.js 和 Cloudflare 命名隧道。只读复核已有 Vercel Preview，仍声明 Qwen 密钥，未列 Guardian 与暂停配置。 [Cloudflare 命名隧道](https://developers.cloudflare.com/tunnel/get-started/) | 已批准子域、Cloudflare 隧道和 DNS 配置权限、候选主机及部署授权。 |
+| AP-03 Healthchecks.io | 单独进程每分钟访问受保护的公网健康端点。探测当前安装心跳、数据库、私有样本和未结派发。两次失败触发一个失败信号，失败投递重试，恢复后发成功信号。计划停机走 Check 暂停。 [Healthchecks Pinging API](https://healthchecks.io/docs/http_api/) | 专用免费 Check 的 UUID ping URL、获准收件人和通知演练窗口。托管投递待确认。 |
+| AP-04 验收 | 本机使用隔离数据库、网络故障注入和生成暂停验证。真机公网旧演练与固定域名验收分别记录。 | 固定域名的蜂窝网络、真实通知、实体 Marker、Camo、场地网络及 72 小时运行。 |
+
+| 实际测试 | 结果与范围 |
+| --- | --- |
+| 隔离 PostgreSQL 16 与 PostgREST 16.6 | 通过 23 项迁移及两个真实连接的 Guardian 回归。在关闭隐式授权的本地库，通过生产构建与 HTTPS 验证匿名体验、Studio、三个有序材料、时长、生成终态、估算账本及 QR／Save 去重。重启 Next.js 后记录和管理员会话一致。其他访客读不到该 Owner 的历史作品。Auth 签发和 Storage 请求使用本地夹具。图片字节 SHA-256 一致。 |
+| 权限及故障注入 | 实际停止 PostgREST 后，健康端点报告数据库和恢复读取失败。服务恢复后健康和账本读回。未结派发触发异常，急停写库，过期管理员的读写被拒绝。付费生成入口返回 `EXHIBITION_PAUSED`。 |
+| 告警链路 | 回环 HTTP 验证连续失败触发一次失败信号、私有内容过滤、接收方拒绝时重试、断线和恢复后发成功信号。Healthchecks.io 托管通知与计划内静默待实测。 |
+| 自动化 | 最终候选的 Node 测试 412 项通过、1 项条件跳过。构建、TypeScript、改动范围 ESLint 通过。完整生产浏览器回归为 46 项通过、6 项开发原型测试按配置跳过。保存作品权限修复后，最终候选重跑 Dashboard 与纪念品浏览器测试 11 项，全部通过。 |
+
+人工操作顺序、专用机密和故障演练见[值班手册](EXHIBITION_OPERATIONS_RUNBOOK.md#正式候选-https-与持久化)。放行缺项见 [Release Blocker Register](EXHIBITION_P4_RELEASE_CANDIDATE.md#release-blocker-register)。外部环境、生产数据库和生产部署均未变更。生产放行仍为 **NO-GO**。
 
 ## 下一阶段与回退
 

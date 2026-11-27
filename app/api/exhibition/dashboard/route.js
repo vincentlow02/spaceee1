@@ -11,10 +11,10 @@ export async function GET(request) {
   if (process.env.NODE_ENV!=='development' && process.env.SPACEEE_ADMIN_DASHBOARD_ENABLED!=='1') return reply({},404);
   if (!allowsPrivateExhibitionRead(request)) return reply({error:'Invalid origin.'},403);
   try {
-    const {db,ownerId}=await ownerSession();
+    const {db,ownerDb,ownerId}=await ownerSession();
     if (!process.env.SPACEEE_ADMIN_PASSWORD_HASH) throw new Error('ADMIN_NOT_CONFIGURED');
     const expiresAt=await requireAdminSession(db,ownerId);
-    const dashboard=await readExhibitionDashboard(db,ownerId);
+    const dashboard=await readExhibitionDashboard({db,ownerDb,ownerId});
     return reply({dashboard:{...dashboard,controls:guardianDeploymentEnabled()&&dashboard.coverage.runtime&&dashboard.coverage.events},expiresAt});
   } catch(error) {
     if (error?.message==='SESSION_UNAVAILABLE') return reply({error:'Sign in with the exhibition owner account.',code:'SIGN_IN'},401);

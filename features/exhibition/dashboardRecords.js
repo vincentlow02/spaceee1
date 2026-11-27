@@ -1,3 +1,5 @@
+import {exhibitionDeviceStatus} from './exhibitionHealth.js';
+
 const time=value=>value ? Date.parse(value) : null;
 const dollars=value=>value==null ? null : Number(value)/1_000_000;
 const number=value=>Number.isSafeInteger(value)&&value>=0 ? value : null;
@@ -145,14 +147,15 @@ export function normalizeDashboard({runtime,session,experiences,attempts,version
   }));
 
   const deviceEvidence=new Map((heartbeats??[]).filter(row=>row.session_id===session?.session_id).map(row=>[row.component,row]));
-  function device(id,name,platform,status='unverified',seen=null) {
+  function device(id,name,platform,fallback='unverified',seen=null) {
     const signal=deviceEvidence.get(id);
-    if (!signal) return {id,name,platform,status,seen};
+    if (!signal) return {id,name,platform,status:fallback,seen};
     const at=time(signal.seen_at);
-    const authorizationExpires=id==='controller'?time(runtime?.controller_expires_at):id==='display'?snapshot?.displayExpiresAt:null;
-    const authorizationLost=['controller','display'].includes(id)&&!(authorizationExpires>now);
+    const authorizationExpires=id==='controller'?runtime?.controller_expires_at??null:id==='display'?session?.display_expires_at??null:undefined;
+    const status=exhibitionDeviceStatus(signal,now,authorizationExpires);
+    const authorizationLost=authorizationExpires!==undefined&&!(Date.parse(authorizationExpires)>now);
     return {id,name,seen:at,platform:authorizationLost?'Authorization expired or revoked':'Authenticated device heartbeat',
-      status:authorizationLost?'disconnected':now-at>120_000?'stale':signal.status};
+      status};
   }
   return {real:true,now,history,live,session:snapshot,events:systemEvents,attempts:usage,unresolved,
     mode:runtime?.mode??'unknown',runtime:runtime ? {version:runtime.updated_at,updatedAt:time(runtime.updated_at),startsAt:time(runtime.starts_at),endsAt:time(runtime.ends_at)} : null,

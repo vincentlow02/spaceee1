@@ -4,17 +4,19 @@ import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 const local=file=>pathToFileURL(path.resolve(file)).href;
 let ownerError='SESSION_UNAVAILABLE',adminError=null,reads=0;
+const ownerDb={};
 mock.module(local('lib/supabase/exhibitionSession.js'),{exports:{ownerSession:async()=>{
   if(ownerError)throw new Error(ownerError);
-  return {db:{},ownerId:'verified-owner'};
+  return {db:{},ownerDb,ownerId:'verified-owner'};
 }}});
 mock.module(local('lib/supabase/exhibitionAdmin.js'),{exports:{requireAdminSession:async()=>{
   if(adminError)throw new Error(adminError);
   return '2099-01-01T00:00:00Z';
 }}});
-mock.module(local('lib/supabase/exhibitionDashboard.js'),{exports:{readExhibitionDashboard:async(_db,owner)=>{
+mock.module(local('lib/supabase/exhibitionDashboard.js'),{exports:{readExhibitionDashboard:async(context)=>{
   reads+=1;
-  assert.equal(owner,'verified-owner');
+  assert.equal(context.ownerId,'verified-owner');
+  assert.equal(context.ownerDb,ownerDb);
   return {coverage:{runtime:true,events:false},history:[]};
 }}});
 mock.module(local('lib/supabase/exhibitionGuardian.js'),{exports:{guardianDeploymentEnabled:()=>true}});

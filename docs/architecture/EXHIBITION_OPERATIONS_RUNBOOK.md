@@ -82,3 +82,18 @@ select public.update_guarded_exhibition_budget(
 需要阻止新付费请求时，在获批准的展览环境设置 `SPACEEE_EXHIBITION_GENERATION_PAUSED=1`。环境变量变更需由有权限人员发布并验证，新开关不能停止已经接受的请求。旧的发布链接也要限制付费入口。保留已有状态、配对和 QR 或提供静态展示。恢复生成前核对部署与数据库迁移版本一致，留档预约操作并完成双屏测试。详见 [版本回退方案](./EXHIBITION_HARDENING_IMPLEMENTATION.md#上线与回退)。
 
 每天记录成功数、已确认失败、未知任务、二维码失败、重连次数、现场延迟和设备重启。单机环节记录真实等待时间。横跨设备时用同一录像源或同步时钟，避免直接相减设备时间戳。只保留必要的 Generation ID 和错误分类，日志中避免材料完整载荷、临时原图链接、二维码和权限数据。
+
+## 正式候选 HTTPS 与持久化
+
+1. 记录获批 Supabase 项目标识、候选域名、目标主机、版本及操作人。在 Supabase 只读核对迁移账本、Owner 隔离、Storage 私有策略与 Realtime 策略。用[运行时迁移清单](../../supabase/exhibition-release-manifest.json)逐项比对。先验证可恢复的备份及私有对象。缺失迁移和样本写入各按目标授权执行。相同版本号的历史试验 SQL 按清单排除。 [Supabase 迁移 CLI](https://supabase.com/docs/reference/cli/supabase-db-push)
+2. 在固定展览主机启动 Next.js，让已有 Cloudflare 命名隧道连接到同主机的环回地址，例如 `http://127.0.0.1:3000`。在已批准的 Cloudflare DNS 区域分配独立 HTTPS 子域，保留请求的公开 Host。设置 `SPACEEE_EXHIBITION_PUBLIC_ORIGIN` 为精确的公开 HTTPS 来源。管理员、健康与私有图片接口走私有或无缓存策略。分别验证主机重启后的应用和隧道自启，并记录接电及网络切换方式。 [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/)
+3. 构建时使用该项目的 `NEXT_PUBLIC_SUPABASE_URL` 和公开密钥。运行时使用独立 Owner、服务端角色密钥、scrypt 管理员哈希、设备授权和配对码。只在目标机密配置中放置密钥。保持 `SPACEEE_EXHIBITION_GENERATION_PAUSED=1`、清空 Qwen 密钥，核对 Guardian、Dashboard、设备心跳与 QR 事件开关。候选构建不继承旧 Vercel Preview 配置。
+4. 用专用测试身份完成一轮样本体验，记录同一体验及 Generation ID。重启应用后从手机读取相同记录、账本、QR／保存事件及已有私有样本图。用未登录和其他访客身份核对拒绝结果。用真实蜂窝网络验证管理员锁定、到期、断线重连和急停，再记录目标链接与证据。
+
+## Healthchecks.io 值班流程
+
+- 在获批项目创建一个专用简单周期 Check，建议周期 60 秒、宽限 180 秒。只关联已批准的免费通知渠道，优先用邮件。启用手动恢复选项，以便维护时暂停继续保持有效。只将该 Check 的 UUID ping URL 放入 watcher 的 `SPACEEE_HEALTHCHECKS_PING_URL`，无需管理 API 密钥。 [Healthchecks 配置](https://healthchecks.io/docs/configuring_checks/) · [暂停与恢复](https://healthchecks.io/docs/api/#pause-monitoring-of-a-check)
+- 用 CSPRNG 生成独立 32 字节 Base64URL 的 `SPACEEE_EXHIBITION_HEALTH_TOKEN`，设在应用和 watcher 两处。应用设置 `SPACEEE_EXHIBITION_HEALTH_IMAGE_PATH` 为专用测试 Owner 已保存的私有样本路径 `<owner>/<space>/<version>`，由值班人员保留此样本。启用 `SPACEEE_EXHIBITION_HEALTH_TRACKING=1` 并打开已授权的控制、展示和扫描页面。核对 `/api/exhibition/health` 未认证时拒绝读取。
+- 用现有进程管理器单独运行一个 watcher。它每分钟访问公开 HTTPS，核对数据库、当前会话设备心跳、私有样本是否存在、恢复状态和运行窗口。可从应用目录执行 `node --env-file=<受限环境文件> scripts/monitor-exhibition.mjs`。连续两次失败发送一次告警信号，发送失败下一周期重试，复原时恢复成功心跳。整台主机或外网离线时，由 Healthchecks 检测心跳中断。Storage 心跳验证存取入口和私有桶标记，完整 RLS 和图片原字节仍按验收步骤核对。监控不会调用生成供应商。 [Healthchecks Pinging API](https://healthchecks.io/docs/http_api/)
+- 计划维护前停 watcher 并停用其自启，再于 Healthchecks 暂停该 Check，确认状态为 Paused。恢复时先以管理员核对服务与设备，再手动恢复 Check 并启动 watcher，核对成功心跳。急停由 Guardian 独立处理，非计划急停应保留告警。
+- 告警演练限在获批候选环境。依次注入数据库或 Storage 故障、应用停机和 watcher 断网／中断。记录首次失败、通知到达、重复失败期间收到的条数、修复后恢复通知及恢复耗时。对计划停机单独确认无通知。记录收件证据与 Dashboard 时间，省略密钥、访客数据和图片链接。
