@@ -51,6 +51,32 @@ test('ledger wins over traces; session end and unknown cost remain independent',
   assert.equal(result.attempts[0].reserved,0.025);
 });
 
+test('idle experiences enter history at the lease deadline, independent of when expiry is written',()=>{
+  const expiresAt=Date.parse(stamp)+15*60*1000;
+  const active={experience_id:'idle',status:'active',stage:'materials',space_type:'studio',
+    material_ids:['jute','cork','wool-felt-01'],started_at:stamp,expires_at:new Date(expiresAt).toISOString()};
+  const before=normalizeDashboard({...scenario,now:expiresAt-1,experiences:[active]});
+  assert.equal(before.live.id,'idle');
+  assert.equal(before.history.length,0);
+
+  const lateWrite={...active,status:'expired',ended_at:new Date(expiresAt+3600000).toISOString()};
+  for (const row of [active,lateWrite]) {
+    const dashboard=normalizeDashboard({...scenario,now:expiresAt,experiences:[row]});
+    assert.equal(dashboard.live,null);
+    assert.equal(dashboard.history[0].status,'expired');
+    assert.equal(dashboard.history[0].endedAt,expiresAt);
+    assert.deepEqual(dashboard.history[0].materials,['jute','cork','wool-felt-01']);
+  }
+});
+
+test('a room highlighted during browsing does not count as a confirmed space',()=>{
+  const ended={experience_id:'browsing',status:'exited',stage:'selection',space_type:'studio',
+    material_ids:[],started_at:stamp,ended_at:stamp};
+  const dashboard=normalizeDashboard({...scenario,experiences:[ended,{...ended,experience_id:'entered',stage:'materials'}]});
+  assert.equal(dashboard.history[0].spaceId,null);
+  assert.equal(dashboard.history[1].spaceId,'studio');
+});
+
 test('JST reporting day differs from UTC budget day at 15:00 UTC',()=>{
   const after=Date.parse(stamp),before=after-1;
   assert.equal(dayKey(after),'2026-11-24');

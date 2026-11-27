@@ -88,9 +88,15 @@ export function normalizeDashboard({runtime,session,experiences,attempts,version
     const interaction=byExperience.get(row.experience_id)??[];
     const tracked=interaction.some(event=>event.event_type==='experience_started');
     const saw=type=>interaction.some(event=>event.event_type===type) || (tracked ? false : null);
+    const expiresAt=time(row.expires_at);
+    const expired=row.status==='expired'||(row.status==='active'&&expiresAt!=null&&expiresAt<=now);
+    const status=expired?'expired':row.status;
+    // The Controller may persist idle expiry later than the actual lease deadline.
+    const endedAt=expired?(expiresAt??time(row.ended_at)):time(row.ended_at);
     return {...linked,version:undefined,job:undefined,id:row.experience_id,sessionId:row.session_id,source:'experience',
-      status:row.status,stage:row.stage,spaceId:row.space_type,materials:ids(row.material_ids),
-      startedAt:time(row.started_at),endedAt:time(row.ended_at),expiresAt:time(row.expires_at),
+      // While browsing, space_type is the focused carousel card.
+      status,stage:row.stage,spaceId:row.stage==='selection'?null:row.space_type,materials:ids(row.material_ids),
+      startedAt:time(row.started_at),endedAt,expiresAt,
       tracked,qr:saw('souvenir_opened'),saved:saw('souvenir_save_triggered'),
       timeline:timeline(row.generation_id,interaction)};
   });
@@ -104,7 +110,7 @@ export function normalizeDashboard({runtime,session,experiences,attempts,version
       spaceId:safeLabel(snapshot?.spaceType),materials:ids(materials.map(entry=>entry?.materialId)),
       qr:null,saved:null,timeline:timeline(generationId)};
   }
-  const history=visits.filter(visit=>visit.status!=='active'||visit.expiresAt<=now);
+  const history=visits.filter(visit=>visit.status!=='active');
   for (const job of jobs) if (!usedJobs.has(job.generation_id)) history.push(historicalEntry(job.generation_id));
   for (const version of versions) if (!usedVersions.has(version.id)) history.push(historicalEntry(version.id,version));
   const live=visits.find(visit=>visit.status==='active'&&visit.expiresAt>now)??null;

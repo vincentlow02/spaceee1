@@ -4,6 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {displayBroadcastTopic} from '../features/exhibition/displayBroadcast.js';
+import {normalizeDashboard} from '../features/exhibition/dashboardRecords.js';
 
 assert.ok(process.env.SPACEEE_PGLITE_ENTRY,'Provide the local PGlite module path');
 const {PGlite}=await import(pathToFileURL(process.env.SPACEEE_PGLITE_ENTRY).href);
@@ -212,6 +213,21 @@ try {
   await db.exec('set role service_role');
   assert.equal(await setMode('running'),true);
   assert.equal(await reserve(contender),'reserved');
+  const completedAttempt=randomUUID();
+  assert.equal((await admit(contender,completedAttempt)).status,'admitted');
+  assert.equal(await complete(contender,completedAttempt,'completed'),true);
+  await invoke('publish_guarded_exhibition_preview',session,owner,contender.generationId,
+    'https://fixture.invalid/result','studio',selected,contender.experienceId);
+  const result=await invoke('apply_controlled_exhibition_state',owner,controller,session,contender.revision,
+    contender.experienceId,{...selectedState,stage:'result',generationStatus:'preview_ready',generationId:contender.generationId},false);
+  assert.equal(result.status,'ok');
+  for (const event of ['souvenir_opened','souvenir_save_triggered','souvenir_save_triggered']) {
+    await invoke('record_exhibition_souvenir_event',owner,session,contender.generationId,event);
+  }
+  const closed=await invoke('apply_controlled_exhibition_state',owner,controller,session,result.revision,
+    contender.experienceId,selection,true);
+  assert.equal(closed.status,'ok');
+  assert.equal(closed.experienceId,null);
   console.log('P2 recovery passed: stale reset, audit rollback, closed-job reconciliation, fencing of unresolved dispatch, operator-only review and preserved budget exposure.');
 
   await db.exec('reset role');
@@ -222,6 +238,23 @@ try {
     assert.equal(Number(amount.rows[0].reserved_cost_micros),100);
     assert.equal((await restored.query("select id from public.exhibition_dashboard_events where event_type='provider_terminal_reviewed'")).rows.length,1);
     assert.equal((await restored.query('select id from public.space_generations where id=$1',[savedVersion])).rows.length,1);
+    const [experiences,attempts,versions,jobs,events]=await Promise.all([
+      'exhibition_experiences','exhibition_api_attempts','space_generations','generation_jobs','exhibition_dashboard_events',
+    ].map(async table=>(await restored.query('select * from public.'+table)).rows));
+    const dashboard=normalizeDashboard({experiences,attempts,versions,jobs,events,traces:[],now:Date.now()});
+    const visit=dashboard.history.find(row=>row.id===contender.experienceId);
+    assert.equal(visit.status,'completed');
+    assert.equal(visit.spaceId,'studio');
+    assert.deepEqual(visit.materials,selected);
+    assert.ok(visit.endedAt>=visit.startedAt);
+    assert.equal(visit.generationStatus,'image_generated');
+    assert.equal(visit.attempt.estimated,0.0001);
+    assert.equal(visit.attempt.confirmed,null);
+    assert.equal(visit.qr,true);
+    assert.equal(visit.saved,true);
+    assert.equal(visit.timeline.filter(event=>event.type==='souvenir_save_triggered').length,1);
+    assert.equal(visit.sourceImageUrl,null);
+    assert.ok(dashboard.history.some(row=>row.sourceImageUrl==='/api/spaces/image?version='+savedVersion));
   } finally {await restored.close();}
-  console.log('Clean runtime migration chain, private Storage/history RLS and fixture database backup/restore passed.');
+  console.log('Restored dashboard history passed: space, ordered materials, duration, preview outcome, cost, QR, save action and separate private artwork.');
 } finally {await db.close();}
