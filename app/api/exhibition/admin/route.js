@@ -4,6 +4,7 @@ import {allowsPrivateExhibitionRead,isSameOrigin} from '@/features/exhibition/se
 import {readJsonRequest} from '@/features/exploration/readJsonRequest';
 import {isGenerationId} from '@/features/exploration/generationTrace';
 import {guardianDeploymentEnabled,manageExhibitionDevice} from '@/lib/supabase/exhibitionGuardian';
+import {cloudDashboardEnabled} from '@/features/exhibition/cloudDashboard';
 export const runtime='nodejs';
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 const failure=error=>['OWNER_REQUIRED','ADMIN_REQUIRED','SESSION_UNAVAILABLE'].includes(error?.message) ? reply({error:'Authentication required.'},401) : reply({error:'Admin access unavailable.'},503);
@@ -29,7 +30,7 @@ export async function DELETE(request) {
 }
 
 export async function PATCH(request) {
-  if (!guardianDeploymentEnabled()) return reply({error:'Not available.'},404);
+  if (cloudDashboardEnabled()||!guardianDeploymentEnabled()) return reply({error:'Not available.'},404);
   if (!isSameOrigin(request)) return reply({error:'Invalid origin.'},403);
   try {
     const {db,ownerId}=await ownerSession();

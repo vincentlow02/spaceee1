@@ -103,3 +103,22 @@ test('resuming requires the specific persisted runtime revision',async t=>{
   assert.equal((await PATCH(change(version))).status,200);
   assert.deepEqual(operations.at(-1),{name:'resume_guarded_exhibition_runtime',args:{p_owner:'owner',p_expected_updated_at:version}});
 });
+
+test('cloud dashboard denies runtime mutations even with a valid administrator',async t=>{
+  const flags=['SPACEEE_EXHIBITION_CLOUD_DASHBOARD','SPACEEE_EXHIBITION_GUARDIAN'];
+  const previous=flags.map(key=>process.env[key]);
+  t.after(()=>flags.forEach((key,index)=>{
+    if (previous[index]===undefined) delete process.env[key];
+    else process.env[key]=previous[index];
+  }));
+  flags.forEach(key=>{process.env[key]='1';});
+  admin=true;
+  const before=operations.length;
+  for (const action of ['stopped','running','reset_experience','authorize_controller']) {
+    const response=await PATCH(new Request('https://monitor.example/api/exhibition/admin',{
+      method:'PATCH',headers:{origin:'https://monitor.example','content-type':'application/json'},body:JSON.stringify({action}),
+    }));
+    assert.equal(response.status,404);
+  }
+  assert.equal(operations.length,before);
+});

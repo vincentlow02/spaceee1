@@ -55,7 +55,8 @@ function latestOf(rows) {
   return rows?.slice().sort((a,b)=>b.startedAt-a.startedAt)[0]??null;
 }
 
-export function normalizeDashboard({runtime,session,experiences,attempts,versions,jobs,traces,events,heartbeats,now}) {
+export function normalizeDashboard({runtime,session,experiences,attempts,versions,jobs,traces,events,heartbeats,now,
+  savedImageRoute='/api/spaces/image'}) {
   const ledger=(attempts??[]).map(attemptRecord);
   const usage=[...ledger,...observedAttempts(traces,ledger)];
   const byGeneration=Map.groupBy(usage,attempt=>attempt.generationId);
@@ -71,7 +72,7 @@ export function normalizeDashboard({runtime,session,experiences,attempts,version
     if (job) usedJobs.add(job.generation_id);
     if (version) usedVersions.add(version.id);
     return {version,attempt:latestOf(byGeneration.get(generationId)),job,
-      sourceImageUrl:version ? '/api/spaces/image?version='+encodeURIComponent(version.id) : null,
+      sourceImageUrl:version ? savedImageRoute+'?version='+encodeURIComponent(version.id) : null,
       generationStatus:job?.status??null,error:job?.error_code??null,generationId};
   }
 

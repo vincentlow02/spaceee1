@@ -12,11 +12,21 @@ const fail=status=>new Response(null,{status,headers:{'Cache-Control':'private, 
 export async function GET(request) {
   if (process.env.NODE_ENV!=='development'&&process.env.SPACEEE_ADMIN_DASHBOARD_ENABLED!=='1') return fail(404);
   if (!allowsPrivateExhibitionRead(request)) return fail(403);
-  const generationId=new URL(request.url).searchParams.get('generation');
-  if (!isGenerationId(generationId)) return fail(400);
+  const params=new URL(request.url).searchParams;
+  const generationId=params.get('generation');
+  const versionId=params.get('version');
+  if (params.size!==1||!isGenerationId(generationId??versionId)) return fail(400);
   try {
-    const {db,ownerId}=await ownerSession();
+    const {db,ownerDb,ownerId}=await ownerSession();
     await requireAdminSession(db,ownerId);
+    if (versionId) {
+      const {data:version,error}=await ownerDb.from('space_generations').select('space_id,storage_path').eq('id',versionId).maybeSingle();
+      if (error) return fail(503);
+      if (!version||version.storage_path!==ownerId+'/'+version.space_id+'/'+versionId) return fail(404);
+      const {data:image,error:storageError}=await ownerDb.storage.from('space-images').download(version.storage_path);
+      if (storageError||!image) return fail(404);
+      return new Response(image,{headers:{'Cache-Control':'private, no-store','Content-Type':image.type,'X-Content-Type-Options':'nosniff'}});
+    }
     const session=await findOwnerExhibitionSession(db,ownerId);
     if (session?.state?.stage!=='result'||session.state.generationId!==generationId||
       !await guardedCurrentGeneration(db,session,generationId)) return fail(410);
