@@ -129,7 +129,9 @@ Vercel Hobby 专用项目已从提交 `6001e15` 部署一个独立 Preview。使
 
 使用真实托管数据库在单一回滚事务中模拟 Guardian 配置，验证初始 stopped、每日 USD 30、总额 USD 50、单次预留 USD 0.99，以及预算变更仅产生一条带引用的审计事件。测试事务已回滚，实际 `exhibition_runtime` 仍无记录。Dashboard、管理员权限与历史记录相关 Node 测试 16 项通过。尚未切换 Windows Runtime、进行完整体验写入、实测 Healthchecks 通知或验证云端急停。
 
-正式展期未确定。Guardian 的正式运行时间尚未设置，真实付费生成保持暂停。Production Release 保持 **NO-GO**。
+用户希望持续运行，不按三天临时窗口限制。已于 2026-11-29 将 Guardian 初始化为 running，开始时间 2026-11-29 09:00:19 UTC，结束时间 9999-12-31 UTC。每日上限 USD 30、总额 USD 50、每次预留 USD 0.99。时间上限是满足现有数据库与应用契约的长期配置，已保留预算上限。旧入口的直接状态、生成及预览写入受到 Guardian 限制，旧展示设备需要重新配对。此操作不代表 Windows Runtime 已启动或实际设备验收通过。
+
+真实付费生成保持暂停。Production Release 保持 **NO-GO**。
 
 ## 下一阶段与回退
 
