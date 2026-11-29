@@ -2,15 +2,15 @@
 
 ## Demo links
 
-- **iPad controller:** [Open Spaceee on iPad](https://spaceee-remote-preview-20261120-huvk55131-vincentlows-projects.vercel.app/control)
-- **Windows display and Camo:** [Open Spaceee on Windows](https://spaceee-remote-preview-20261120-huvk55131-vincentlows-projects.vercel.app/display?scanner=camo&staff=1)
+- **iPad controller:** [Open Spaceee on iPad](https://spaceee-remote-preview-20261120-bdmhrchnl-vincentlows-projects.vercel.app/control)
+- **Windows display and Camo:** [Open Spaceee on Windows](https://spaceee-remote-preview-20261120-bdmhrchnl-vincentlows-projects.vercel.app/display?scanner=camo&staff=1)
 - **Admin Dashboard:** [Open the dashboard](https://spaceee-remote-preview-20261120-izoes7adh-vincentlows-projects.vercel.app/admin-dashboard)
 
 On the iPad, sign in with the exhibition Owner account and open the connection settings. On Windows, open the display link, allow camera access, and pair it with the iPad using the displayed code or QR. Both devices must use the controller and display links above from the same Demo deployment.
 
 The Demo controller has its own administrator password, stored on the exhibition PC at `C:\Users\user\Spaceee-private-backups\demo-admin-password.txt`. Keep it private. The separate cloud Dashboard uses its previously configured administrator password.
 
-The links open the candidate preview. Real AI image generation is currently paused, and physical ArUco/Camo testing and remote emergency control still require verification. This is not a production release.
+The links open the candidate preview. Real AI image generation is enabled for the configured exhibition Owner account, subject to Guardian authorization and budget limits. Physical ArUco/Camo testing and remote emergency control still require verification. This is not a production release.
 
 ## Development
 
