@@ -97,7 +97,7 @@ Camo 浏览器测试使用模拟相机帧，验证三槽识别能传输且手动
 
 | 阻塞项 | 已有证据 | 放行所需 |
 | --- | --- | --- |
-| AP-01 目标 Supabase | 用户批准复用现有 Spaceee。只读核实非匿名 Owner、私有图片桶及旧历史；新版体验、API 账本和心跳表缺失。 | 批准共享库维护与切换步骤，再验收托管 Auth、Private Storage、Realtime、Windows 同步与重启持久化。 |
+| AP-01 目标 Supabase | 用户指定 Demo 无需数据库备份，九项增量迁移已原子提交。旧空间和保存版本数量保持一致，新表 RLS 与访问权限通过。Guarded 预算更新和审计在回滚事务中通过。 | 配置实际 Guardian 窗口，验收托管 Auth、Private Storage、Realtime、Windows 同步与重启持久化。 |
 | AP-02 固定公网来源 | 已发布连接现有 Spaceee Supabase 的 Vercel Hobby Preview。未认证数据与图片访问被拒绝，运行态写入口关闭。 | 以现有 Owner 登录并解锁，复验实际手机、会话到期及 Windows 离线历史。云端急停须另有 Windows 执行与失联证据。 |
 | AP-03 告警投递 | Healthchecks 专用 Check 已创建，周期 1 分钟、宽限 3 分钟、仅 POST、持续暂停。 | 确认通知邮箱并连接 watcher，保存真实故障、漏心跳、恢复和维护静默证据。 |
 | AP-04 现场放行 | 建库、权限、故障和应用回归有隔离证据。 | 实体 Marker、Camo、实际付费链路、场地网络与 72 小时连续运行仍待验收。付费生成继续暂停。 |

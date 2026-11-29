@@ -26,8 +26,9 @@ end $$;
 create function public.update_guarded_exhibition_budget(
   p_owner uuid,p_expected_updated_at timestamptz,p_daily bigint,p_total bigint,p_approval_reference text
 ) returns text language plpgsql security invoker set search_path=''
-set spaceee.budget_operator_update='on' as $$
+as $$
 declare settings public.exhibition_runtime%rowtype;
+declare previous_budget_flag text := current_setting('spaceee.budget_operator_update',true);
 begin
   if p_owner is null or p_expected_updated_at is null
     or p_daily is null or p_daily not between 0 and 9007199254740991
@@ -44,6 +45,7 @@ begin
     or settings.daily_limit_micros is null or settings.exhibition_limit_micros is null then return 'unconfigured'; end if;
   if (settings.daily_limit_micros,settings.exhibition_limit_micros)=(p_daily,p_total) then return 'unchanged'; end if;
 
+  perform pg_catalog.set_config('spaceee.budget_operator_update','on',true);
   update public.exhibition_runtime set daily_limit_micros=p_daily,exhibition_limit_micros=p_total,
     updated_at=clock_timestamp() where id;
   insert into public.exhibition_dashboard_events(owner_id,category,event_type,payload)
@@ -51,6 +53,7 @@ begin
       'dailyLimitMicros',p_daily,'exhibitionLimitMicros',p_total,
       'previousDailyLimitMicros',settings.daily_limit_micros,'previousExhibitionLimitMicros',settings.exhibition_limit_micros,
       'reference',p_approval_reference,'operator',current_user));
+  perform pg_catalog.set_config('spaceee.budget_operator_update',coalesce(previous_budget_flag,''),true);
   return 'updated';
 end $$;
 

@@ -119,6 +119,18 @@ Vercel Hobby 专用项目已从提交 `6001e15` 部署一个独立 Preview。使
 
 生产仍为 **NO-GO**。未推送或合并 Git，未创建生产部署，无新增支出。
 
+## 2026-11-29 共享 Supabase 增量迁移
+
+用户确认当前为 Demo 并明确要求直接迁移，不进行数据库备份。项目现有私有 Storage 在此前操作中备份了 35 个对象，逐一通过本地 SHA-256 读回校验；没有执行数据库备份或恢复演练。
+
+通过 Supabase 下载的根证书验证 TLS 后连接现有项目。九份 `202611250001` 至 `202611250009` SQL 在同一数据库事务中提交。原数据库没有 Supabase CLI 迁移账本，此次直接执行不代表 CLI 历史已经同步，禁止盲目重复执行。提交前和提交后均为 36 个空间、35 个已保存版本。五张新表均启用 RLS，anon 与 authenticated 无体验表 SELECT，service_role 有 SELECT。
+
+第一次事务试运行在第九份迁移遇到 `42501`，因 Supabase 的 postgres 角色无法在函数声明中设置未知自定义参数。事务已回滚。修订第九份迁移，在实际预算更新时使用事务局部 `set_config` 并恢复原值。九份 SQL 再次整体试运行成功并回滚，随后整体提交。第九份实际执行文件的 SHA-256 为 `f66a8d0393722be809b6c0d850158a3ede7d6ce54fef290621aaa2d4e1cfbf98`。
+
+使用真实托管数据库在单一回滚事务中模拟 Guardian 配置，验证初始 stopped、每日 USD 30、总额 USD 50、单次预留 USD 0.99，以及预算变更仅产生一条带引用的审计事件。测试事务已回滚，实际 `exhibition_runtime` 仍无记录。Dashboard、管理员权限与历史记录相关 Node 测试 16 项通过。尚未切换 Windows Runtime、进行完整体验写入、实测 Healthchecks 通知或验证云端急停。
+
+正式展期未确定。Guardian 的正式运行时间尚未设置，真实付费生成保持暂停。Production Release 保持 **NO-GO**。
+
 ## 下一阶段与回退
 
 1. 在候选 Preview 验证现有 Owner 登录、管理员解锁及历史作品读取。排定共享库切换窗口，核对 [迁移清单](../../supabase/exhibition-release-manifest.json)，用标记测试数据复验托管网关、私有 Realtime、Storage 和 Windows 同步。保持生成暂停。
