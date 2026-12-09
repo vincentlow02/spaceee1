@@ -30,7 +30,27 @@ const expectedCameraErrors=new Set([
   'SecurityError',
 ]);
 
-export default function Camera({ onVideoReady, onError, onStatusChange, videoClassName = '' }) {
+const isCamo = label => /\bcamo\b/i.test(label || '');
+
+async function openCamera(devices, camoOnly, deviceId, videoSettings) {
+  if (deviceId) return devices.getUserMedia({video:{...videoSettings,deviceId:{exact:deviceId}},audio:false});
+  if (!camoOnly) return devices.getUserMedia({video:{facingMode:'environment',...videoSettings},audio:false});
+
+  const cameras=(await devices.enumerateDevices()).filter(device=>device.kind==='videoinput');
+  const camo=cameras.find(device=>isCamo(device.label));
+  // Browsers hide device labels until permission is granted. Select Camo as the
+  // browser's default before granting permission on the scanner page.
+  if (!camo && cameras.some(device=>device.label)) throw new DOMException('Camo Camera is unavailable.', 'NotFoundError');
+  const stream=await devices.getUserMedia({
+    video:camo ? {...videoSettings,deviceId:{exact:camo.deviceId}} : (videoSettings || true),
+    audio:false,
+  });
+  if (camo || isCamo(stream.getVideoTracks()[0]?.label)) return stream;
+  stream.getTracks().forEach(track=>track.stop());
+  throw new DOMException('Select Camo Camera in browser settings.', 'NotFoundError');
+}
+
+export default function Camera({ onVideoReady, onError, onStatusChange, videoClassName = '', camoOnly = false, deviceId, videoSettings }) {
   const t = useTranslations('camera');
   const videoRef = useRef(null);
   const streamRef = useRef(null);
@@ -50,16 +70,30 @@ export default function Camera({ onVideoReady, onError, onStatusChange, videoCla
 
   useEffect(() => {
     let cancelled = false;
+    const lifecycle=new AbortController();
+    const video=videoRef.current;
+    const releaseStream=()=>{
+      if (!streamRef.current) return;
+      streamRef.current.getVideoTracks()[0]?.removeEventListener('ended',onCameraEnded);
+      streamRef.current.getTracks().forEach(track=>track.stop());
+      streamRef.current=null;
+      video.srcObject=null;
+    };
+    const onCameraEnded=()=>{
+      if (cancelled) return;
+      const message=translationsRef.current('unavailable');
+      setStatus('error');
+      setErrorMessage(message);
+      onStatusChangeRef.current?.('error');
+      onErrorRef.current?.(message);
+    };
 
     async function initCamera() {
       setStatus('requesting');
       onStatusChangeRef.current?.('requesting');
 
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
-          audio: false,
-        });
+        const stream = await openCamera(navigator.mediaDevices,camoOnly,deviceId,videoSettings);
 
         if (cancelled) {
           // Component unmounted while permission was being requested
@@ -68,13 +102,21 @@ export default function Camera({ onVideoReady, onError, onStatusChange, videoCla
         }
 
         streamRef.current = stream;
-        const video = videoRef.current;
-        video.srcObject = stream;
-
+        if (videoSettings || camoOnly) stream.getVideoTracks()[0]?.addEventListener('ended',onCameraEnded,{once:true});
         // Wait for video metadata to load before signalling readiness
         await new Promise((resolve, reject) => {
-          video.onloadedmetadata = resolve;
-          video.onerror = reject;
+          const listeners=new AbortController();
+          const timer=setTimeout(()=>finish(new Error('Camera did not deliver video metadata.')),5000);
+          const finish=error=>{
+            clearTimeout(timer);
+            listeners.abort();
+            if (error) reject(error);
+            else resolve();
+          };
+          lifecycle.signal.addEventListener('abort',()=>finish(lifecycle.signal.reason),{signal:listeners.signal});
+          video.addEventListener('loadedmetadata',()=>finish(),{signal:listeners.signal});
+          video.addEventListener('error',()=>finish(new Error('Camera playback failed.')),{signal:listeners.signal});
+          video.srcObject=stream;
         });
 
         await video.play();
@@ -87,6 +129,7 @@ export default function Camera({ onVideoReady, onError, onStatusChange, videoCla
         }
       } catch (err) {
         if (cancelled) return;
+        releaseStream();
         if (!expectedCameraErrors.has(err?.name)) {
           captureAppFailure(err,{area:'camera',operation:'camera_start'});
         }
@@ -107,13 +150,10 @@ export default function Camera({ onVideoReady, onError, onStatusChange, videoCla
 
     return () => {
       cancelled = true;
-      // Stop all tracks to release the camera hardware
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((t) => t.stop());
-        streamRef.current = null;
-      }
+      lifecycle.abort();
+      releaseStream();
     };
-  }, []);
+  }, [camoOnly,deviceId,videoSettings]);
 
   return (
     <div className="camera-wrapper">

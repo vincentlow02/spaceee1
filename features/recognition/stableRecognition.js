@@ -15,7 +15,8 @@ export function stabilizeRecognitionState(previousState, candidates, confirmatio
       return {
         ...candidate,
         materialId: null,
-        status: RECOGNITION_STATUSES.UNKNOWN,
+        status: candidate.status === RECOGNITION_STATUSES.EMPTY
+          ? RECOGNITION_STATUSES.EMPTY : RECOGNITION_STATUSES.UNKNOWN,
         recognitionStatus: 'uncertain',
         pendingMaterialId: null,
         pendingCount: 0,

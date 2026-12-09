@@ -50,7 +50,7 @@ async function readStoredImage(bucket,path) {
 /** No provider call occurs here. Reentry with the same generation ID only checks or retries Storage/History. */
 export async function persistGeneratedImage({
   supabase,ownerId,generationId,payload,snapshot,baseImageMetadata=null,context,userRequest='',trace=null,
-  downloadImage=downloadGeneratedImage,
+  downloadImage=downloadGeneratedImage,auditLatency=false,
 }) {
   const preparedContext=prepareImagePersistenceContext(context);
   if (!supabase?.from || !supabase?.storage || !isGenerationId(generationId) ||
@@ -60,6 +60,17 @@ export async function persistGeneratedImage({
   const {spaceId,version,title,initialRequest}=preparedContext;
   const path=`${ownerId}/${spaceId}/${generationId}`;
   const bucket=supabase.storage.from(bucketName);
+  function timed(stage,event,run) {
+    if (!auditLatency || !trace) return run();
+    const span=trace.span(stage,`latency.${event}`);
+    return Promise.resolve().then(run).then(result=>{
+      span.complete();
+      return result;
+    },error=>{
+      span.fail(code(error));
+      throw error;
+    });
+  }
   const record={
     id:generationId,spaceId,version,snapshot,initialRequest,userRequest,
   };
@@ -82,7 +93,7 @@ export async function persistGeneratedImage({
   if (space && space.owner_id!==ownerId) {
     throw Object.assign(new Error('Space owner mismatch.'),{code:'IMAGE_OWNER_MISMATCH'});
   }
-  const alreadyStored=await readStoredImage(bucket,path);
+  const alreadyStored=await timed('image_download','storage_precheck',()=>readStoredImage(bucket,path));
   if (alreadyStored && !existing && typeof payload.imageUrl==='string' && payload.imageUrl.trim()) {
     try {
       const currentResult=await downloadImage(payload.imageUrl);
@@ -108,7 +119,7 @@ export async function persistGeneratedImage({
       if (typeof payload.imageUrl!=='string' || !payload.imageUrl.trim()) {
         throw persistenceError('IMAGE_RESULT_UNAVAILABLE','Generated image is unavailable for persistence.');
       }
-      return downloadImage(payload.imageUrl);
+      return timed('image_download','provider_image_download',()=>downloadImage(payload.imageUrl));
     })();
     const {bytes,type}=storedImage;
     if (!space) {
@@ -124,11 +135,16 @@ export async function persistGeneratedImage({
     }
     let uploadError=null;
     if (!alreadyStored) {
+      console.info('spaceee.timing',JSON.stringify({generationId,event:'upload_start',at:Date.now()}));
+      const uploadSpan=auditLatency ? trace?.span('storage_upload','latency.storage_upload') : null;
       const upload=await bucket.upload(path,bytes,{contentType:type,cacheControl:'0',upsert:false});
+      if (upload.error) uploadSpan?.fail(code(upload.error));
+      else uploadSpan?.complete({metadata:{image_bytes:bytes.byteLength}});
+      console.info('spaceee.timing',JSON.stringify({generationId,event:'upload_end',at:Date.now()}));
       uploadError=upload.error;
     }
     // Verify the private object before committing a visible History row.
-    const verified=await readStoredImage(bucket,path);
+    const verified=await timed('image_download','storage_readback',()=>readStoredImage(bucket,path));
     if (!verified || verified.type!==type || digest(verified.bytes)!==digest(bytes)) {
       if (uploadError) throw uploadError;
       throw persistenceError('STORAGE_VERIFY_FAILED','Storage verification failed.');
@@ -149,6 +165,7 @@ export async function persistGeneratedImage({
     const updated=await supabase.from('spaces').update({updated_at:new Date().toISOString()})
       .eq('id',spaceId).eq('owner_id',ownerId);
     if (updated.error) throw updated.error;
+    console.info('spaceee.timing',JSON.stringify({generationId,event:'history_saved',at:Date.now()}));
     span?.complete({metadata:{image_bytes:bytes.byteLength,cloud_saved:true}});
     trace?.record('persistence','persistence.saved','completed',{metadata:{cloud_saved:true}});
     return {saved:true,imageUrl:stableUrl(generationId),historyVersionId:generationId,reused:false};

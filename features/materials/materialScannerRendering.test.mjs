@@ -61,7 +61,7 @@ test('manual Jute in slot 02 renders its real photo and Manual label inside the 
   const view = renderSlots(overrides);
   const second = roi(view.scanner,2);
   assert.match(second,/data-material-source="library".*data-status="manual"/);
-  assert.match(second,/src="\/materials\/jute.jpg"/);
+  assert.match(second,/src="\/materials\/generation-reference-library\/jute-user-texture\.png"/);
   assert.match(second,/>Jute<.*>Manual</);
   assert.doesNotMatch(second,/lucide-check/);
   assert.match(second,/left:8%;top:60%;width:30%;height:30%/);
@@ -88,7 +88,7 @@ test('mixed slots independently display manual texture or live video, including 
   for (const error of ['', 'Camera recognition unavailable']) {
     const view = renderSlots(overrides,live,true,error);
     assert.match(view.scanner,/<video/);
-    assert.match(roi(view.scanner,2),/src="\/materials\/jute.jpg"/);
+    assert.match(roi(view.scanner,2),/src="\/materials\/generation-reference-library\/jute-user-texture\.png"/);
     assert.doesNotMatch(roi(view.scanner,2),/lucide-check/);
     assert.doesNotMatch(roi(view.scanner,1)+roi(view.scanner,3),/<img/);
     assert.equal(view.materials[1].source,'library');
@@ -101,7 +101,7 @@ test('new predictions cannot overwrite a manual slot; replacing and deleting upd
   for (const id of ['cork','natural-rubber-01','bamboo-slat-01']) {
     const view = renderSlots(overrides,frame(['wool-felt-01',id,'oak-knotty-e190']),true);
     assert.equal(view.materials[1].material.id,'jute');
-    assert.match(roi(view.scanner,2),/\/materials\/jute.jpg/);
+    assert.match(roi(view.scanner,2),/\/materials\/generation-reference-library\/jute-user-texture\.png/);
     assert.match(view.chips,/Position 2: Jute/);
   }
   overrides = selectLibraryMaterial(overrides,2,'cork');

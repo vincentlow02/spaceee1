@@ -12,7 +12,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import MaterialCard from './MaterialCard';
 import styles from './MaterialLibrary.module.css';
 
-export default function MaterialLibrary({onClose, onSelectMaterial, targetPosition, selectedMaterialIds = [], open = true, gallery = false}) {
+export default function MaterialLibrary({onClose, onSelectMaterial, onRemoveMaterial, targetPosition, selectedMaterialIds = [], removableMaterialIds = [], open = true, gallery = false, controller = false}) {
   const t = useTranslations('library');
   const conceptCategories = [
     {value:'Natural',label:t('natural')},
@@ -21,12 +21,15 @@ export default function MaterialLibrary({onClose, onSelectMaterial, targetPositi
   ];
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('Natural');
+  const [hasOpened, setHasOpened] = useState(open);
   const isMobile = useIsMobile();
   const mobileFocusRef = useRef(null);
+  if (open && !hasOpened) setHasOpened(true);
+  if (controller && !hasOpened) return null;
   const searchTerm = query.trim().toLowerCase();
   const materials = getLibraryMaterials().filter(material => material.conceptCategory === category && [material.name, material.japaneseName, material.supplier?.name, material.sourceName, material.productCode].some(value => value?.toLowerCase().includes(searchTerm)));
 
-  const content = <Tabs value={category} onValueChange={setCategory} className={`${styles.library} ${gallery ? styles.gallery : ''}`} aria-label={t('ariaLabel')}>
+  const content = <Tabs value={category} onValueChange={setCategory} className={`${styles.library} ${gallery ? styles.gallery : ''} ${controller ? styles.controllerLibrary : ''}`} aria-label={t('ariaLabel')}>
     <div className={`${styles.controls} ${gallery ? styles.galleryControls : ''}`}>
       <header className={styles.header}><h2>{t('title')}</h2><button type="button" onClick={onClose} aria-label={t('close')}><X size={18} aria-hidden="true"/></button></header>
       <label className={styles.search}><Search size={18} strokeWidth={1.75} aria-hidden="true"/><Input aria-label={t('search')} placeholder={t('searchPlaceholder')} value={query} onChange={event => setQuery(event.target.value)} /></label>
@@ -38,7 +41,7 @@ export default function MaterialLibrary({onClose, onSelectMaterial, targetPositi
     <TabsContent value={category} className={styles.tabContent}>
     <ScrollArea className={styles.results}>
       <div className={styles.resultsInner}>
-      <ul className={styles.grid}>{materials.map(material => <li key={material.id}><MaterialCard material={material} selected={selectedMaterialIds.includes(material.id)} onSelect={onSelectMaterial} targetPosition={targetPosition} /></li>)}</ul>
+      <ul className={styles.grid}>{materials.map(material => <li key={material.id}><MaterialCard material={material} selected={selectedMaterialIds.includes(material.id)} onRemove={removableMaterialIds.includes(material.id) ? onRemoveMaterial : undefined} onSelect={onSelectMaterial} targetPosition={targetPosition} useCatalogImage={controller} /></li>)}</ul>
       {materials.length === 0 && <p className={styles.empty} role="status">{query ? t('noMatch') : t('empty')}</p>}
       </div>
     </ScrollArea>

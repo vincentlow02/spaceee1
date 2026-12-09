@@ -41,7 +41,7 @@ export async function GET(request) {
       if (versions.error) throw versions.error;
       return reply({space,generations:versions.data});
     }
-    let query = supabase.from('spaces').select('*,space_generations(id,generation_index),shared_spaces(generation_id)').order('updated_at',{ascending:false}).order('id');
+    let query = supabase.from('spaces').select('*,space_generations(id,generation_index,snapshot),shared_spaces(generation_id)').order('updated_at',{ascending:false}).order('id');
     const search = url.searchParams.get('q')?.trim().slice(0,80);
     if (search) query = query.ilike('title',`%${search.replace(/[%_\\]/g,'\\$&')}%`);
     const {data,error} = await query.range(page*20,page*20+19);

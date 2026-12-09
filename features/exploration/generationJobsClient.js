@@ -7,6 +7,10 @@ import {
 export async function persistFrontendGenerationEvents(generationId, attemptId = null) {
   const events = readFrontendTrace(generationId)
     .filter(event => event.scope === 'frontend' && event.attempt_id === attemptId);
+  return sendFrontendGenerationEvents(generationId,events,attemptId);
+}
+
+export async function sendFrontendGenerationEvents(generationId, events, attemptId, {keepalive=false}={}) {
   if (!events.length) return {stored:0};
   const headers = {
     'Content-Type':'application/json',
@@ -18,6 +22,7 @@ export async function persistFrontendGenerationEvents(generationId, attemptId = 
     headers,
     body:JSON.stringify({events}),
     cache:'no-store',
+    keepalive,
   });
   if (response.status===404 && response.headers.get('X-Spaceee-Persistent-Jobs')==='disabled') {
     return {stored:0,disabled:true};

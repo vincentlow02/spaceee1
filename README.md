@@ -1,46 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Spaceee
 
-## Getting Started
+Spaceee is a Next.js App Router application for exploring interior spaces with
+selected materials. The main experience combines camera-based material
+recognition, AI image generation, a saved-space library, and an exhibition
+controller/display pair.
 
-Create `.env.local` and add a Singapore-region Alibaba Cloud Model Studio
-pay-as-you-go API key:
+## Requirements
 
-```dotenv
-QWEN_API_KEY=replace-with-your-key
-```
+- Node.js 20.9 or later and npm.
+- Supabase project configuration for authentication, history, and persisted
+  generation.
+- A server-side Qwen API key for live image generation. Provider requests may
+  incur charges.
 
-The Qwen endpoint and image-edit model are configured by the server. Do not use
-a Coding Plan key or a key created in another region.
+## Local development
 
-First, run the development server:
+Install dependencies and configure `.env.local` using the variable names below.
+Never commit `.env.local` or copy secret values into source control.
+
+| Variable | Use |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL used by the browser and server. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key used by the browser and server. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase operations, including generation persistence. Keep secret. |
+| `QWEN_API_KEY` | Server-only image-generation provider key. Live generation can incur charges. |
+| `NEXT_PUBLIC_TEACHABLE_MODEL_VERSION` | Defaults to the bundled `spaceee-material-v1` camera model. Set to `legacy` and rebuild to use the previous model URL. |
+| `NEXT_PUBLIC_TEACHABLE_MODEL_URL` | Public Teachable Machine model URL used in `legacy` mode. |
+
+Exhibition administration and optional queued generation require additional
+configuration. Follow the relevant operational documentation rather than
+guessing values:
+
+- [Exhibition connection and admin](./docs/EXHIBITION_CONNECTION_ADMIN.md)
+- [iPad and display deployment](./docs/IPAD_DISPLAY_DEPLOYMENT.md)
+- [Generation queue worker](./docs/GENERATION_QUEUE_WORKER.md)
+- [Generation configuration matrix](./docs/GENERATION_CONFIGURATION_MATRIX.md)
+
+Start the local server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app is served at `http://localhost:3000`. Important routes include `/` and
+`/space-selection` for the workspace, `/control` for the exhibition controller,
+`/display` for the exhibition screen, and `/auth/callback` for authentication.
+Diagnostic and preview routes are also present; some can reach live generation
+code, so do not treat them as offline demos.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+npm run lint
+npm run build
+```
 
-## Learn More
+`npm test` runs the Node test suite with the repository's paid-network guard.
+Browser tests run separately with:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run test:browser
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The browser suite starts a local development server when
+`SPACEEE_E2E_BASE_URL` is not set. Tests use local fixtures; they do not verify
+live provider behavior, production Supabase state, or physical exhibition
+hardware.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+Deployments require the matching Supabase configuration and migrations, plus
+server-only provider and service-role secrets. The exhibition deployment guide
+documents additional controller/display setup and operational limits. Verify
+the target environment and migration state before deploying; this README does
+not assert production readiness or authorize a deployment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project guidance
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Current architecture](./docs/architecture/01-current-architecture.md)
+- [AI engineering guidance](./docs/AI_ENGINEERING.md)
+- [Agent instructions](./AGENTS.md)
+- [Supabase migration history](./docs/supabase-history.md)

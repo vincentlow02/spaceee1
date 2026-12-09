@@ -1,0 +1,30 @@
+.display { position: fixed; inset: 0; overflow: hidden; background: #f8f7f5; }
+.resultPage { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: max(20px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); background: #faf7f5; color: #292621; }
+.resultHeader { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex: none; width: 100%; }
+.resultBrand { display: flex; align-items: center; gap: 26px; font: 300 clamp(22px, 2.15vw, 36px)/1.1 sans-serif; letter-spacing: -.04em; }
+.resultDescriptor { padding-left: 26px; border-left: 1px solid #dfd5cf; font: 500 clamp(9px, .75vw, 12px)/2.4 sans-serif; letter-spacing: .2em; white-space: nowrap; }
+.resultSpace { display: flex; align-items: center; gap: 25px; white-space: nowrap; font: 400 clamp(12px, 1.05vw, 17px)/1.2 sans-serif; }
+.resultSpace span { width: 42px; height: 1px; background: #665f59; }
+.resultBody { display: grid; flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: clamp(12px, 2.3vh, 24px); padding-top: 16px; }
+.resultImageArea { display: grid; place-items: end center; width: 100%; min-height: 0; container-type: size; }
+.resultFrame { position: relative; width: min(90vw, 100cqw, calc(100cqh * var(--result-aspect))); aspect-ratio: var(--result-aspect); overflow: hidden; border-radius: clamp(18px, 2vw, 32px); background: #eee8e2; }
+.resultPhoto { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.resultMaterials { width: min(460px, 80vw); padding: 12px 24px 14px; border: 1px solid #e2d7d0; border-radius: 38px; text-align: center; }
+.resultMaterials h2 { margin: 0 0 12px; font: 500 12px/1.2 sans-serif; letter-spacing: .16em; }
+@media (max-height: 650px) { .resultPage { padding-top: 12px; padding-bottom: 12px; } .resultBody { gap: 8px; padding-top: 8px; } .resultMaterials { padding: 8px 20px; } .resultMaterials h2 { margin-bottom: 6px; } }
+.welcome, .pairing { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px; background: #faf9f7; color: #29261f; text-align: center; }
+.welcome h1, .pairing h1 { font-family: Georgia, serif; font-size: clamp(42px, 6vw, 76px); }
+.carouselPage { min-height: 100dvh; }
+.welcome p, .pairing p { color: #77736d; font-size: 15px; }
+.pairing form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.pairing input { width: min(440px, 80vw); padding: 14px; border: 1px solid #d9d0c4; border-radius: 12px; background: white; }
+.pairing button { padding: 14px 24px; border-radius: 12px; background: #29261f; color: white; }
+.connection { position: fixed; right: 24px; bottom: 24px; padding: 10px 14px; border-radius: 999px; background: #faf9f7; color: #554c43; font-size: 12px; }
+.materials { position: fixed; left: 50%; bottom: max(5vh, env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid #e7ded2; border-radius: 32px; background: rgba(250,249,247,.94); color: #36312a; transform: translateX(-50%); }
+.material { position: relative; width: clamp(56px,5.4vw,76px); height: clamp(68px,6.25vw,88px); flex: none; overflow: hidden; border: 1px solid #dfd8ca; border-radius: 22px; background: #faf8f4; box-shadow: inset 0 2px 5px #5747311c; }
+.materialNumber { position: absolute; z-index: 1; top: 5px; left: 0; width: 100%; color: #655e53; font: 500 10px/1.2 sans-serif; text-align: center; }
+.materialSample { position: absolute; inset: 23px 8px 9px; overflow: hidden; border: 1px solid #ffffffa8; border-radius: 14px; background: #ccc; box-shadow: 0 3px 2px #47433f55, 0 6px 7px #25252235, inset 0 1px 1px #ffffffa0; }
+.materialPhoto { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.materialSample[data-jute='true'] .materialPhoto { transform: scale(2.1); }
+.spaceName { padding: 0 8px 0 16px; margin-left: 4px; border-left: 1px solid #dfd8ca; white-space: nowrap; font-family: Georgia,serif; font-size: clamp(14px,1.4vw,20px); }
+@media (max-width: 600px) { .materials { gap: 6px; padding: 9px 12px; } .material { width: 48px; height: 60px; border-radius: 18px; } .materialSample { inset: 19px 5px 6px; } .spaceName { padding-left: 10px; } }

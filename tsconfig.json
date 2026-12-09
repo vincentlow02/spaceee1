@@ -40,7 +40,11 @@
     ".next-furnished-spaces-build/types/**/*.ts",
     ".next-furnished-spaces-build/dev/types/**/*.ts",
     ".next-webpack-check/types/**/*.ts",
-    ".next-webpack-check/dev/types/**/*.ts"
+    ".next-webpack-check/dev/types/**/*.ts",
+    ".next-user-dev/types/**/*.ts",
+    ".next-user-dev/dev/types/**/*.ts",
+    ".next-admin-final-c/types/**/*.ts",
+    ".next-admin-final-c/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -1,0 +1,13 @@
+[
+  {
+    "provider": "qwen",
+    "model": "qwen-image-2.1-turbo",
+    "region": "ap-southeast-1",
+    "unit": "output_image",
+    "currency": "USD",
+    "unitPriceMicros": 16000,
+    "version": "alibaba-model-studio-2026-11-18",
+    "effectiveFrom": "2026-11-18",
+    "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+  }
+]

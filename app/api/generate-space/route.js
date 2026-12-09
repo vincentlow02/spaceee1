@@ -1,3 +1,4 @@
+import {after} from 'next/server.js';
 import {
   GenerationRequestValidationError,
   prepareGenerationRequest,
@@ -9,33 +10,98 @@ import { createGenerationTrace, GENERATION_TRACE_HEADER, isGenerationId } from '
 import { persistentGenerationJobsEnabled } from '@/features/exploration/generationJobsRepository';
 import {
   createVerifiedGenerationJobsRepository,
+  createSupabaseServiceClient,
 } from '@/lib/supabase/generationJobs';
 import { verifiedGuest } from '@/lib/supabase/server';
 import { persistGeneratedImage, prepareImagePersistenceContext, serverImagePersistenceEnabled } from '@/features/exploration/imagePersistence';
 import { captureAppFailure } from '@/lib/monitoring/captureAppFailure';
 import { prepareDirectMaterialGeneration } from '@/features/exploration/directMaterialGenerationV1.mjs';
+import { generationEventStream } from '@/features/exploration/generationEventStream';
+import { createProgressiveSaveTicket } from '@/features/exploration/progressiveSaveTicket';
+import { isTrustedDashscopeImageUrl } from '@/lib/spaceImageDownload';
+import { isOwner,isSameOrigin } from '@/features/exhibition/sessionSecurity';
+import { LATENCY_AUDIT_HEADER, latencyAuditEvents } from '@/features/exploration/latencyAudit';
+import {findOwnerExhibitionSession,publishExhibitionPreview} from '@/lib/supabase/exhibitionPreviews';
+import {exhibitionPreviewResult} from '@/features/exhibition/previewState';
+import {admitGuardedAttempt,exhibitionBroadcastChannel,finishGuardedAttempt,guardianDeploymentEnabled,requireControllerDevice,reserveGuardedGeneration} from '@/lib/supabase/exhibitionGuardian';
 
 export const runtime = 'nodejs';
 export const maxDuration = 240;
+let receivedGenerationRequest=false;
+
+const DEFAULT_EXHIBITION_OUTPUT_SIZE='1248*832';
+
+function exhibitionOutputSize(baselineSize) {
+  const size=process.env.SPACEEE_EXHIBITION_OUTPUT_SIZE?.trim() || DEFAULT_EXHIBITION_OUTPUT_SIZE;
+  const dimensions=/^([1-9]\d{0,3})\*([1-9]\d{0,3})$/.exec(size);
+  if (dimensions) {
+    const width=Number(dimensions[1]);
+    const height=Number(dimensions[2]);
+    const [baselineWidth,baselineHeight]=baselineSize.split('*').map(Number);
+    const pixels=width*height;
+    if (width*baselineHeight===height*baselineWidth && width<=baselineWidth &&
+        pixels>=512**2 && pixels<=2048**2) return size;
+  }
+  throw Object.assign(new Error('Invalid exhibition output size.'),{code:'INVALID_EXHIBITION_OUTPUT_SIZE'});
+}
 
 export async function POST(request) {
+  const receivedAt=performance.now();
+  const instanceUse=receivedGenerationRequest ? 'reused_module' : 'first_in_module';
+  receivedGenerationRequest=true;
   const requestId = request.headers.get(GENERATION_TRACE_HEADER);
-  const headers = isGenerationId(requestId) ? { [GENERATION_TRACE_HEADER]: requestId } : {};
+  if (process.env.SPACEEE_EXHIBITION_GENERATION_PAUSED==='1') {
+    return Response.json({status:'failed',errorCode:'EXHIBITION_PAUSED',error:'New generations are temporarily paused.'},{
+      status:503,headers:{'Cache-Control':'no-store',...(isGenerationId(requestId) && {[GENERATION_TRACE_HEADER]:requestId})},
+    });
+  }
+  const streamed=isGenerationId(requestId) && request.headers.get('Accept')?.includes('application/x-ndjson');
+  const auditLatency=streamed && request.headers.get(LATENCY_AUDIT_HEADER)==='1';
+  const guarded=guardianDeploymentEnabled();
+  if (guarded && !isSameOrigin(request)) return Response.json({status:'failed',errorCode:'ORIGIN_REQUIRED'},{status:403});
+  const exhibition=guarded || request.headers.get('X-Spaceee-Exhibition-Control')==='1';
+  let previewDb,previewSession,deferPreviewWork,controllerHash;
+  if (exhibition) {
+    const tasks=[];
+    try {
+      after(()=>Promise.allSettled(tasks.map(task=>task())));
+      deferPreviewWork=task=>tasks.push(task);
+    } catch {}
+  }
 
-  // Public generation always uses the direct material prompt and inline persistence flow.
+  // Both flows prepare the same material snapshot.
   const prepareNewRequest = body => {
     const prepared = prepareGenerationRequest(body, { requireSpaceType: true });
+    if (guarded && !isGenerationId(body.experienceId)) {
+      throw new GenerationRequestValidationError('A valid exhibition experience is required.');
+    }
     const snapshot = { ...prepared.snapshot };
     delete snapshot.referenceMode;
     snapshot.referenceMode = 'B';
-    return { ...prepared, snapshot };
+    return { ...prepared, snapshot,...(guarded && {experienceId:body.experienceId}) };
   };
 
   const traceEvents = [];
-  return executeDirectMaterialGeneration(request, {
+  const execute = onPreview => executeDirectMaterialGeneration(request, {
     GenerationRequestValidationError,
     prepareGenerationRequest: prepareNewRequest,
-    verifiedGuest,
+    verifiedGuest: async () => {
+      const guest=await verifiedGuest();
+      if ((process.env.SPACEEE_EXHIBITION_OWNER_ID || exhibition) &&
+          !isOwner(guest.user,process.env.SPACEEE_EXHIBITION_OWNER_ID)) {
+        throw new Error('OWNER_REQUIRED');
+      }
+      return guest;
+    },
+    ...(guarded && {
+      reserveExhibitionGeneration:input=>reserveGuardedGeneration(previewDb,{
+        ...input,controllerHash,sessionId:previewSession.session_id,
+      }),
+      admitExhibitionAttempt:input=>admitGuardedAttempt(previewDb,{
+        ...input,controllerHash,sessionId:previewSession.session_id,
+      }),
+      finishExhibitionAttempt:input=>finishGuardedAttempt(previewDb,input),
+    }),
     createTrace: generationId => createGenerationTrace({
       generationId,
       scope: 'backend',
@@ -50,14 +116,67 @@ export async function POST(request) {
     requireImagePersistence: true,
     prepareImagePersistenceContext,
     prepareDirectMaterialGeneration: async snapshot => {
-      return prepareDirectMaterialGeneration({
+      const direct=await prepareDirectMaterialGeneration({
         spaceType: snapshot.spaceType,
         materialIds: snapshot.materials.map(material => material.materialId),
       });
+      if (exhibition && direct.status==='ready') {
+        const parameters=direct.request.parameters;
+        parameters.size=exhibitionOutputSize(parameters.size);
+      }
+      return direct;
     },
     createGenerationJobsRepository: createVerifiedGenerationJobsRepository,
     generateQwenImage,
     buildGenerationResponsePayload,
     persistImageResult: serverImagePersistenceEnabled() ? persistGeneratedImage : null,
+    onPreview,
+    ...(exhibition && {
+      deferPreviewWork,
+      prepareExhibitionPreview:async ownerId=>{
+        previewDb=createSupabaseServiceClient();
+        if (guarded) controllerHash=await requireControllerDevice(previewDb,ownerId);
+        const [session,availability]=await Promise.all([
+          findOwnerExhibitionSession(previewDb,ownerId),
+          previewDb.from('exhibition_previews').select('generation_id').limit(0),
+        ]);
+        if (!session || availability.error) throw new Error('EXHIBITION_PREVIEW_UNAVAILABLE');
+        previewSession=session;
+      },
+      publishExhibitionPreview:async ({generationId,snapshot,payload,trace,experienceId})=>{
+        const preview=await publishExhibitionPreview(previewDb,previewSession,generationId,snapshot,payload.imageUrl,experienceId);
+        if (preview.displayHash) {
+          const notify=async()=>{
+            const span=auditLatency ? trace.span('response','latency.preview_broadcast') : null;
+            try {
+              const outcome=await exhibitionBroadcastChannel(previewDb,preview.displayHash)
+                .httpSend('changed',{revision:preview.revision},{timeout:750});
+              if (outcome?.success) span?.complete();
+              else span?.fail('BROADCAST_FAILED');
+            } catch { span?.fail('BROADCAST_FAILED'); }
+          };
+          if (deferPreviewWork) deferPreviewWork(notify);
+          // A failed or unavailable notification is recovered by the display poll.
+        }
+        return exhibitionPreviewResult(preview);
+      },
+    }),
+    latencyAudit:auditLatency ? {receivedAt,instanceUse} : null,
   });
+  if (streamed) {
+    return generationEventStream(async send => {
+      const response=await execute(async data => {
+        if (!isTrustedDashscopeImageUrl(data.payload?.imageUrl)) return;
+        const ticket=createProgressiveSaveTicket(data);
+        send({type:'preview_ready',generationId:requestId,imageUrl:data.payload.imageUrl,ticket,at:Date.now()});
+        console.info('spaceee.timing',JSON.stringify({generationId:requestId,event:'preview_sent',at:Date.now()}));
+        send({type:'saving',generationId:requestId,at:Date.now()});
+      });
+      if (auditLatency) {
+        try { send({type:'latency_audit',generationId:requestId,events:latencyAuditEvents(traceEvents)}); } catch {}
+      }
+      return response;
+    },requestId);
+  }
+  return execute();
 }

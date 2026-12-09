@@ -9,7 +9,7 @@
 }
 .stage[data-dragging='true'] { cursor: grabbing; }
 .stage[data-locked='true'] { cursor: default; }
-.panImage { position: fixed; background: center / cover no-repeat; will-change: transform; pointer-events: none; }
+.panImage { position: absolute; inset: -6%; background: center / cover no-repeat; will-change: transform; pointer-events: none; }
 .exploreHint {
   position: absolute;
   top: 50%;
@@ -27,5 +27,7 @@
   pointer-events: none;
 }
 .zoomHint { padding-left: 8px; border-left: 1px solid var(--gallery-line); color: var(--gallery-muted); }
+.stage[data-display-hint='true'] .exploreHint { top: 70%; border-radius: 999px; background: #fffefaeb; }
 @media (hover: none) { .zoomHint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .panImage { will-change: auto; } }
+

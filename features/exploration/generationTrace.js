@@ -38,12 +38,12 @@ const STRING_FIELDS = new Set([
   'model_call_kind', 'finish_reason', 'json_parse_error_category',
   'validation_issue_code', 'validation_path', 'thinking_mode',
   'evidence_link_status',
-  'prompt_version', 'generation_strategy_version',
+  'prompt_version', 'material_prompt_version', 'generation_strategy_version', 'provider_region',
 ]);
 const NUMBER_FIELDS = new Set([
   'material_count', 'request_count', 'http_status', 'input_tokens', 'output_tokens',
   'prompt_tokens', 'completion_tokens',
-  'image_count', 'image_bytes', 'version', 'response_status', 'prompt_length',
+  'image_count', 'reported_image_count', 'image_bytes', 'version', 'response_status', 'prompt_length',
   'issue_count', 'model_call_count', 'tool_call_count', 'repair_count',
   'plan_assignment_count',
   'signature_element_count', 'supporting_element_count', 'surface_element_count',
@@ -75,7 +75,8 @@ export function safeTraceMetadata(input) {
   for (const [key, value] of Object.entries(input)) {
     if (key === 'base_image_path' && typeof value === 'string' && /^\/images\/space-bases\/[a-zA-Z0-9._-]+$/.test(value)) {
       safe[key] = value;
-    } else if (key === 'base_image_sha256' && typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)) {
+    } else if (['base_image_sha256','input_hash','configuration_hash'].includes(key) &&
+        typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)) {
       safe[key] = value;
     } else if (key === 'space_type' && typeof value === 'string' && /^[a-z0-9-]+$/.test(value)) {
       safe[key] = value;
@@ -100,6 +101,8 @@ export function safeTraceErrorCode(value) {
 
 export function providerUsageMetadata(payload) {
   const usage = payload?.usage;
+  const images = usage?.output_image_count ?? usage?.image_count;
+  const reportedImages = Number.isSafeInteger(images) && images >= 0 ? images : undefined;
   const input = usage?.input_tokens ?? usage?.prompt_tokens;
   const output = usage?.output_tokens ?? usage?.completion_tokens;
   const reasoning = usage?.output_token_details?.reasoning ??
@@ -109,10 +112,11 @@ export function providerUsageMetadata(payload) {
   const outputTokens = Number.isSafeInteger(output) && output >= 0 ? output : undefined;
   const reasoningTokens = Number.isSafeInteger(reasoning) && reasoning >= 0 ? reasoning : undefined;
   return {
+    ...(reportedImages === undefined ? {} : {reported_image_count:reportedImages}),
     ...(inputTokens === undefined ? {} : {input_tokens:inputTokens}),
     ...(outputTokens === undefined ? {} : {output_tokens:outputTokens}),
     ...(reasoningTokens === undefined ? {} : {reasoning_tokens:reasoningTokens}),
-    usage_status:inputTokens === undefined && outputTokens === undefined ? 'unknown' : 'reported',
+    usage_status:[inputTokens,outputTokens,reasoningTokens,reportedImages].every(value=>value===undefined) ? 'unknown' : 'reported',
   };
 }
 
@@ -158,17 +162,21 @@ export function createBackendTrace(generationId, options = {}) {
   });
 }
 
+export function storeBrowserTraceEvents(events) {
+  if (typeof sessionStorage === 'undefined' || !events.length) return;
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(GENERATION_TRACE_STORE) || '[]');
+    const next = [...(Array.isArray(stored) ? stored : []),...events].slice(-300);
+    sessionStorage.setItem(GENERATION_TRACE_STORE, JSON.stringify(next));
+  } catch {}
+}
+
 export function createFrontendTrace(generationId, options = {}) {
   return createGenerationTrace({
     generationId, scope: 'frontend',
     sink: event => {
       if (process.env.NODE_ENV !== 'production') console.info('spaceee.trace', JSON.stringify(event));
-      if (typeof sessionStorage === 'undefined') return;
-      try {
-        const events = JSON.parse(sessionStorage.getItem(GENERATION_TRACE_STORE) || '[]');
-        const next = Array.isArray(events) ? [...events.slice(-299), event] : [event];
-        sessionStorage.setItem(GENERATION_TRACE_STORE, JSON.stringify(next));
-      } catch {}
+      storeBrowserTraceEvents([event]);
     },
     ...options,
   });

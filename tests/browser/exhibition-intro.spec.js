@@ -11,43 +11,40 @@ test.beforeEach(async ({page,baseURL}) => {
   await page.addInitScript(() => sessionStorage.setItem('spaceee-auth-prompt-dismissed','true'));
 });
 
-test('the intro waits for Enter and fades into the existing workspace',async ({page}) => {
+test('the gallery waits for entry and expands the selected card into the existing workspace',async ({page}) => {
   await page.goto('/');
-  const entry=page.getByRole('link',{name:'Enter to Explore'});
+  const gallery=page.getByRole('region',{name:'空間を選択'});
+  await expect(gallery.getByRole('article')).toHaveCount(6);
+  await gallery.getByRole('button',{name:'寝室を選択'}).click();
+  const entry=gallery.getByRole('button',{name:'寝室に入る'}).last();
   await expect(entry).toBeVisible();
-  const canvas=page.locator('[data-leaving]');
-  await expect(canvas).toHaveAttribute('data-leaving','false');
   await expect(page.getByRole('button',{name:'Add material at position 1'})).toHaveCount(0);
-
-  // Wait past the transition duration without an entry action.
-  await page.waitForTimeout(650);
-  await expect(page).toHaveURL(/\/$/);
-  await page.keyboard.press('Enter');
-  await expect(canvas).toHaveAttribute('data-leaving','true');
-  await expect(canvas).toHaveCSS('animation-duration','0.6s');
-  await expect(page).toHaveURL(/\/space-selection$/);
-  await page.getByRole('button',{name:'Select Living Room',exact:true}).click();
-  await page.locator('[data-selected="true"]').getByRole('button',{name:'Enter Space'}).click();
+  await entry.press('Enter');
+  await expect(gallery).toHaveAttribute('data-entering','true');
+  await expect(page.locator('[data-expanded="true"][aria-hidden="true"]')).toBeAttached();
   await expect(page.getByRole('button',{name:'Add material at position 1'})).toBeVisible();
-
-  await page.goBack();
+  await page.getByRole('button',{name:'Change selected space, current Bedroom'}).click();
+  await expect(gallery).toBeVisible();
   await expect(entry).toBeVisible();
-  await expect(canvas).toHaveAttribute('data-leaving','false');
 });
 
 test('the mobile entry works by touch with reduced motion',async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
-  const entry=page.getByRole('link',{name:'Enter to Explore'});
+  const gallery=page.getByRole('region',{name:'空間を選択'});
+  const entry=gallery.getByRole('button',{name:'リビングに入る'}).last();
   await expect(entry).toBeInViewport();
   expect(await page.locator('main').evaluate(element=>element.scrollWidth)).toBe(390);
-  const exitAnimations=[];
-  await page.exposeFunction('recordIntroExit',name=>exitAnimations.push(name));
-  await page.evaluate(() => document.querySelector('[data-leaving]').addEventListener('animationstart',
-    event => window.recordIntroExit(event.animationName)));
-
+  await page.evaluate(()=>{
+    window.observedExpansion=false;
+    new MutationObserver(records=>{
+      if (records.some(record=>[...record.addedNodes].some(node=>
+        node instanceof Element && node.matches('[data-expanded][aria-hidden="true"]')))) window.observedExpansion=true;
+    }).observe(document.body,{childList:true,subtree:true});
+  });
   await entry.tap();
-  await expect(page).toHaveURL(/\/space-selection$/);
-  expect(exitAnimations).toEqual([]);
+  await expect(page.getByRole('button',{name:'Add material at position 1'})).toBeVisible();
+  await expect(gallery).toHaveCount(0);
+  expect(await page.evaluate(()=>window.observedExpansion)).toBe(false);
 });

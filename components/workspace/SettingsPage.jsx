@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, Languages, LogOut, UserPlus, UserRound } from 'lucide-react';
+import { ChevronDown, ChevronRight, Languages, Lock, LogOut, UserPlus, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { useLocalePreference } from '@/lib/i18n/LocaleProvider';
@@ -12,7 +12,7 @@ const languageOptions = [
   {value:'zh-CN',label:'简体中文'},
 ];
 
-export default function SettingsPage({open,user,onOpenAuth,onLogout,onOpenChange,focusSection}) {
+export default function SettingsPage({open,user,onOpenAuth,onLogout,onOpenChange,focusSection,onConnectionManagement}) {
   const t = useTranslations('settings');
   const tAccount = useTranslations('accountMenu');
   const actions = useTranslations('spaceActions');
@@ -72,6 +72,11 @@ export default function SettingsPage({open,user,onOpenAuth,onLogout,onOpenChange
         </div>
       </section>
 
+      {onConnectionManagement && <section className="px-5 sm:px-6">
+        <button type="button" className="flex min-h-[56px] w-full items-center gap-3 text-left text-sm text-[#2f2f2f] hover:bg-[#f7f7f7]" onClick={()=>{onOpenChange(false);onConnectionManagement();}}>
+          <Lock size={18} strokeWidth={1.7} aria-hidden="true"/><span className="flex-1">接続管理</span><ChevronRight size={17} aria-hidden="true"/>
+        </button>
+      </section>}
       <div className="mx-5 border-t border-[#eaeaea] sm:mx-6" aria-hidden="true"/>
 
       <section aria-label={t('account')} className="px-5 pb-3 pt-1 sm:px-6">

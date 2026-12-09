@@ -1,0 +1,85 @@
+.page {
+  min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left));
+  background: #faf8f4;
+  color: #292620;
+  font-family: var(--font-noto-sans-jp), sans-serif;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font: 25px/1.2 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.brand img { width: 21px; height: auto; }
+.intro, .message { margin: 34px auto 24px; }
+.intro h1, .message h1 {
+  margin: 0;
+  font: 500 clamp(19px, 5.5vw, 29px)/1.55 'Yu Mincho', 'Hiragino Mincho ProN', var(--font-noto-sans-jp), serif;
+  text-wrap: balance;
+}
+.intro p, .message p, .actions p { margin: 8px 0 0; color: #665f55; font-size: 12px; line-height: 1.7; }
+
+.artwork { width: min(100%, 740px); margin: 0 auto; }
+.photo {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  -webkit-touch-callout: default;
+}
+.placeholder {
+  display: grid;
+  aspect-ratio: 3 / 2;
+  place-items: center;
+  border: 1px solid #e9e2d8;
+  border-radius: 10px;
+  color: #665f55;
+  font-size: 12px;
+}
+.artwork figcaption { margin-top: 12px; font: 21px/1.35 Georgia, serif; }
+.materials { width: min(100%, 350px); margin: 20px auto 0; padding: 14px 12px; border: 1px solid #e9e2d8; border-radius: 18px; }
+.materials h2 { margin: 0 0 12px; color: #665f55; font-size: 12px; font-weight: 500; }
+.actions { width: min(100%, 350px); margin: 22px auto 0; }
+.save {
+  display: inline-flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: #292620;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.save:disabled { background: #dfd9cf; color: #625a50; cursor: default; }
+.save:focus-visible { outline: 2px solid #292620; outline-offset: 4px; }
+.actions a:not(.save) { text-decoration: underline; text-underline-offset: 2px; }
+.message { max-width: 350px; padding-block: 40px; }
+.message .save { margin-top: 20px; }
+.footer { margin: 26px auto 0; color: #595959; }
+.footer h2 { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: .08em; }
+.socialLinks { display: flex; justify-content: center; gap: 16px; margin-top: 2px; }
+.socialLinks a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 8px;
+  color: #363636;
+  font-size: 12px;
+  text-decoration: none;
+}
+.socialLinks a:focus-visible { outline: 2px solid #363636; outline-offset: 2px; }
+.socialLinks svg { width: 15px; height: 15px; }

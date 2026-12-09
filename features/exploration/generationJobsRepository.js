@@ -65,11 +65,21 @@ export function createGenerationJobsRepository(supabase, authorizedOwnerId) {
   };
 
   return Object.freeze({
+    async abandon({generationId,ownerId}) {
+      assertAuthorizedOwner(ownerId);
+      if (!isGenerationId(generationId)) throw new Error('INVALID_GENERATION_ID');
+      const {data,error}=await supabase.rpc('dismiss_exhibition_generation',{
+        p_generation_id:generationId,p_owner_id:ownerId,
+      });
+      if (error) throw error;
+      if (data!=='abandoned') throw new Error('ABANDON_GENERATION_FAILED');
+      return true;
+    },
     async getForOwner(generationId,ownerId) {
       assertAuthorizedOwner(ownerId);
       if (!isGenerationId(generationId)) throw new Error('INVALID_GENERATION_ID');
       const {data,error}=await supabase.from('generation_jobs')
-        .select('generation_id,owner_id,status,error_code,history_version_id,updated_at')
+        .select('generation_id,owner_id,status,error_code,history_version_id,updated_at,abandoned_at,exhibition_release')
         .eq('generation_id',generationId).eq('owner_id',ownerId).maybeSingle();
       if (error) throw error;
       return data;
@@ -78,15 +88,25 @@ export function createGenerationJobsRepository(supabase, authorizedOwnerId) {
     async reserve({generationId, ownerId, plannerMode}) {
       assertAuthorizedOwner(ownerId);
       assertGenerationJobInput({generationId, ownerId, plannerMode});
-      const {error} = await supabase.from('generation_jobs').insert({
-        generation_id:generationId,
-        owner_id:ownerId,
-        planner_mode:plannerMode,
-        status:'running',
+      const {data,error} = await supabase.rpc('reserve_exhibition_generation',{
+        p_generation_id:generationId,p_owner_id:ownerId,p_planner_mode:plannerMode,
       });
-      if (!error) return {reserved:true};
-      if (error.code === '23505') return {reserved:false};
-      throw error;
+      if (error) throw error;
+      if (data === 'reserved') return {reserved:true};
+      if (data === 'duplicate') return {reserved:false};
+      if (data === 'occupied') return {reserved:false,occupied:true};
+      throw new Error('INVALID_RESERVATION_RESPONSE');
+    },
+
+    async beginProviderRequest({generationId,ownerId}) {
+      assertAuthorizedOwner(ownerId);
+      if (!isGenerationId(generationId)) throw new Error('INVALID_GENERATION_ID');
+      const {data,error}=await supabase.rpc('begin_exhibition_provider_request',{
+        p_generation_id:generationId,p_owner_id:ownerId,
+      });
+      if (error) throw error;
+      if (typeof data!=='boolean') throw new Error('INVALID_PROVIDER_DISPATCH_RESPONSE');
+      return data;
     },
 
     async appendEvents({generationId, ownerId, events}) {
@@ -166,7 +186,8 @@ export function createGenerationJobsRepository(supabase, authorizedOwnerId) {
       throw new Error('HISTORY_VERSION_LINK_CONFLICT');
     },
 
-    async markSaved({generationId, ownerId, historyVersionId}) {
+    async markSaved({generationId, ownerId, historyVersionId, providerCompleted = false}) {
+      assertAuthorizedOwner(ownerId);
       const {data:current,error}=await supabase.from('generation_jobs').select('status')
         .eq('generation_id',generationId).eq('owner_id',ownerId).maybeSingle();
       if (error) throw error;
@@ -175,6 +196,8 @@ export function createGenerationJobsRepository(supabase, authorizedOwnerId) {
         throw new Error('UNRESOLVED_GENERATION_CANNOT_BE_SAVED');
       }
       if (current.status==='running') {
+        // Visitor uploads can prove an image exists, but cannot prove the provider stopped.
+        if (!providerCompleted) throw new Error('UNRESOLVED_GENERATION_CANNOT_BE_SAVED');
         await this.transition({generationId,ownerId,status:'image_generated'});
       }
       await this.linkHistoryVersion({generationId,ownerId,historyVersionId});

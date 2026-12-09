@@ -260,3 +260,7 @@ body {
 .camera-error {
   color: #ff6b6b;
 }
+/* Active 2D exploration locks the page while leaving internal panels scrollable. */
+html.spaceee-explore-active, html.spaceee-explore-active body {
+  height: 100%; overflow: hidden; overscroll-behavior: none;
+}

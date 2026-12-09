@@ -31,6 +31,14 @@
 .status p { font-size: clamp(18px, 2vw, 25px); margin: 0; }
 .status span { margin-top: 12px; font-size: 13px; }
 .status button { pointer-events: auto; margin-top: 28px; padding: 13px 24px; border: 1px solid #ffffffaa; border-radius: 99px; color: #25221f; background: #f9f8f5; cursor: pointer; }
+.status button:disabled { opacity: .65; cursor: wait; }
+.errorStatus { padding: 24px; text-shadow: none; }
+.errorCard { display: flex; flex-direction: column; align-items: center; width: min(680px, 100%); padding: clamp(24px, 4vw, 42px); border-radius: 22px; background: rgba(239, 232, 220, .95); color: #342f28; box-shadow: 0 18px 60px #21180e26; }
+.errorTitle { font: 600 20px/1.3 var(--font-spacee-navigation), sans-serif; }
+.errorDescription, .errorNote { margin-top: 10px !important; color: #777066; font: 14px/1.5 var(--font-spacee-navigation), sans-serif; text-shadow: none; }
+.errorNote { max-width: 48ch; }
+.errorCard button { margin-top: 18px; border: 0; background: #302b25; color: #fff; font: 600 14px/1.2 var(--font-spacee-navigation), sans-serif; }
+.errorCard button + button { margin-top: 10px; border: 1px solid #bcb2a3; background: transparent; color: #514a40; }
 .label { position: absolute; top: 24px; right: 28px; color: white; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 8px #000; }
 @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 @keyframes breathe { from { opacity: .7; } to { opacity: 1; } }
@@ -45,30 +53,63 @@
 @media (prefers-reduced-motion: reduce) { .preview, .ambient, .result, .dust span { animation: none; } .sunlight { animation: none !important; opacity: .25; } .sunlight[data-phase='revealing'] { opacity: 0; } .dust { transition: none; } }
 
 .resultPage { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: #fff; color: #292620; animation: arrive .5s ease both; }
+.resultPage[data-exhibition] { animation: none; }
+.generationBackdrop { position: fixed; inset: 0; z-index: 1001; overflow: hidden; background: #25221f; }
+.generationBackdrop[data-ready='true'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 250ms ease-out, visibility 250ms step-end;
+}
+.generationBackdrop[data-reveal='true'] { transition-delay: 1.85s; }
+.generationBackdrop[data-reveal='true'] .status { opacity: 0; transition: opacity 300ms ease-out; }
+.generationBase { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.generationBackdrop:not([data-error='true']) .generationBase {
+  transform: scale(1.02);
+  filter: blur(2.5px);
+  animation: settleRoomBlur 400ms ease-out;
+}
+.generationBackdrop .status { background: rgb(22 19 16 / .16); }
+@keyframes settleRoomBlur { from { filter: blur(0); } to { filter: blur(2.5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .generationBackdrop[data-ready='true'] { transition: none; }
+  .generationBackdrop:not([data-error='true']) .generationBase { animation: none; }
+}
+.explorationPage { position: fixed; inset: 0; z-index: 1000; isolation: isolate; width: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; background: #25221f; }
 .resultHeader { display: flex; justify-content: space-between; align-items: center; padding: 24px clamp(24px, 4vw, 60px); }
 .resultHeader > span { font-size: 28px; }
 .previewLabel { margin-left: 8px; color: #77736d; font: 11px sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-.resultActions { display: flex; gap: 12px; }
+.resultActions { display: flex; align-items: center; gap: 12px; }
+.exploreAction { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #ded7cc; border-radius: 999px; background: #f8f6f2; color: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.exploreAction:hover:not(:disabled) { background: #f0ebe2; }
+.exploreAction span { text-align: start; }
+.exploreAction small { display: block; margin-top: 2px; color: #625d55; font-size: 10px; }
 .download { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #ded7cc; border-radius: 50%; background: #fff; color: inherit; cursor: pointer; }
+.download:disabled, .exploreButton:disabled, .exploreAction:disabled { opacity: .38; cursor: default; }
+.savingNotice { margin: 0; color: #77736d; font: 13px/1.5 sans-serif; text-align: center; }
+.savingActions { display: flex; gap: 20px; color: #51483e; font: 13px/1.5 sans-serif; }
+.savingActions button { border: 0; padding: 4px 0; background: transparent; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .resultMain { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 24px 28px; }
 .resultPhoto { display: block; width: min(100%, 1350px); max-height: 66svh; object-fit: contain; }
 .resultDock { display: flex; align-items: center; gap: 20px; padding: 12px 18px; border: 1px solid #e7e0d6; border-radius: 32px; background: rgba(255, 255, 255, .9); }
-.resultMaterials { display: flex; gap: 10px; }
-.materialWell { position: relative; width: 62px; height: 74px; border: 1px solid #e7e0d6; border-radius: 22px; background: #f4f0e9; box-shadow: inset 0 2px 5px #5747311c; }
-.materialWell > span { position: absolute; top: 4px; width: 100%; text-align: center; font-size: 10px; color: #77736d; }
-.materialFrame { position: absolute; inset: 21px 7px 8px; overflow: hidden; border-radius: 14px; box-shadow: 0 3px 4px #25252235; }
-.materialPhoto { display: block; width: 100%; height: 100%; object-fit: cover; }
-.materialFrame[data-jute='true'] .materialPhoto { transform: scale(2.1); }
 .resultSpace { display: flex; flex-direction: column; gap: 5px; padding-left: 20px; border-left: 1px solid #e7e0d6; }
 .resultSpace span { color: #77736d; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .resultSpace strong { font-size: 24px; font-weight: 400; white-space: nowrap; }
 .exploreButton, .exitExplore { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid #e7e0d6; border-radius: 999px; background: #292620; color: #fff; cursor: pointer; }
 .backButton { border: 0; background: transparent; color: #77736d; cursor: pointer; }
-.exitExplore { position: fixed; z-index: 2; top: 24px; right: 24px; }
+.exitExplore { position: fixed; z-index: 2; top: max(20px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); }
 .qrOverlay { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; background: #29262080; }
 .qrDialog { position: relative; display: flex; flex-direction: column; align-items: center; width: min(360px, 100%); padding: 36px 24px 28px; border-radius: 24px; background: #fff; text-align: center; }
 .qrDialog h2 { margin: 0 0 16px; font-size: 25px; font-weight: 400; }
 .qrDialog p { margin: 12px 0 0; color: #77736d; font-size: 13px; line-height: 1.5; }
 .qrClose { position: absolute; right: 16px; top: 16px; padding: 6px; border: 0; background: transparent; color: #292620; cursor: pointer; }
+.qrDownloadOverlay { z-index: 1010; background: #29262066; }
+.qrDownloadDialog { z-index: 1011; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 360px; padding: 40px 24px 28px; border: 1px solid #e7e0d6; border-radius: 24px; background: #fff; color: #292620; text-align: center; }
+.qrDownloadDialog h2 { margin: 0; font-size: 21px; font-weight: 600; }
+.qrDownloadDialog p { margin: 0; color: #625d55; font-size: 13px; line-height: 1.6; }
+.qrDownloadCode { margin-top: 4px; border: 1px solid #e7e0d6; border-radius: 14px; overflow: hidden; }
+.qrDownloadCode svg { display: block; }
+.qrRetry { min-height: 44px; padding: 0 16px; border: 1px solid #ded7cc; border-radius: 999px; background: #f8f6f2; color: inherit; cursor: pointer; }
 @media (max-width: 600px) { .resultDock { flex-wrap: wrap; justify-content: center; gap: 12px; } .resultSpace { padding-left: 12px; } .resultHeader { padding: 16px 20px; } .resultPhoto { max-height: 55svh; } }
+@media (max-width: 420px) { .resultHeader { padding-inline: 12px; } .resultHeader > span { font-size: 22px; } .resultActions { gap: 6px; } .exploreAction { gap: 5px; padding-inline: 8px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .resultPage { animation: none; } }

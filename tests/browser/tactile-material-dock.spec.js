@@ -1,7 +1,8 @@
 import {expect,test} from '@playwright/test';
 
-test('exhibition dock shows material states without contacting the provider',async({page,baseURL})=>{
+test('exhibition dock shows material states without contacting the provider',async({page,baseURL},info)=>{
   test.setTimeout(90000);
+  page.setDefaultTimeout(10000);
   await page.setViewportSize({width:1440,height:900});
   await page.addInitScript(()=>sessionStorage.setItem('spaceee-auth-prompt-dismissed','true'));
   await page.route('**/*',async route=>{
@@ -17,37 +18,40 @@ test('exhibition dock shows material states without contacting the provider',asy
     return url.origin===new URL(baseURL).origin ? route.continue() : route.abort();
   });
   await page.goto('/space-selection');
-  await page.getByRole('button',{name:'Select Living Room',exact:true}).click();
-  await page.locator('[data-selected="true"]').getByRole('button',{name:'Enter Space'}).click();
+  const enter=async label=>{
+    const unfocused=page.getByRole('button',{name:`${label}を選択`,exact:true});
+    if(await unfocused.isVisible()) await unfocused.click();
+    await page.getByRole('button',{name:`${label}に入る`,exact:true}).last().click();
+  };
+  const screenshot=name=>page.screenshot({path:info.outputPath(`${name}.png`)});
+  await enter('リビング');
   const generate=page.getByRole('button',{name:'Generate My Space'});
   await expect(generate).toBeDisabled();
-  await page.screenshot({path:'artifacts/tactile-dock-v3/empty-1440.png'});
+  await screenshot('empty-1440');
   await page.getByRole('button',{name:'Change selected space, current Living Room'}).click();
-  for (const [name,slug] of [['Personal Lounge','personal-lounge'],['Bedroom','bedroom'],['Tea Room','tea-room'],['Bathroom','bathroom'],['Studio','studio']]) {
-    await page.getByRole('button',{name:`Select ${name}`,exact:true}).click();
-    await page.locator('[data-selected="true"]').getByRole('button',{name:'Enter Space'}).click();
+  for (const [name,slug,label] of [['Personal Lounge','personal-lounge','パーソナルラウンジ'],['Bedroom','bedroom','寝室'],['Tea Room','tea-room','茶室'],['Bathroom','bathroom','バスルーム'],['Studio','studio','スタジオ']]) {
+    await enter(label);
     const selected=page.getByRole('button',{name:`Change selected space, current ${name}`,exact:true});
     await expect(selected).toContainText(name);
-    await expect(selected.locator('img')).toHaveAttribute('src',new RegExp(slug));
-    await page.screenshot({path:`artifacts/tactile-dock-v3/${slug}-1440.png`});
+    await expect(selected.locator('img')).toHaveAttribute('src',new RegExp(slug,'i'));
+    await screenshot(`${slug}-1440`);
     await selected.click();
   }
-  await page.getByRole('button',{name:'Select Living Room'}).click();
-  await page.locator('[data-selected="true"]').getByRole('button',{name:'Enter Space'}).click();
+  await enter('リビング');
+  await page.getByRole('button',{name:'Add material at position 1',exact:true}).click();
   for(const [i,name] of ['Jute','Cork','Wool Felt'].entries()) {
-    await page.getByRole('button',{name:`Add material at position ${i+1}`,exact:true}).click();
     const card=page.getByLabel(`Select or drag ${name} to a material slot`,{exact:true});
     await card.getByRole('button',{name:`Use in position ${i+1}`,exact:true}).click();
-    if(i===0) await page.screenshot({path:'artifacts/tactile-dock-v3/one-library-open-1440.png'});
-    if(i===1) await page.screenshot({path:'artifacts/tactile-dock-v3/two-1440.png'});
+    if(i===0) await screenshot('one-library-open-1440');
+    if(i===1) await screenshot('two-1440');
   }
   await expect(generate).toBeEnabled();
-  await page.screenshot({path:'artifacts/tactile-dock-v3/three-1440.png'});
+  await screenshot('three-1440');
   await page.waitForTimeout(400);
   const placedSample=await page.locator('[data-kind="jute"]').elementHandle();
   await page.getByRole('button',{name:'Close Material Library'}).click();
   expect(await placedSample.evaluate(element=>element.isConnected)).toBe(true);
-  await page.screenshot({path:'artifacts/tactile-dock-v3/three-library-closed-1440.png'});
+  await screenshot('three-library-closed-1440');
   const before=await generate.boundingBox();
   await page.mouse.move(1100,450);
   await page.mouse.wheel(0,-150);
@@ -58,7 +62,7 @@ test('exhibition dock shows material states without contacting the provider',asy
   expect(Math.abs(before.x-after.x)).toBeLessThan(1);
   expect(Math.abs(before.y-after.y)).toBeLessThan(1);
   await page.setViewportSize({width:1920,height:1080});
-  await page.screenshot({path:'artifacts/tactile-dock-v3/three-1920.png'});
+  await screenshot('three-1920');
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.getByRole('button',{name:'Position 1: Jute. Change placement.'}).click();
   const oak=page.getByLabel('Select or drag Oak Knotty E190 to a material slot',{exact:true});
@@ -71,7 +75,7 @@ test('exhibition dock shows material states without contacting the provider',asy
   await replacement.getByRole('button',{name:'Use in position 1',exact:true}).click();
   await expect(generate).toBeEnabled();
   await generate.click();
-  await expect(page.getByText('Staff controls',{exact:true})).toBeVisible();
-  await expect(page.getByRole('button',{name:'New Space',exact:true})).toBeDisabled();
-  await page.screenshot({path:'artifacts/tactile-dock-v3/locked-1920.png'});
+  await expect(page.getByRole('button',{name:'Return to Home',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'New Space',exact:true})).toHaveCount(0);
+  await screenshot('locked-1920');
 });

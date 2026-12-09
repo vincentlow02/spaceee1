@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { loadModel, startRegionPredictionLoop } from '@/lib/teachableMachine';
-import { MATERIAL_RECHECK_INTERVAL_MS, RECOGNITION_THRESHOLD } from './recognitionConfig';
+import { MATERIAL_RECHECK_INTERVAL_MS, RECOGNITION_MODEL_URL, RECOGNITION_THRESHOLD, USE_LEGACY_RECOGNITION_MODEL } from './recognitionConfig';
 import { CAMERA_PREVIEW_MIRRORED, RECOGNITION_CROP_SIZE, RECOGNITION_REGION_LIST, resolveRegionToVideoPixels } from './recognitionRegions';
 import { adaptTeachableMachinePredictions } from './teachableMachineAdapter';
 import { createLiveRecognitionState } from './positionRecognition';
@@ -33,13 +33,13 @@ export function useLiveRecognition() {
 
   const onVideoReady = useCallback(async video => {
     const version = ++versionRef.current;
+    loopRef.current?.stop();
     videoRef.current = video;
     setStatus('loading');
     setError('');
     try {
-      const model = await loadModel(process.env.NEXT_PUBLIC_TEACHABLE_MODEL_URL);
+      const model = await loadModel(RECOGNITION_MODEL_URL);
       if (!mountedRef.current || versionRef.current !== version) return;
-      loopRef.current?.stop();
       setStatus('running');
       loopRef.current = startRegionPredictionLoop(model, video, RECOGNITION_REGION_LIST, {
         cropSize: RECOGNITION_CROP_SIZE, intervalMs: MATERIAL_RECHECK_INTERVAL_MS,
@@ -49,7 +49,10 @@ export function useLiveRecognition() {
           const observedAt = new Date().toISOString();
           setError('');
           const candidates = results.map(({position, predictions}) =>
-            adaptTeachableMachinePredictions(predictions, {position, observedAt, threshold: RECOGNITION_THRESHOLD})
+            adaptTeachableMachinePredictions(predictions, {
+              position, observedAt, threshold: RECOGNITION_THRESHOLD,
+              requireExactNames: !USE_LEGACY_RECOGNITION_MODEL,
+            })
           );
           setLiveState(previous => stabilizeRecognitionState(previous, candidates));
         },

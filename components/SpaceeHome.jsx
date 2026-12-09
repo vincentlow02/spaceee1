@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSpaceGeneration } from '@/features/exploration/useSpaceGeneration';
+import { latencyAuditEnabled } from '@/features/exploration/latencyAudit';
 import { createMaterialSlots } from '@/features/materials/materialViewModel';
 import { createMaterialSelectionSnapshot, getMaterialSelectionEligibility } from '@/features/materials/materialSelectionState';
 import { useSpaceWorkspaceMaterials } from '@/features/workspace/useSpaceWorkspaceMaterials';
@@ -10,15 +11,15 @@ import { getMaterialById } from '@/lib/materials/materials';
 import { getSpaceType } from '@/features/exploration/spaceTypes';
 import { deleteSpace, listGenerations, listSpaces, listSpacesWithStatus, renameSpace, titleForSpace, publishSpace, retryPendingHistory } from '@/features/exploration/historyRepository';
 import { ensureGuest } from '@/lib/supabase/browser';
+import { exhibitionLibraryCache } from '@/features/exploration/libraryCache';
 import { persistFrontendGenerationEvents } from '@/features/exploration/generationJobsClient';
-import { isConfirmedGenerationFailure } from '@/features/exploration/generationRecovery';
+import { isConfirmedGenerationFailure, pendingInlineGeneration } from '@/features/exploration/generationRecovery';
 import { X } from 'lucide-react';
 import SpaceGallery from './history/SpaceGallery';
 import { Button } from './ui/button';
 import { Dialog,DialogContent,DialogTitle,DialogDescription } from './ui/dialog';
 import { AlertDialog,AlertDialogContent,AlertDialogTitle,AlertDialogDescription,AlertDialogCancel } from './ui/alert-dialog';
 import GenerationExperience from './GenerationExperience';
-import GenerationAnimationPreview from './GenerationAnimationPreview';
 import ExhibitionGenerationResult from './ExhibitionGenerationResult';
 import WorkspaceShell from './workspace/WorkspaceShell';
 import CameraRecognitionPanel from './workspace/CameraRecognitionPanel';
@@ -27,7 +28,7 @@ import ImmersiveRoomViewer from './workspace/ImmersiveRoomViewer';
 import MaterialLibrary from './workspace/MaterialLibrary';
 import styles from './SpaceeHome.module.css';
 
-export default function SpaceeHome({headingClassName,navigationFontClassName,selectedType:initialSelectedType,selectedSpaceName,exhibitionMode=false,onOpenSpaceSelection,onEndExperience}) {
+export default function SpaceeHome({headingClassName,navigationFontClassName,selectedType:initialSelectedType,selectedSpaceName,exhibitionMode=false,onOpenSpaceSelection,onEndExperience,remote,workspaceVisible=true}) {
   const t = useTranslations('spaceActions');
   const home = useTranslations('home');
   const scanner = useTranslations('camera');
@@ -35,13 +36,13 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
   const {liveState,status,error,videoRef,onVideoReady,onCameraError,
     cameraStarted,setCameraStarted,cameraKey,cameraStatus,setCameraStatus,activePosition,
     setActivePosition,selection,selectLibrary,removeLibrary,restoreSelection,clearSelection,
-    stopCamera,restartCamera} = useSpaceWorkspaceMaterials();
-  const [currentView,setView] = useState('create');
-  const [animationPreview,setAnimationPreview] = useState(false);
-  const previewActive = useRef(false);
+    stopCamera,restartCamera} = useSpaceWorkspaceMaterials(remote?.scanLiveState);
+  // Keep the Result view after a restored task releases its temporary UI lock.
+  const [currentView,setView] = useState(() =>
+    exhibitionMode && !remote?.guardianEnabled && pendingInlineGeneration() ? 'result' : 'create');
   const [localSelectedType] = useState(initialSelectedType || 'living-room');
   const selectedType = exhibitionMode ? (initialSelectedType || localSelectedType) : localSelectedType;
-  const [panelView,setPanelView] = useState(null);
+  const [panelView,setPanelView] = useState(()=>remote?.initialState?.openMaterialCards ? 'materials' : null);
   const [selectionNotice,setSelectionNotice] = useState('');
   const [historyNotice,setHistoryNotice] = useState('');
   const [action,setAction] = useState(null);
@@ -52,8 +53,10 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
   const [spacesError,setSpacesError] = useState(false);
   const [spaces,setSpaces] = useState([]);
   const [activeSpaceId,setActiveSpaceId] = useState(null);
-  const {generation,generate,checkStatus,restore,reset,isLocked} = useSpaceGeneration();
-  const locked = generation.status === 'generating' || generation.status === 'error';
+  const {generation,generate,checkStatus,restore,reset,isLocked,leaveUnresolved,retrySave} = useSpaceGeneration({
+    exhibitionMode,ownerOnly:Boolean(remote),restorePendingOnMount:!remote?.guardianEnabled,
+  });
+  const locked = ['generating','saving','save_failed','error'].includes(generation.status);
   const view = locked ? 'result' : currentView;
   const activeSpaceIdRef = useRef(null);
   const spacesRef = useRef([]);
@@ -63,6 +66,26 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
   const eligibility = getMaterialSelectionEligibility(selection, liveState);
   const materials = createMaterialSlots(selection.map((entry,index) => ({...entry,position:index+1})));
   const selectedCount = materials.filter(slot => slot.material).length;
+  const remoteRestored = useRef(false);
+  const [remoteRestoreApplied,setRemoteRestoreApplied] = useState(false);
+  useEffect(() => {
+    if (!remote || remoteRestored.current) return;
+    remoteRestored.current = true;
+    const initial=remote.initialState;
+    if (initial?.materialSlots) {
+      restoreSelection(initial.materialSlots.map(slot=>slot.source==='library' ? slot.materialId : null));
+    } else if (initial?.materialIds?.length) restoreSelection(initial.materialIds);
+    setRemoteRestoreApplied(true);
+  }, [remote, restoreSelection]);
+  useEffect(() => {
+    if (!remote || !workspaceVisible || !remoteRestoreApplied || generation.status !== 'idle') return;
+    const ids = [...new Set(selection.map(slot => slot.materialId).filter(Boolean))];
+    remote.hasRestored.current = true;
+    remote.onMaterialsChange(selectedType, ids, selection);
+  }, [remote, selectedType, selection, generation.status,workspaceVisible,remoteRestoreApplied]);
+  useEffect(() => {
+    if (remote && generation.generationId) remote.onGenerationChange(generation);
+  }, [remote, generation]);
   let composerHint = composer('ready');
   if (eligibility.reason === 'duplicate-material') composerHint = composer('duplicate');
   else if (activePosition && panelView === 'materials') composerHint = composer('selectPosition',{position:activePosition});
@@ -82,13 +105,14 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
     if (locked || isLocked()) return;
     let mounted = true;
     ensureGuest().catch(()=>{if(mounted)setHistoryNotice(t('sessionUnavailable'));});
+    if (remote?.ownerId) return ()=>{mounted=false;};
     listSpacesWithStatus().then(({spaces:records,error:loadError}) => {
       if (mounted) {spacesRef.current = records; setSpaces(records); setSpacesError(Boolean(loadError)); setHistoryReady(true);}
     }).catch(() => {
       if (mounted) {setHistoryReady(true); setSpacesError(true); setHistoryNotice(t('localUnavailable'));}
     });
     return () => {mounted = false;};
-  },[isLocked,locked,t]);
+  },[isLocked,locked,remote?.ownerId,t]);
 
   useEffect(() => () => {
     if (displayObjectUrlRef.current) URL.revokeObjectURL(displayObjectUrlRef.current);
@@ -99,6 +123,14 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
       void persistFrontendGenerationEvents(generation.generationId).catch(() => {});
     }
   },[generation.generationId,generation.persistentJobsEnabled,generation.serverPersisted]);
+
+  const lastLibraryGeneration=useRef(null);
+  useEffect(()=>{
+    if (!remote?.ownerId || !generation.serverPersisted || !generation.savedImageUrl ||
+        !generation.generationId || lastLibraryGeneration.current===generation.generationId) return;
+    lastLibraryGeneration.current=generation.generationId;
+    exhibitionLibraryCache.invalidate(remote.ownerId);
+  },[remote?.ownerId,generation.generationId,generation.savedImageUrl,generation.serverPersisted]);
 
   function clearDraft() {
     stopCamera();
@@ -133,11 +165,29 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
     if (exhibitionMode) onEndExperience?.();
   }
 
-  function resetFailedGeneration() {
+
+  async function resetFailedGeneration() {
     if (!isConfirmedGenerationFailure(generation.errorKind)) return;
+    if (remote && generation.errorKind==='failed' && generation.errorCode!=='EXHIBITION_BUSY') {
+      if (!reset({confirmedFailure:true})) return;
+      setView('create');
+      setPanelView('materials');
+      remote.onReturnToMaterials(selectedType,selection.map(slot=>slot.materialId).filter(Boolean));
+      return;
+    }
+    if (exhibitionMode) {
+      await leaveGeneration();
+      return;
+    }
     if (window.confirm(home('confirmGenerationReset',{id:generation.generationId}))) {
       startNewSpace({confirmedFailure:true});
     }
+  }
+
+  async function leaveGeneration() {
+    if (!await leaveUnresolved()) return;
+    clearDraft();
+    onEndExperience?.();
   }
 
   function checkGenerationStatus() {
@@ -159,7 +209,7 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
       return false;
     }
     stopCamera();
-    if (!restore({snapshot:record.snapshot,initialRequest:record.initialRequest || '',imageUrl,version:record.version,userRequest:record.userRequest || '',spatialPlan:record.spatialPlan || null})) {
+    if (!restore({snapshot:record.snapshot,initialRequest:record.initialRequest || '',imageUrl,version:record.version,userRequest:record.userRequest || '',spatialPlan:record.spatialPlan || null,generationId:record.id,serverPersisted:record.cloud === true})) {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       return false;
     }
@@ -211,14 +261,8 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
   }
 
   function generateSpace() {
-    if (isLocked() || !eligibility.eligible) return;
-    if (process.env.NODE_ENV === 'development' && new URLSearchParams(window.location.search).get('generation-preview') === '1') {
-      if (previewActive.current) return;
-      previewActive.current = true;
-      setPanelView(null);
-      setAnimationPreview(true);
-      return;
-    }
+    if (isLocked() || !eligibility.eligible || (remote && !remote.canGenerate())) return;
+    const clickStartedAt = remote && latencyAuditEnabled() ? performance.now() : null;
     navigationRef.current += 1;
     const changed = generation.snapshot && selection.some((slot,index)=>slot.materialId!==generation.snapshot.materials.find(m=>m.position===index+1)?.materialId);
     if (changed) {activeSpaceIdRef.current=null;setActiveSpaceId(null);}
@@ -234,10 +278,11 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
     setHistoryNotice('');
     setPanelView(null);
     setView('result');
-    return generate(snapshot,nextVersion,persistence);
+    return generate(snapshot,nextVersion,persistence,{clickStartedAt,confirmGeneration:remote?.confirmGeneration});
   }
 
   async function refreshHistory() {
+    if (remote?.ownerId) {setHistoryRevision(x=>x+1);return;}
     const {spaces:records,error:loadError}=await listSpacesWithStatus();spacesRef.current=records;setSpaces(records);setSpacesError(Boolean(loadError));setHistoryRevision(x=>x+1);
   }
   async function handleLogout() {
@@ -248,7 +293,7 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
   function handleRename(space) {setActionTitle(space.title);setAction({kind:'rename',space});}
   function handleDelete(space) {setAction({kind:'delete',space});}
   async function handleShare(space) {
-    try {await publishSpace(space);await refreshHistory();setHistoryNotice(space.published?t('unpublishSuccess'):t('shareSuccess'));}
+    try {await publishSpace(space);if (remote?.ownerId) exhibitionLibraryCache.invalidate(remote.ownerId);await refreshHistory();setHistoryNotice(space.published?t('unpublishSuccess'):t('shareSuccess'));}
     catch {setHistoryNotice(t('shareError'));}
   }
   async function commitAction() {
@@ -257,6 +302,7 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
     try {
       if(action.kind==='rename') await renameSpace(action.space.id,actionTitle,action.space);
       else {await deleteSpace(action.space.id,action.space);if(activeSpaceIdRef.current===action.space.id)startNewSpace({force:true});}
+      if (remote?.ownerId) exhibitionLibraryCache.invalidate(remote.ownerId,action.kind==='delete' ? action.space : undefined);
       await refreshHistory();setHistoryNotice(action.kind==='rename'?t('renameSuccess'):t('deleteSuccess'));setAction(null);
     } catch {setHistoryNotice(t('updateError'));}
     finally {setActionBusy(false);}
@@ -272,6 +318,7 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
   }
 
   const selectedSpace = getSpaceType(selectedType);
+  const rememberRecentSpaces=useCallback(records=>{spacesRef.current=records;setSpaces(records);},[]);
   function changeSpace() {
     if (locked || isLocked()) return;
     stopCamera();
@@ -279,10 +326,11 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
   }
 
   return <div className={navigationFontClassName}>
-    {animationPreview && selectedSpace && <GenerationAnimationPreview image={selectedSpace.displayImage} selectedSpace={selectedSpace} materials={materials} headingClassName={headingClassName} onClose={() => {previewActive.current = false; setAnimationPreview(false);}}/>}
-    <WorkspaceShell exhibitionMode={exhibitionMode} headingClassName={headingClassName} locked={locked} isLocked={isLocked} spaces={spaces} spacesError={spacesError} activeSpaceId={activeSpaceId} activeView={view} historyReady={historyReady} onRetrySpaces={refreshHistory} onLogout={handleLogout} onNewSpace={startNewSpace} onOpenMaterials={openMaterials} onCloseMaterials={() => {setPanelView(null);}} panelView={panelView} onPanelViewChange={setPanelView} onOpenSpace={openSpace} onShowHistory={()=>showGallery('history')} contentLayout={exhibitionMode && view === 'create' ? 'exhibition' : view === 'create' ? 'creation' : 'default'} materialPanel={<MaterialLibrary targetPosition={activePosition} onSelectMaterial={addLibraryMaterial} selectedMaterialIds={selection.filter(slot => slot.source === 'library').map(slot => slot.materialId)} onClose={() => {setPanelView(null);}}/>} spacePanel={<SpaceGallery key="secondary-history" scope="private" revision={historyRevision} onOpen={openSpace} onRename={handleRename} onDelete={handleDelete} onShare={handleShare} onReuse={reuseMaterials} onCreate={() => startNewSpace()} headingClassName={headingClassName}/> }>
-      {historyNotice && <p className={styles.storageNotice} role="status">{historyNotice}{(historyNotice===t('localSave')||historyNotice===t('localHistorySave'))&&<Button variant="ghost" onClick={async()=>{try{await retryPendingHistory();await refreshHistory();setHistoryNotice(t('savingRetry'));}catch{setHistoryNotice(t('cloudRetryError'));}}}>{t('retrySaving')}</Button>}<button type="button" onClick={() => setHistoryNotice('')} aria-label={t('dismissNotice')}><X size={18}/></button></p>}
-      {(view==='history'||view==='explore')&&panelView!=='spaces'&&<SpaceGallery key={view} scope={view==='explore'?'public':'private'} revision={historyRevision} onOpen={openSpace} onRename={handleRename} onDelete={handleDelete} onShare={handleShare} onReuse={reuseMaterials} onCreate={() => startNewSpace()} headingClassName={headingClassName}/>}
+    <WorkspaceShell hideNavigation={exhibitionMode && view === 'result'} onConnectionManagement={remote?.onOpenConnection} exhibitionMode={exhibitionMode} headingClassName={headingClassName} locked={locked} isLocked={isLocked} spaces={spaces} spacesError={spacesError} activeSpaceId={activeSpaceId} activeView={view} historyReady={Boolean(remote?.ownerId) || historyReady} onRetrySpaces={refreshHistory} onLogout={handleLogout} onNewSpace={startNewSpace} onOpenMaterials={openMaterials} onCloseMaterials={() => {setPanelView(null);}} panelView={panelView} onPanelViewChange={setPanelView} onOpenSpace={openSpace} onShowHistory={()=>showGallery('history')} contentLayout={exhibitionMode && view === 'create' ? 'exhibition' : view === 'create' ? 'creation' : 'default'}
+      materialPanel={<MaterialLibrary controller={Boolean(remote)} targetPosition={activePosition} onSelectMaterial={addLibraryMaterial} onRemoveMaterial={materialId => {if (isLocked() || view !== 'create') return; const index = selection.findIndex(slot => slot.materialId === materialId && slot.source === 'library'); if (index < 0) return; removeLibrary(index + 1); setActivePosition(index + 1); setSelectionNotice('');}} removableMaterialIds={selection.filter(slot => slot.source === 'library').map(slot => slot.materialId)} selectedMaterialIds={selection.map(slot => slot.materialId).filter(Boolean)} onClose={() => {setPanelView(null);}}/>}
+      spacePanel={<SpaceGallery key="secondary-history" scope="private" ownerId={remote?.ownerId} onRecent={rememberRecentSpaces} revision={historyRevision} onOpen={openSpace} onRename={handleRename} onDelete={handleDelete} onShare={handleShare} onReuse={reuseMaterials} onCreate={() => startNewSpace()} headingClassName={headingClassName}/> }>
+      {historyNotice && <p className={styles.storageNotice} role="status">{historyNotice}{(historyNotice===t('localSave')||historyNotice===t('localHistorySave'))&&<Button variant="ghost" onClick={async()=>{try{await retryPendingHistory();if (remote?.ownerId) exhibitionLibraryCache.invalidate(remote.ownerId);await refreshHistory();setHistoryNotice(t('savingRetry'));}catch{setHistoryNotice(t('cloudRetryError'));}}}>{t('retrySaving')}</Button>}<button type="button" onClick={() => setHistoryNotice('')} aria-label={t('dismissNotice')}><X size={18}/></button></p>}
+      {(view==='history'||view==='explore')&&panelView!=='spaces'&&<SpaceGallery key={view} scope={view==='explore'?'public':'private'} ownerId={remote?.ownerId} onRecent={rememberRecentSpaces} revision={historyRevision} onOpen={openSpace} onRename={handleRename} onDelete={handleDelete} onShare={handleShare} onReuse={reuseMaterials} onCreate={() => startNewSpace()} headingClassName={headingClassName}/>}
       <div className={`${styles.homeContent} ${exhibitionMode ? styles.exhibitionContent : ''}`} hidden={view !== 'create'}>
         {!exhibitionMode && <header className={styles.scannerHeader}>
           <div className={styles.scannerHeading}>
@@ -295,7 +343,7 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
             <span>{cameraLiveLabel}</span>
           </div>
         </header>}
-        {exhibitionMode && selectedSpace && <ImmersiveRoomViewer key={selectedType} baseImage={selectedSpace.displayImage} spaceId={selectedType} spaceName={selectedSpace.name} locked={locked}/>}
+        {exhibitionMode && selectedSpace && <ImmersiveRoomViewer key={selectedType} baseImage={selectedSpace.displayImage} spaceId={selectedType} spaceName={selectedSpace.name} locked={locked} active={workspaceVisible && view==='create'} recurringHint={Boolean(remote)} onPanChange={remote?.onPanChange} initialPan={remote?.getMaterialCamera(selectedType)}/>}
         {!exhibitionMode && <CameraRecognitionPanel cameraStarted={cameraStarted} cameraKey={cameraKey} cameraStatus={cameraStatus} recognitionStatus={status} liveState={liveState} materials={materials} videoRef={videoRef} activePosition={activePosition} onEnableCamera={() => setCameraStarted(true)} onSelectPosition={position => {setActivePosition(position); setPanelView('materials'); setSelectionNotice('');}} onVideoReady={onVideoReady} onCameraError={onCameraError} onCameraStatusChange={setCameraStatus} error={error} onRestart={restartCamera}/>}
         <MaterialComposer
           presentation={exhibitionMode ? 'exhibition' : 'default'}
@@ -310,13 +358,13 @@ export default function SpaceeHome({headingClassName,navigationFontClassName,sel
           onDropMaterial={addLibraryMaterial}
           onRemoveLibrary={position => {removeLibrary(position); setSelectionNotice('');}}
           onGenerate={generateSpace}
-          canGenerate={!locked && eligibility.eligible}
+          canGenerate={!locked && eligibility.eligible && (!remote || remote.canGenerate())}
           hint={composerHint}
           showHint={Boolean(selectionNotice) || eligibility.reason === 'duplicate-material'}
         />
       </div>
       <div className={styles.generationContent} hidden={view !== 'result' || generation.status === 'idle'}>
-        {view === 'result' && generation.status !== 'idle' && (exhibitionMode ? <ExhibitionGenerationResult key={`${activeSpaceId || 'new'}-${generation.version || 0}`} generation={generation} selectedSpace={getSpaceType(generation.snapshot?.spaceType) || selectedSpace} headingClassName={headingClassName} onRetry={checkGenerationStatus} onResetFailure={resetFailedGeneration} onExplore={generation.status === 'success' ? endExperience : undefined}/> : <GenerationExperience key={`${activeSpaceId || 'new'}-${generation.version || 0}-${generation.imageUrl || ''}`} generation={generation} headingClassName={headingClassName} onRetry={checkGenerationStatus} onResetFailure={resetFailedGeneration} onExplore={generation.status === 'success' ? startNewSpace : undefined}/>)}
+        {view === 'result' && generation.status !== 'idle' && (exhibitionMode ? <ExhibitionGenerationResult key={`${activeSpaceId || 'new'}-${generation.version || 0}`} generation={generation} selectedSpace={getSpaceType(generation.snapshot?.spaceType) || selectedSpace} headingClassName={headingClassName} onLeave={leaveGeneration} onCheckStatus={checkGenerationStatus} onRetrySave={retrySave} onResetFailure={resetFailedGeneration} onRecreate={endExperience} recurringHint={Boolean(remote)} qrOnly={Boolean(remote)} onPanChange={remote?.onPanChange} onExploreChange={remote?.onExploreChange}/> : <GenerationExperience key={`${activeSpaceId || 'new'}-${generation.version || 0}-${generation.imageUrl || ''}`} generation={generation} headingClassName={headingClassName} onRetry={checkGenerationStatus} onResetFailure={resetFailedGeneration} onExplore={generation.status === 'success' ? startNewSpace : undefined}/>)}
       </div>
     </WorkspaceShell>
     <Dialog open={action?.kind==='rename'} onOpenChange={open=>{if(!open&&!actionBusy)setAction(null);}}><DialogContent><DialogTitle className="text-lg font-medium">{t('renameTitle')}</DialogTitle><DialogDescription className="mt-2 text-sm text-[#626a63]">{t('renameDescription')}</DialogDescription><form onSubmit={event=>{event.preventDefault();void commitAction();}}><label className="mt-5 block text-sm">{t('spaceTitle')}<input autoFocus maxLength={80} required value={actionTitle} onChange={event=>setActionTitle(event.target.value)} className="mt-2 min-h-11 w-full rounded-lg border border-[#e5e7e2] px-3 text-base"/></label><Button className="mt-5" disabled={actionBusy||!actionTitle.trim()}>{actionBusy?t('saving'):t('save')}</Button></form></DialogContent></Dialog>

@@ -89,7 +89,7 @@ test('server save verifies Storage, links one History version, and reentry skips
   const events=[];
   const trace=createGenerationTrace({generationId,scope:'backend',sink:event=>events.push(event)});
   let downloads=0;
-  const input={...fixture(),supabase:db.supabase,trace,downloadImage:async()=>{downloads++;return {bytes:png,type:'image/png'};}};
+  const input={...fixture(),supabase:db.supabase,trace,auditLatency:true,downloadImage:async()=>{downloads++;return {bytes:png,type:'image/png'};}};
   const first=await persistGeneratedImage(input);
   assert.equal(first.imageUrl,`/api/spaces/image?version=${generationId}`);
   assert.equal(first.saved,true);
@@ -102,6 +102,18 @@ test('server save verifies Storage, links one History version, and reentry skips
   assert.equal(downloads,1);
   assert.equal(db.uploads,1);
   assert.ok(events.some(event=>event.event_type==='persistence.saved'));
+  for (const span of ['provider_image_download','storage_upload','storage_readback']) {
+    assert.equal(events.filter(event=>event.event_type===`latency.${span}` && event.duration_ms>=0 && event.status==='completed').length,1);
+  }
+});
+
+test('an in-flight save and a disconnected-stream recovery retain one image and history record',async()=>{
+  const db=memorySupabase();
+  const input={...fixture(),supabase:db.supabase,downloadImage:async()=>({bytes:png,type:'image/png'})};
+  const outcomes=await Promise.all([persistGeneratedImage(input),persistGeneratedImage(input)]);
+  assert.ok(outcomes.every(result=>result.saved));
+  assert.equal(db.images.size,1);
+  assert.equal(db.tables.space_generations.size,1);
 });
 
 test('server stores the selected space type in the history snapshot',async()=>{

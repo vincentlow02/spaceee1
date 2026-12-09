@@ -115,15 +115,16 @@ test('save_failed stops provider polling and leaves recovery to Storage/History'
   assert.equal(outcome.body.errorCode,'STORAGE_UPLOAD_FAILED');
 });
 
-test('refresh recovery stops at image_generated instead of polling forever without a recoverable image',async()=>{
+test('refresh recovery waits through image_generated and returns only the saved result',async()=>{
   const id=createGenerationId();
   let statusCalls=0;
   const outcome=await pollExistingGeneration({generationId:id,
-    fetchStatus:async()=>{statusCalls++;return statusResponse(id,'image_generated');},
-    sleep:async()=>{throw new Error('Image generation is complete; do not keep polling.');},
+    fetchStatus:async()=>++statusCalls===1 ? statusResponse(id,'image_generated')
+      : statusResponse(id,'saved',null,{imageUrl:'/api/spaces/image',serverPersisted:true}),
+    sleep:async()=>{},
   });
-  assert.equal(outcome.kind,'saved_without_result');
-  assert.equal(statusCalls,1);
+  assert.equal(outcome.kind,'completed');
+  assert.equal(statusCalls,2);
 });
 
 test('network loss and timeout stop polling without resubmitting or erasing the pending ID',async()=>{
@@ -143,7 +144,7 @@ test('network loss and timeout stop polling without resubmitting or erasing the 
   assert.equal(noJob.kind,'unavailable');
 });
 
-test('only the status API’s matching not-found response retires a pending reference',async()=>{
+test('matching not-found responses remain available for a later status check',async()=>{
   const generationId=createGenerationId();
   let calls=0;
   const query=async body=>pollExistingGeneration({
@@ -153,12 +154,64 @@ test('only the status API’s matching not-found response retires a pending refe
   });
   const missing=await query({generationId,errorCode:'GENERATION_NOT_FOUND'});
   assert.equal(missing.kind,'not_found');
-  assert.equal(canRecheckStatus(missing.kind),false);
+  assert.equal(canRecheckStatus(missing.kind),true);
   assert.equal(calls,1);
   const mismatched=await query({generationId:createGenerationId(),errorCode:'GENERATION_NOT_FOUND'});
   assert.equal(mismatched.kind,'unavailable');
   assert.equal(canRecheckStatus(mismatched.kind),true);
   assert.equal(calls,2);
+});
+
+test('temporary status unavailability recovers the original ID within the polling budget',async()=>{
+  const generationId=createGenerationId();
+  let checks=0;
+  let time=0;
+  const outcome=await pollExistingGeneration({generationId,now:()=>time,timeoutMs:5000,
+    fetchStatus:async requestedId=>{
+      assert.equal(requestedId,generationId);
+      if (++checks<=2) return new Response(null,{status:503});
+      return statusResponse(generationId,'saved',null,{imageUrl:'/api/spaces/image',serverPersisted:true});
+    },
+    sleep:async ms=>{time+=ms;},
+  });
+  assert.equal(outcome.kind,'completed');
+  assert.equal(checks,3);
+  assert.equal(time,2500);
+});
+
+test('persistent status errors exhaust the polling budget and rate limiting returns its retry delay',async()=>{
+  const generationId=createGenerationId();
+  let checks=0;
+  let time=0;
+  const unavailable=await pollExistingGeneration({generationId,now:()=>time,timeoutMs:3000,
+    fetchStatus:async()=>{checks++;return new Response(null,{status:503});},
+    sleep:async ms=>{time+=ms;},
+  });
+  assert.deepEqual(unavailable,{kind:'unavailable'});
+  assert.equal(checks,3);
+  assert.equal(time,3000);
+  const rateLimited=await pollExistingGeneration({generationId,
+    fetchStatus:async()=>new Response(null,{status:429,headers:{'Retry-After':'12'}}),
+    sleep:async()=>assert.fail('The caller schedules rate-limit recovery'),
+  });
+  assert.deepEqual(rateLimited,{kind:'rate_limited',retryAfterMs:12_000});
+});
+
+test('a hanging status request receives a deadline signal before the next status check',async t=>{
+  const generationId=createGenerationId();
+  const keepAlive=setTimeout(()=>{},1000);
+  t.after(()=>clearTimeout(keepAlive));
+  let checks=0;
+  const outcome=await pollExistingGeneration({generationId,requestTimeoutMs:10,timeoutMs:500,
+    fetchStatus:async (requestedId,signal)=>{
+      assert.equal(requestedId,generationId);
+      if (++checks>1) return statusResponse(generationId,'saved',null,{imageUrl:'/api/spaces/image',serverPersisted:true});
+      return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));
+    },
+    sleep:async()=>{},
+  });
+  assert.equal(outcome.kind,'completed');
+  assert.equal(checks,2);
 });
 
 test('aborting status checks stops polling but preserves the generation identity for a later check',async()=>{
@@ -182,7 +235,7 @@ test('owner rejection and mismatched correlation stop result access',async()=>{
   const denied=await pollExistingGeneration({generationId:id,
     fetchStatus:async()=>({status:403,ok:false}),sleep:async()=>{throw new Error('No retry');},
   });
-  assert.equal(denied.kind,'unauthorized');
+  assert.equal(denied.kind,'forbidden');
   const mismatched=await pollExistingGeneration({generationId:id,
     fetchStatus:async()=>statusResponse(createGenerationId(),'succeeded','completed',{imageUrl:'secret'}),
     sleep:async()=>{throw new Error('No retry');},
@@ -200,4 +253,5 @@ test('storage-only retry remains independent of the generation status poll',()=>
   assert.equal(canRecheckStatus('needs_review'),false);
   assert.equal(canRecheckStatus('failed'),false);
   assert.equal(canRecheckStatus('offline'),true);
+  assert.equal(canRecheckStatus('request_timeout'),true);
 });

@@ -6,7 +6,7 @@ The drop SQL has been moved to `docs/manual-migrations/202611150001_remove_mater
 
 Update: the two historical Universal Generation diagnostic scripts described below were subsequently removed with the abandoned experiment; see `V3_LEGACY_EXPERIMENT_REMOVAL.md`. External consumers must still be checked before migration.
 
-The active V3 direct generation route never queries the pilot rule table. The migration drops only `public.space_material_application_rules` using `IF EXISTS` and `RESTRICT`; it does not use `CASCADE`. Historical migrations, fixture data and receipts remain for traceability. The legacy allocator is retained for offline diagnostics, but its Supabase loader has been removed. `evaluate-universal-generation-v1.mjs` uses the repository snapshot and rejects `--live-rules`. `preflight-furnished-neutral-v1.mjs` stops with a retirement error because substituting snapshot data would invalidate its live-rule comparison.
+The active V3 direct generation route never queries the pilot rule table. The migration drops only `public.space_material_application_rules` using `IF EXISTS` and `RESTRICT`; it does not use `CASCADE`. Historical migrations, fixture data and receipts remain for traceability. The obsolete offline allocator and its tests have also been removed; its Supabase loader and the two historical diagnostic scripts were removed earlier.
 
 ## Deployment risk
 

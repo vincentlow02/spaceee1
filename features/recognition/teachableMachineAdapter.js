@@ -1,6 +1,6 @@
 import { RECOGNITION_STATUSES } from './positionRecognition.js';
 import { RECOGNITION_THRESHOLD } from './recognitionConfig.js';
-import { materialIdFromRecognitionLabel } from '../../lib/materials/materials.js';
+import { materialIdFromRecognitionLabel, resolveMaterial } from '../../lib/materials/materials.js';
 
 /**
  * Adapt one-region Teachable Machine output to a Spacee position record.
@@ -8,7 +8,7 @@ import { materialIdFromRecognitionLabel } from '../../lib/materials/materials.js
  */
 export function adaptTeachableMachinePredictions(
   predictions,
-  { position = 1, threshold = RECOGNITION_THRESHOLD, observedAt } = {}
+  { position = 1, threshold = RECOGNITION_THRESHOLD, observedAt, requireExactNames = false } = {}
 ) {
   const validPredictions = Array.isArray(predictions)
     ? predictions.filter(
@@ -26,17 +26,27 @@ export function adaptTeachableMachinePredictions(
   }
 
   const confidence = highest?.probability ?? 0;
-  const recognized = Boolean(highest) && confidence >= threshold;
+  let status = RECOGNITION_STATUSES.UNKNOWN;
+  let materialId = null;
+  if (highest && confidence >= threshold) {
+    if (/^(?:empty(?:\s*\/\s*background)?|background)$/i.test(highest.className.trim())) {
+      status = RECOGNITION_STATUSES.EMPTY;
+    } else {
+      const mappedId = materialIdFromRecognitionLabel(highest.className, { requireExactNames });
+      if (resolveMaterial(mappedId)) {
+        materialId = mappedId;
+        status = RECOGNITION_STATUSES.RECOGNIZED;
+      }
+    }
+  }
 
   return {
     position,
     priority: position,
-    materialId: recognized ? materialIdFromRecognitionLabel(highest.className) : null,
+    materialId,
     className: highest?.className ?? null,
     confidence,
-    status: recognized
-      ? RECOGNITION_STATUSES.RECOGNIZED
-      : RECOGNITION_STATUSES.UNKNOWN,
+    status,
     observedAt: observedAt || new Date().toISOString(),
   };
 }

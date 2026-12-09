@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { adaptTeachableMachinePredictions } from './teachableMachineAdapter.js';
-import { createLiveRecognitionState } from './positionRecognition.js';
+import { createLiveRecognitionState, getDiscoverEligibility } from './positionRecognition.js';
+import { stabilizeRecognitionState } from './stableRecognition.js';
 
 const predictions = [
   { className: 'coke can', probability: 0.92 },
@@ -84,4 +86,55 @@ test('three independent predictions preserve fixed position and priority', () =>
       { position: 3, priority: 3, materialId: 'tissue' },
     ]
   );
+});
+
+test('the shipped classifier maps only confirmed class names to selectable material IDs', () => {
+  const metadata = JSON.parse(readFileSync(new URL(
+    '../../public/models/spaceee-material-v1/metadata.json', import.meta.url
+  ), 'utf8'));
+  const actual = Object.fromEntries(metadata.labels.map(className => {
+    const observation = adaptTeachableMachinePredictions(
+      [{ className, probability: 0.99 }], { requireExactNames: true }
+    );
+    assert.equal(observation.status, observation.materialId ? 'recognized' : 'unknown');
+    return [className, observation.materialId];
+  }));
+  assert.equal(metadata.labels.length, 15);
+  assert.deepEqual(actual, {
+    'Japanese Igusa': 'japanese-igusa',
+    'Oak Knotty E190': 'oak-knotty-e190',
+    'Split Marble Gray': 'split-marble-gray',
+    'Ametsuchi Linen': 'natsusobiku-ametsuchi-01',
+    ' Silver Metallic Finish': 'sekaido-silver-metallic-01',
+    Bamboo: 'bamboo-slat-01',
+    'Shoji Paper': 'daiso-shoji-paper-01',
+    'Cement 02 / EA6652K': 'cement-02-ea6652k',
+    Cork: 'cork',
+    'Wool Felt': 'wool-felt-01',
+    Jute: 'jute',
+    'Prague Tile': 'tilepark-prague-rf400',
+    'Acrylic Sheet': 'acrylic-sheet-01',
+    'Natural Rubber': 'natural-rubber-01',
+    'Black Transparent PVC': 'black-transparent-pvc-01',
+  });
+});
+
+test('empty predictions clear the slot without falling through to a material', () => {
+  for (const className of ['Empty', 'Background', 'Empty / Background']) {
+    const empty = adaptTeachableMachinePredictions(
+      [{ className, probability: 0.99 }, { className: 'Jute', probability: 0.8 }],
+      { position: 1, requireExactNames: true }
+    );
+    const otherPositions = ['Cork', 'Bamboo'].map((className, index) =>
+      adaptTeachableMachinePredictions([{ className, probability: 0.99 }], { position: index + 2 }));
+    const previous = stabilizeRecognitionState(null, [
+      adaptTeachableMachinePredictions([{ className: 'Jute', probability: 0.99 }]),
+      ...otherPositions,
+    ], 1);
+    const current = stabilizeRecognitionState(previous, [empty, ...otherPositions]);
+    assert.equal(current.positions[0].status, 'empty');
+    assert.equal(current.positions[0].materialId, null);
+    assert.equal(current.positions[0].pendingMaterialId, null);
+    assert.deepEqual(getDiscoverEligibility(current).positions, [1]);
+  }
 });
