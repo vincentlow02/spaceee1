@@ -2,15 +2,22 @@ import {getSpaceType} from '../exploration/spaceTypes.js';
 import {getMaterialById} from '../../lib/materials/materials.js';
 import {isGenerationId} from '../exploration/generationTrace.js';
 import {isConfirmedGenerationFailure} from '../exploration/generationRecovery.js';
+import {isExhibitionTerminalTimeoutKind} from './generationDeadlines.js';
 import {panViewKey,readPanPosition} from './panState.js';
 
 export const INITIAL_EXHIBITION_STATE = Object.freeze({
   stage:'selection',spaceType:null,materialIds:[],generationStatus:'idle',generationId:null,
 });
 
-// Unknown client outcomes remain recoverable; the backend is the authority.
+// Recoverable network blips may stay `generating`. Visible 90s timeout / needs_review
+// must leave `generating` so late publish cannot satisfy exhibition_generation_is_current.
 export function exhibitionGenerationStatus(generation) {
-  if (generation.status==='error') return isConfirmedGenerationFailure(generation.errorKind) ? 'error' : 'generating';
+  if (generation.status==='error') {
+    if (isConfirmedGenerationFailure(generation.errorKind) || isExhibitionTerminalTimeoutKind(generation.errorKind)) {
+      return 'error';
+    }
+    return 'generating';
+  }
   return {generating:'generating',saving:'saving',save_failed:'save_failed',success:'success',preview_ready:'preview_ready'}[generation.status] || null;
 }
 

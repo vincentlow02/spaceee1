@@ -69,8 +69,12 @@ test('a new material selection retains only a valid saved-result reference',()=>
 });
 
 test('unknown client outcomes keep checking the existing job; terminal backend states permit recovery',()=>{
-  for (const errorKind of ['unknown','timeout','offline','not_found']) {
+  for (const errorKind of ['unknown','offline','not_found']) {
     assert.equal(exhibitionGenerationStatus({status:'error',errorKind}),'generating');
+  }
+  // Visible 90s timeout / needs_review must leave generating so late publish cannot stay current.
+  for (const errorKind of ['request_timeout','needs_review','timeout']) {
+    assert.equal(exhibitionGenerationStatus({status:'error',errorKind}),'error');
   }
   assert.equal(exhibitionGenerationStatus({status:'error',errorKind:'failed'}),'error');
   assert.equal(exhibitionGenerationStatus({status:'save_failed'}),'save_failed');

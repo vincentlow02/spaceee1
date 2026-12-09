@@ -31,8 +31,8 @@ const RECOVERY_MESSAGES={
   rate_limited:'確認が混み合っています。しばらくしてからお試しください。',
   unavailable:'生成状況の確認が一時的に利用できません。',
   offline:'接続できません。ネットワークを確認してください。',
-  timeout:'生成結果はまだ確認できません。',
-  needs_review:'生成結果を確認できません。必要に応じてスタッフにお知らせください。',
+  timeout:'生成が時間内に完了しませんでした。リセットして再開できます。',
+  needs_review:'生成結果を確認できません。リセットして再開できます。問題が続く場合はスタッフへ。',
   failed:'空間をつくれませんでした。',
   save_failed:'画像を保存できませんでした。',
 };
@@ -393,6 +393,15 @@ export default function RemoteControl({healthTracking=false}) {
       }).catch(()=>({kind:'offline'}));
       if (!isCurrent()) return;
       const {kind,body}=outcome;
+      // After a visible timeout the shared session is already `error`; never re-enter result.
+      const timedOutLocally=generation.status==='error'
+        && ['request_timeout','needs_review','timeout'].includes(generation.errorKind);
+      if (screenRef.current.generationStatus==='error' || timedOutLocally) {
+        if (screenRef.current.generationStatus!=='error') {
+          publish({...screenRef.current,generationStatus:'error'});
+        }
+        return;
+      }
       if (kind==='preview_ready' && body.preview?.generationId===id) {
         if (owner?.id) removePendingGeneration(id,owner.id);
         setRecoveredPreview(body.preview);
@@ -403,7 +412,8 @@ export default function RemoteControl({healthTracking=false}) {
       } else {
         const retryAt=kind==='rate_limited' ? Date.now()+Math.min(300_000,outcome.retryAfterMs || 5000) : 0;
         setRecovery({id,attempt:recoveryAttempt,kind,retryAt});
-        if (['failed','save_failed','needs_review'].includes(kind) && screenRef.current.generationStatus!=='error') {
+        if (['failed','save_failed','needs_review','request_timeout','timeout'].includes(kind) &&
+            screenRef.current.generationStatus!=='error') {
           publish({...screenRef.current,generationStatus:'error'});
         }
         if (remaining>0 && ['timeout','offline','unavailable','not_found','rate_limited'].includes(kind)) {
@@ -415,7 +425,7 @@ export default function RemoteControl({healthTracking=false}) {
     window.addEventListener('online',resume);
     void recover(3);
     return ()=>{controller.abort();window.clearTimeout(timer);window.removeEventListener('online',resume);};
-  },[fallback,mode,screen.stage,screen.generationId,generation.status,owner?.id,publish,recoveryAttempt]);
+  },[fallback,mode,screen.stage,screen.generationId,generation.status,generation.errorKind,owner?.id,publish,recoveryAttempt]);
 
   useEffect(()=>{
     if (!sessionId.current || !generation.generationId) return;

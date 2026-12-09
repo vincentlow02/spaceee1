@@ -63,7 +63,8 @@ try {
     '202611250002_exhibition_controller','202611250003_exhibition_guardian',
     '202611250004_exhibition_api_admission','202611250005_exhibition_runtime',
     '202611250006_exhibition_dashboard_events','202611250007_exhibition_runtime_recovery',
-    '202611250009_exhibition_budget_operator']) await migration(name);
+    '202611250009_exhibition_budget_operator','202612090001_exhibition_unconfirmed_settle',
+    '202612090002_exhibition_manual_runtime_admission']) await migration(name);
   await first.query('set role service_role');
   await second.query('set role service_role');
 
@@ -128,6 +129,8 @@ try {
   assert.equal(await rpc(first,'set_exhibition_runtime_mode',owner,'paused'),true);
   assert.equal((await admit(second,...args())).status,'paused');
   assert.equal(await resume(first),true);
+  // Manual runtime: an expired provision window must not block running-mode admit.
+  await sql(admin,"update public.exhibition_runtime set starts_at=now()-interval '2 days', ends_at=now()-interval '1 day'");
 
   // Prove the attempt insertion and dispatch marker are one transaction.
   await admin.query(`alter table public.exhibition_api_attempts add constraint fixture_reject_write check (false)`);
@@ -157,24 +160,56 @@ try {
     assert.equal(await reserve(first,...args(id)),'reserved');
     return id;
   }
+  console.log('PASS expired provision window does not gate running-mode admit');
+
   const timedOut=await enter();
   const timeoutAttempt=await admit(first,...args(timedOut));
   assert.equal(timeoutAttempt.status,'admitted');
-  await rpc(first,'finish_guarded_exhibition_attempt',timeoutAttempt.attemptId,timedOut,'unknown',null,{},false,'QWEN_TIMEOUT');
+  assert.equal(await rpc(first,'finish_guarded_exhibition_attempt',timeoutAttempt.attemptId,timedOut,'unknown',null,{},false,'QWEN_TIMEOUT'),true);
+  assert.equal(await rpc(first,'finish_guarded_exhibition_attempt',timeoutAttempt.attemptId,timedOut,'unknown',null,{},false,'QWEN_TIMEOUT'),true);
   await sql(first,"update public.generation_jobs set status='needs_review',error_code='QWEN_TIMEOUT' where generation_id=$1",timedOut);
+  assert.equal(await value(admin,"select exhibition_release->>'reason' as value from public.generation_jobs where generation_id=$1",timedOut),'provider_unconfirmed');
+  assert.equal(await value(admin,'select cost_status as value from public.exhibition_api_attempts where generation_id=$1',timedOut),'unknown');
+  assert.equal(await value(admin,'select reserved_cost_micros::int as value from public.exhibition_api_attempts where generation_id=$1',timedOut),1);
   await apply(selection,true);
   assert.equal((await apply(materials)).status,'ok');
   const held=randomUUID();
   assert.equal((await apply({...generationState,generationId:held})).status,'ok');
-  assert.equal(await reserve(first,...args(held)),'occupied');
-  assert.equal(await value(admin,'select cost_status as value from public.exhibition_api_attempts where generation_id=$1',timedOut),'unknown');
-  const inspected=await value(admin,'select updated_at::text as value from public.generation_jobs where generation_id=$1',timedOut);
-  assert.equal(await rpc(admin,'release_reviewed_exhibition_generation',timedOut,inspected,'Fixture upstream and server confirmed ended'),false);
-  await rpc(first,'set_exhibition_runtime_mode',owner,'paused');
-  assert.equal(await rpc(admin,'review_guarded_exhibition_dispatch',owner,timedOut,timeoutAttempt.attemptId,inspected,'fixture_ended_001'),true);
-  assert.equal(await resume(first),true);
+  // Settled unknown frees occupancy for a different generation_id; same id stays non-repayable.
   assert.equal(await reserve(first,...args(held)),'reserved');
-  const budgetRace=await Promise.all([admit(first,...args(held)),admit(second,...args(held))]);
+  assert.equal(await reserve(first,...args(timedOut)),'duplicate');
+  // Leave held dispatched to prove in-flight attempts still occupy the exhibition.
+  const heldAttempt=await admit(first,...args(held));
+  assert.equal(heldAttempt.status,'admitted');
+  const contender=randomUUID();
+  assert.equal((await apply({...generationState,generationId:contender})).status,'ok');
+  assert.equal(await reserve(first,...args(contender)),'occupied');
+  // Admit-time dual gate: prove admit rejects independently of reserve by
+  // installing a reserved-shaped probe job while held stays dispatched.
+  const admitProbe=randomUUID();
+  assert.equal((await apply({...generationState,generationId:admitProbe})).status,'ok');
+  assert.equal(await reserve(first,...args(admitProbe)),'occupied');
+  await sql(admin,"select set_config('spaceee.guardian_reserve','on',true)");
+  await sql(admin,
+    'insert into public.generation_jobs(generation_id,owner_id,planner_mode,status,experience_id) values($1,$2,$3,$4,$5)',
+    admitProbe,owner,'direct','running',experience);
+  assert.equal((await admit(first,...args(admitProbe))).status,'occupied');
+  await sql(admin,
+    `update public.generation_jobs
+       set abandoned_at=clock_timestamp(),
+           exhibition_release=jsonb_build_object('reason','dismissed_before_reservation','released_at',clock_timestamp())
+     where generation_id=$1`,
+    admitProbe);
+  await apply(selection,true);
+  const inspected=await value(admin,'select updated_at::text as value from public.generation_jobs where generation_id=$1',held);
+  assert.equal(await rpc(admin,'release_reviewed_exhibition_generation',held,inspected,'Fixture upstream and server confirmed ended'),false);
+  await rpc(first,'set_exhibition_runtime_mode',owner,'paused');
+  assert.equal(await rpc(admin,'review_guarded_exhibition_dispatch',owner,held,heldAttempt.attemptId,inspected,'fixture_ended_001'),true);
+  assert.equal(await resume(first),true);
+  assert.equal((await apply(materials)).status,'ok');
+  assert.equal((await apply({...generationState,generationId:contender})).status,'ok');
+  assert.equal(await reserve(first,...args(contender)),'reserved');
+  const budgetRace=await Promise.all([admit(first,...args(contender)),admit(second,...args(contender))]);
   assert.deepEqual(budgetRace.map(x=>x.status),['budget','budget']);
   const runningVersion=await runtimeVersion();
   assert.equal(await updateBudget(admin,runningVersion,3,2),'pause_required');
@@ -203,7 +238,7 @@ try {
   assert.equal(await value(admin,'select reserved_cost_micros::int as value from public.exhibition_api_attempts where generation_id=$1',timedOut),1);
   assert.equal(await value(admin,'select cost_status as value from public.exhibition_api_attempts where generation_id=$1',timedOut),'unknown');
   assert.equal(await resume(first),true);
-  assert.equal((await admit(first,...args(held))).status,'budget');
+  assert.equal((await admit(first,...args(contender))).status,'budget');
   assert.equal(await rpc(first,'set_exhibition_runtime_mode',owner,'paused'),true);
   assert.equal(await updateBudget(admin,await runtimeVersion(),3,3),'updated');
   assert.equal(await resume(first),true);
@@ -212,14 +247,27 @@ try {
   const oldRuntimeVersion=await runtimeVersion();
   await first.query('begin');
   assert.equal(await rpc(first,'set_exhibition_runtime_mode',owner,'stopped'),true);
-  const contender=admit(second,...args(held));
+  const stoppedAdmit=admit(second,...args(contender));
   await first.query('commit');
-  assert.equal((await contender).status,'paused');
+  assert.equal((await stoppedAdmit).status,'paused');
   assert.equal(await resume(second,oldRuntimeVersion),false);
   assert.equal(await rpc(second,'set_exhibition_runtime_mode',owner,'paused'),true);
   assert.equal(await value(admin,'select mode as value from public.exhibition_runtime where id'),'stopped');
-  assert.equal(await value(admin,'select status as value from public.generation_jobs where generation_id=$1',held),'failed');
+  assert.equal(await value(admin,'select status as value from public.generation_jobs where generation_id=$1',contender),'failed');
   assert.equal(await value(admin,'select count(*)::int as value from public.exhibition_api_attempts'),2);
+  // late-reject path: elevate caps so a completed attempt can be occupancy-released without publish.
+  await rpc(first,'set_exhibition_runtime_mode',owner,'paused');
+  assert.equal(await updateBudget(admin,await runtimeVersion(),20,20),'updated');
+  assert.equal(await resume(first),true);
+  const lateId=await enter();
+  const lateAttempt=await admit(first,...args(lateId));
+  assert.equal(lateAttempt.status,'admitted');
+  assert.equal(await rpc(first,'finish_guarded_exhibition_attempt',lateAttempt.attemptId,lateId,'completed',
+    'fixture-late',{image_count:1,reported_image_count:1},true,null),true);
+  assert.equal(await rpc(first,'release_guarded_exhibition_occupancy',lateId,'provider_late_rejected'),true);
+  assert.equal(await value(admin,"select exhibition_release->>'reason' as value from public.generation_jobs where generation_id=$1",lateId),'provider_late_rejected');
+  await assert.rejects(preview(lateId,experience),/cannot publish/);
+  console.log('PASS provider_late_rejected frees occupancy without publishing');
   const afterStop=(await admin.query('select revision,experience_id from public.exhibition_remote_session')).rows[0];
   revision=Number(afterStop.revision);experience=afterStop.experience_id;
   assert.equal(await resume(first),true);

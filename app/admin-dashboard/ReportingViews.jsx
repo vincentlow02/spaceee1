@@ -153,8 +153,9 @@ export function ApiUsage({ demo, period, openVisit }) {
   const activity=groupActivity(priced.map(attempt=>({startedAt:attempt.startedAt,attempt})),period);
   const unpriced=dispatched.filter(attempt=>latestCost(attempt)==null);
   const ledgerLimited=demo.limitedSources?.includes('attempts');
-  const budgetRows=all.filter(attempt=>attempt.status!=='not_dispatched'&&(!demo.real||attempt.source==='ledger'&&demo.runtime?.startsAt!=null
-    && attempt.startedAt>=demo.runtime.startsAt&&attempt.startedAt<demo.runtime.endsAt));
+  // Exhibition total covers the full ledger for this installation; do not clip by provision window.
+  const budgetRows=all.filter(attempt=>attempt.status!=='not_dispatched'
+    && (!demo.real || attempt.source==='ledger'));
   const windowCosts=budgetRows.map(latestCost).filter(cost=>cost!=null);
   const dayCosts=budgetRows.filter(attempt=>utcDayKey(attempt.startedAt)===today).map(latestCost).filter(cost=>cost!=null);
   const sumKnown=values=>values.length?values.reduce((total,cost)=>total+cost,0):null;

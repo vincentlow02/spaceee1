@@ -8,11 +8,16 @@ import { recordGenerationMilestone } from './generationMilestones.js';
 import { LATENCY_AUDIT_HEADER, browserLatencyTrace, storeBackendLatencyEvents } from './latencyAudit.js';
 import { exhibitionPreviewUrl } from '../exhibition/previewState.js';
 import {
+  EXHIBITION_DEADLINE_HEADER,
+  EXHIBITION_FETCH_TIMEOUT_MS,
+  EXHIBITION_VISIBLE_TIMEOUT_MS,
+} from '../exhibition/generationDeadlines.js';
+import {
   canRecheckStatus, dismissPendingGeneration, isConfirmedGenerationFailure, pendingForOwner, pendingInlineGeneration, pollExistingGeneration,
   recordGenerationDismissal, removePendingGeneration, savePendingGeneration, waitForStatus,
 } from './generationRecovery.js';
 
-const generationTimeoutMs = 250_000;
+const workspaceGenerationTimeoutMs = 250_000;
 const statusTimeoutMs = 15_000;
 const statusRetryDelayMs = 10_000;
 const historyGuard = 'spaceeeGenerationGuard';
@@ -96,6 +101,7 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
   }
 
   function applySavedResult(result, record, persistentJobsEnabled, source='inline') {
+    if (record?.visibleTimedOut) return false;
     if (result?.serverPersisted !== true || typeof result.imageUrl !== 'string' || !result.imageUrl.trim()) {
       return showFailure(record,'saved_without_result');
     }
@@ -114,6 +120,7 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
   }
 
   function applyPreviewResult(result,record,persistentJobsEnabled) {
+    if (record?.visibleTimedOut) return false;
     if (result?.previewReady!==true || result.imageUrl!==exhibitionPreviewUrl(record.generationId) ||
         !Number.isFinite(result.previewExpiresAt) || result.previewExpiresAt<=Date.now()) {
       return showFailure(record,'failed','PREVIEW_UNAVAILABLE');
@@ -129,8 +136,10 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
 
   async function generate(snapshot, version, persistence, {clickStartedAt=null,confirmGeneration}={}) {
     if (activeRecordRef.current || requestRef.current || !snapshot) return false;
+    const exhibitionTiming=exhibitionMode || ownerOnly;
+    const fetchTimeoutMs=exhibitionTiming ? EXHIBITION_FETCH_TIMEOUT_MS : workspaceGenerationTimeoutMs;
     let record = {generationId:createGenerationId(),spaceId:persistence.spaceId,
-      snapshot,version,persistence,mode:'inline',createdAt:Date.now(),clickStartedAt};
+      snapshot,version,persistence,mode:'inline',createdAt:Date.now(),clickStartedAt,visibleTimedOut:false};
     const controller = new AbortController();
     requestRef.current = controller;
     activeRecordRef.current = record;
@@ -143,6 +152,18 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
     }});
     let requestSpan;
     let submitted = false;
+    let visibleTimer=null;
+    const visibleDeadlineAt=exhibitionTiming ? Date.now()+EXHIBITION_VISIBLE_TIMEOUT_MS : null;
+    if (exhibitionTiming) {
+      // Show the 90s timeout without aborting the fetch yet, so the server can settle.
+      visibleTimer=window.setTimeout(()=>{
+        if (controller.signal.aborted) return;
+        if (activeRecordRef.current?.generationId!==record.generationId) return;
+        record={...record,visibleTimedOut:true};
+        activeRecordRef.current=record;
+        showFailure(record,'request_timeout');
+      }, Math.max(1, visibleDeadlineAt-Date.now()));
+    }
     try {
       if (!window.history.state?.[historyGuard]) {
         window.history.pushState({[historyGuard]:true}, '', window.location.href);
@@ -195,9 +216,10 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
         method:'POST',
         headers:{'Content-Type':'application/json',...(exhibitionMode?{'Accept':'application/x-ndjson'}:{}),
           ...(ownerOnly?{'X-Spaceee-Exhibition-Control':'1'}:{}),...(audit?{[LATENCY_AUDIT_HEADER]:'1'}:{}),
+          ...(visibleDeadlineAt!=null?{[EXHIBITION_DEADLINE_HEADER]:String(visibleDeadlineAt)}:{}),
           [GENERATION_TRACE_HEADER]:record.generationId},
         body:JSON.stringify({snapshot,persistence,...(experienceId && {experienceId})}),
-        signal:AbortSignal.any([controller.signal,AbortSignal.timeout(generationTimeoutMs)]),
+        signal:AbortSignal.any([controller.signal,AbortSignal.timeout(fetchTimeoutMs)]),
       });
       audit?.record('request','latency.request_to_headers','completed',{
         durationMs:performance.now()-record.traceStartedAt,metadata:{http_status:response.status},
@@ -205,13 +227,14 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
       let result, responseStatus=response.status, responseOk=response.ok, persistentJobsEnabled=response.headers.get('X-Spaceee-Persistent-Jobs') === 'enabled';
       if (response.headers.get('content-type')?.includes('application/x-ndjson')) {
         const terminal=await readGenerationEvents(response,event=>{
-          if (event.generationId!==record.generationId || controller.signal.aborted) return;
+          if (event.generationId!==record.generationId || controller.signal.aborted || record.visibleTimedOut) return;
           if (audit && event.type==='generation_started') {
             audit.record('request','latency.request_to_stream_start','completed',{durationMs:performance.now()-record.traceStartedAt});
           }
           if (audit && event.type==='latency_audit') storeBackendLatencyEvents(record.generationId,event.events);
           if (event.type==='preview_ready' && typeof event.imageUrl==='string' && typeof event.ticket==='string') {
             if (!trustedPreview(event.imageUrl) || event.ticket.length>32000) return;
+            if (record.visibleTimedOut) return;
             recordGenerationMilestone(record.generationId,'preview_received',record.traceStartedAt);
             record={...record,previewImageUrl:event.imageUrl,saveTicket:event.ticket};
             try {sessionStorage.setItem(previewKey,JSON.stringify({generationId:record.generationId,ownerId:record.ownerId,
@@ -225,6 +248,11 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
         persistentJobsEnabled=terminal.persistentJobsEnabled;
       } else result = await response.json();
       if (controller.signal.aborted) return false;
+      if (record.visibleTimedOut) {
+        // Keep the timeout UX; never re-enter a normal result after the visible deadline.
+        if (result?.needsReview) return false;
+        return false;
+      }
       const correlated = response.headers.get(GENERATION_TRACE_HEADER) === record.generationId;
       if (ownerOnly && correlated && responseOk && responseStatus!==202 && result?.previewReady===true) {
         requestSpan.complete({metadata:{http_status:responseStatus,provider_request_id:result.requestId || null}});
@@ -248,6 +276,7 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
       return showFailure(record,'unknown');
     } catch (error) {
       if (controller.signal.aborted) return false;
+      if (record.visibleTimedOut) return false;
       const code=error.name === 'TimeoutError' ? 'REQUEST_TIMED_OUT' : 'REQUEST_NETWORK_FAILED';
       requestSpan?.fail(code);
       if (submitted) recordGenerationMilestone(record.generationId,'request_interrupted',record.traceStartedAt,{errorCode:code});
@@ -258,6 +287,7 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
       if (!submitted) return showFailure(record,'failed');
       return showFailure(record,error.name === 'TimeoutError' ? 'request_timeout' : 'unknown');
     } finally {
+      if (visibleTimer!=null) window.clearTimeout(visibleTimer);
       if (requestRef.current === controller) requestRef.current = null;
     }
   }
@@ -271,7 +301,7 @@ export function useSpaceGeneration({exhibitionMode=false,ownerOnly=false,restore
     try {
       const response=await fetch('/api/generation-jobs/retry-save',{method:'POST',
         headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket:record.saveTicket}),
-        signal:AbortSignal.any([controller.signal,AbortSignal.timeout(generationTimeoutMs)])});
+        signal:AbortSignal.any([controller.signal,AbortSignal.timeout(workspaceGenerationTimeoutMs)])});
       const result=await response.json();
       if (controller.signal.aborted) return false;
       if (response.ok && result.serverPersisted===true) return applySavedResult(result,record,true,'save_retry');

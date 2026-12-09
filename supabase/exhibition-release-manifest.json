@@ -22,7 +22,9 @@
     "202611250006_exhibition_dashboard_events.sql",
     "202611250007_exhibition_runtime_recovery.sql",
     "202611250008_exhibition_display_broadcast.sql",
-    "202611250009_exhibition_budget_operator.sql"
+    "202611250009_exhibition_budget_operator.sql",
+    "202612090001_exhibition_unconfirmed_settle.sql",
+    "202612090002_exhibition_manual_runtime_admission.sql"
   ],
   "excludedHistoricalMigrations": {
     "202611090001_testing_account_generation_exemption.sql": "Requires an existing production identity. The exhibition does not grant a budget exemption.",

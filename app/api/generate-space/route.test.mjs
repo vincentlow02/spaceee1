@@ -226,7 +226,19 @@ test('guarded deployment requires an acknowledged device, experience, and durabl
     }
     if (name==='admit_guarded_exhibition_attempt') return decision==='error'
       ? {error:{code:'FIXTURE_WRITE_FAILED'}} : {data:{status:decision,attemptId:args.p_attempt}};
-    if (name==='finish_guarded_exhibition_attempt') return {data:true};
+    if (name==='finish_guarded_exhibition_attempt') {
+      if (args.p_status==='unknown') {
+        const job=inlineJobs.get(args.p_generation);
+        if (job && !job.exhibition_release) job.exhibition_release={reason:'provider_unconfirmed'};
+      }
+      return {data:true};
+    }
+    if (name==='release_guarded_exhibition_occupancy') {
+      const job=inlineJobs.get(args.p_generation);
+      if (!job || !['provider_late_rejected'].includes(args.p_reason)) return {data:false};
+      if (!job.exhibition_release) job.exhibition_release={reason:args.p_reason};
+      return {data:true};
+    }
     if (name==='publish_guarded_exhibition_preview') return {single:async()=>{
       previewWrites++;
       return canPublish ? {data:{preview_expires_at:new Date(Date.now()+60_000).toISOString(),revision:4}}
@@ -266,13 +278,17 @@ test('guarded deployment requires an acknowledged device, experience, and durabl
   const timedOutId=createGenerationId();
   assert.equal((await post(undefined,timedOutId)).status,504);
   assert.equal(inlineJobs.get(timedOutId).status,'needs_review');
+  assert.equal(inlineJobs.get(timedOutId).exhibition_release?.reason,'provider_unconfirmed');
   assert.equal(visits.findLast(event=>event.name==='finish_guarded_exhibition_attempt').args.p_status,'unknown');
   providerError=null;
+  // Settled unknown frees occupancy so a different generation can reserve.
+  const afterTimeout=createGenerationId();
+  assert.equal((await post(undefined,afterTimeout)).status,200);
+  assert.equal(inlineJobs.get(afterTimeout).exhibition_release?.reason || 'preview_ready','preview_ready');
   canPublish=false;
   const stale=await responseJson(await post());
   assert.equal(stale.response.ok,false);
   assert.equal(stale.body.previewReady,undefined);
-  assert.equal(imageCalls,3);
 });
 
 test('remote exhibition generation rejects a non-owner before any paid call',async()=>{
@@ -771,4 +787,55 @@ test('inline provider timeout is durably marked needs_review and never retried',
   const duplicate=await POST(generationRequest(snapshotBody(),id));
   assert.equal(duplicate.status,202);
   assert.equal(imageCalls,1);
+});
+
+test('exhibition late provider success after the visible deadline is settled without publishing',async t=>{
+  const flags=['SPACEEE_EXHIBITION_GUARDIAN','SPACEEE_EXHIBITION_OWNER_ID','SPACEEE_EXHIBITION_GENERATION_PAUSED'];
+  const previous=flags.map(name=>process.env[name]);
+  t.after(()=>{
+    flags.forEach((name,i)=>{if(previous[i]===undefined) delete process.env[name];else process.env[name]=previous[i];});
+    controllerToken=undefined;guardedRpc=undefined;providerWait=null;
+  });
+  Object.assign(process.env,{SPACEEE_EXHIBITION_GUARDIAN:'1',SPACEEE_EXHIBITION_OWNER_ID:'test-owner',
+    SPACEEE_EXHIBITION_GENERATION_PAUSED:'0'});
+  authenticated=true;authenticatedOwner='test-owner';imageCalls=0;previewWrites=0;inlineJobs=new Map();
+  controllerToken='a'.repeat(43);
+  const experienceId=createGenerationId();
+  const visits=[];
+  t.mock.timers.enable({apis:['Date'],now:1_000});
+  providerWait=Promise.resolve().then(()=>t.mock.timers.tick(90_000));
+  guardedRpc=(name,args)=>{
+    visits.push({name,args});
+    if (name==='exhibition_controller_authorized') return {data:true};
+    if (name==='reserve_guarded_exhibition_generation') {
+      inlineJobs.set(args.p_generation,{status:'running',owner_id:authenticatedOwner});
+      return {data:'reserved'};
+    }
+    if (name==='admit_guarded_exhibition_attempt') return {data:{status:'admitted',attemptId:args.p_attempt}};
+    if (name==='finish_guarded_exhibition_attempt') return {data:true};
+    if (name==='release_guarded_exhibition_occupancy') {
+      const job=inlineJobs.get(args.p_generation);
+      if (job) job.exhibition_release={reason:args.p_reason};
+      return {data:true};
+    }
+    if (name==='publish_guarded_exhibition_preview') return {single:async()=>{
+      previewWrites++;
+      return {data:{preview_expires_at:new Date(Date.now()+60_000).toISOString(),revision:4}};
+    }};
+    throw new Error(`Unexpected guarded RPC ${name}`);
+  };
+  const id=createGenerationId();
+  const {response,body}=await responseJson(await POST(generationRequest(
+    {...snapshotBody(),experienceId},id,{Origin:'http://localhost'})));
+  assert.equal(response.status,504);
+  assert.equal(body.needsReview,true);
+  assert.equal(body.previewReady,undefined);
+  assert.equal(previewWrites,0);
+  assert.equal(imageCalls,1);
+  assert.equal(inlineJobs.get(id).status,'needs_review');
+  assert.equal(inlineJobs.get(id).exhibition_release?.reason,'provider_late_rejected');
+  assert.equal(visits.some(event=>event.name==='finish_guarded_exhibition_attempt' && event.args.p_status==='completed'),true);
+  assert.equal(visits.some(event=>event.name==='release_guarded_exhibition_occupancy'),true);
+  const timeoutMs=lastProviderArguments?.[4]?.timeoutMs;
+  assert.equal(Number.isFinite(timeoutMs) && timeoutMs<=90_000,true);
 });

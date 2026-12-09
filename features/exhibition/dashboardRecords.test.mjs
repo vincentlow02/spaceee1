@@ -49,6 +49,18 @@ test('ledger wins over traces; session end and unknown cost remain independent',
   assert.equal(result.attempts.length,1);
   assert.equal(latestCost(result.attempts[0]),null);
   assert.equal(result.attempts[0].reserved,0.025);
+  assert.equal(result.unresolved.length,1);
+});
+
+test('provider_unconfirmed release keeps unknown cost but clears operator unresolved occupancy',()=>{
+  const result=normalizeDashboard({...scenario,
+    experiences:[{experience_id:'e1',status:'exited',stage:'generation',generation_id:'g1',started_at:stamp,ended_at:stamp}],
+    attempts:[{attempt_id:'a1',generation_id:'g1',experience_id:'e1',status:'unknown',dispatched_at:stamp,reserved_cost_micros:25000,cost_status:'unknown'}],
+    jobs:[{...job('g1',null,'needs_review'),exhibition_release:{reason:'provider_unconfirmed'}}],
+  });
+  assert.equal(result.attempts[0].reserved,0.025);
+  assert.equal(latestCost(result.attempts[0]),null);
+  assert.equal(result.unresolved.length,0);
 });
 
 test('JST reporting day differs from UTC budget day at 15:00 UTC',()=>{

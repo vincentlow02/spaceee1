@@ -44,9 +44,12 @@ export async function executeDirectMaterialGenerationPipeline({
   const imageSpan=trace.span('image','image.generate');
   let qwenResult;
   try {
+    const providerTimeoutMs=dependencies.getProviderTimeoutMs?.() ?? dependencies.providerTimeoutMs;
     qwenResult=await dependencies.generateQwenImage(promptResult.prompt,trace,prepared.snapshot.spaceType,
       undefined,{request:prepared.directMaterialGeneration.request,...(dependencies.latencyAudit && {auditLatency:true}),
-        ...(beforeProvider && {beforeProvider}),baseImageMetadata:{
+        ...(beforeProvider && {beforeProvider}),
+        ...(Number.isFinite(providerTimeoutMs) && {timeoutMs:providerTimeoutMs}),
+        baseImageMetadata:{
         path:prepared.directMaterialGeneration.imageManifest[0].path,sha256:prepared.directMaterialGeneration.imageManifest[0].sha256,
         spaceType:prepared.snapshot.spaceType,
       }});

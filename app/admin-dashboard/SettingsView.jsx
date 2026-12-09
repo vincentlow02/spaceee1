@@ -70,9 +70,9 @@ function RealSettings({demo,refresh,online}) {
       <Section title="Budget configuration" note="Persisted limits · daily budget uses UTC">
         <div className={styles.panelBody}><Definitions rows={[
           ['Daily limit',money(demo.limits?.daily,3)],['Exhibition limit',money(demo.limits?.total,3)],
-          ['Window opens · JST',formatStamp(demo.runtime?.startsAt)],['Window ends · JST',formatStamp(demo.runtime?.endsAt)],
+          ['Provisioned from · JST',formatStamp(demo.runtime?.startsAt)],['Provisioned until · JST',formatStamp(demo.runtime?.endsAt)],
         ]}/></div>
-        <p className={styles.panelNote}>Budget edits and terminal provider review require database operator access. Controller authorization is performed on the target iPad in Connection Management.</p>
+        <p className={styles.panelNote}>Open and close the exhibition with Start / Pause / Stop. Provision timestamps are ledger metadata only and do not gate generation. Budget edits and terminal provider review require database operator access. Controller authorization is performed on the target iPad in Connection Management.</p>
       </Section>
     </div>
     <Section title="Unresolved provider attempts" note="Keep the reservation until a database operator verifies independent evidence that the upstream request ended.">

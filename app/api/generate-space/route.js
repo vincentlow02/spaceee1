@@ -23,9 +23,18 @@ import { isOwner,isSameOrigin } from '@/features/exhibition/sessionSecurity';
 import { LATENCY_AUDIT_HEADER, latencyAuditEvents } from '@/features/exploration/latencyAudit';
 import {findOwnerExhibitionSession,publishExhibitionPreview} from '@/lib/supabase/exhibitionPreviews';
 import {exhibitionPreviewResult} from '@/features/exhibition/previewState';
-import {admitGuardedAttempt,exhibitionBroadcastChannel,finishGuardedAttempt,guardianDeploymentEnabled,requireControllerDevice,reserveGuardedGeneration} from '@/lib/supabase/exhibitionGuardian';
+import {admitGuardedAttempt,exhibitionBroadcastChannel,finishGuardedAttempt,guardianDeploymentEnabled,releaseGuardedOccupancy,requireControllerDevice,reserveGuardedGeneration} from '@/lib/supabase/exhibitionGuardian';
+import {
+  EXHIBITION_DEADLINE_HEADER,
+  exhibitionDeadlineExceeded,
+  remainingProviderTimeoutMs,
+  resolveExhibitionDeadlineAt,
+} from '@/features/exhibition/generationDeadlines';
 
 export const runtime = 'nodejs';
+// Keep the platform ceiling above the default non-exhibition 120s provider abort
+// so workspace settlement is not cut off. Exhibition enforces a 90s visible
+// deadline in-process rather than lowering this shared route limit to 120.
 export const maxDuration = 240;
 let receivedGenerationRequest=false;
 
@@ -60,6 +69,9 @@ export async function POST(request) {
   const guarded=guardianDeploymentEnabled();
   if (guarded && !isSameOrigin(request)) return Response.json({status:'failed',errorCode:'ORIGIN_REQUIRED'},{status:403});
   const exhibition=guarded || request.headers.get('X-Spaceee-Exhibition-Control')==='1';
+  const exhibitionDeadlineAt=exhibition
+    ? resolveExhibitionDeadlineAt(request.headers.get(EXHIBITION_DEADLINE_HEADER))
+    : null;
   let previewDb,previewSession,deferPreviewWork,controllerHash;
   if (exhibition) {
     const tasks=[];
@@ -101,6 +113,11 @@ export async function POST(request) {
         ...input,controllerHash,sessionId:previewSession.session_id,
       }),
       finishExhibitionAttempt:input=>finishGuardedAttempt(previewDb,input),
+      releaseExhibitionOccupancy:input=>releaseGuardedOccupancy(previewDb,input),
+    }),
+    ...(exhibition && {
+      getProviderTimeoutMs:()=>remainingProviderTimeoutMs(exhibitionDeadlineAt),
+      exhibitionDeadlineExceeded:()=>exhibitionDeadlineExceeded(exhibitionDeadlineAt),
     }),
     createTrace: generationId => createGenerationTrace({
       generationId,
@@ -144,6 +161,9 @@ export async function POST(request) {
         previewSession=session;
       },
       publishExhibitionPreview:async ({generationId,snapshot,payload,trace,experienceId})=>{
+        if (exhibitionDeadlineExceeded(exhibitionDeadlineAt)) {
+          throw Object.assign(new Error('Exhibition generation timed out before publish.'),{code:'EXHIBITION_DEADLINE_EXCEEDED'});
+        }
         const preview=await publishExhibitionPreview(previewDb,previewSession,generationId,snapshot,payload.imageUrl,experienceId);
         if (preview.displayHash) {
           const notify=async()=>{

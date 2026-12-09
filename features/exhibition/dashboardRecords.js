@@ -129,9 +129,11 @@ export function normalizeDashboard({runtime,session,experiences,attempts,version
       type:'Error',message:event.event_type,detail:event.error_code,generationId:event.generation_id,
     })),
   ].sort((a,b)=>b.at-a.at);
+  const occupancyReleased=new Set(['provider_terminal_reviewed','provider_unconfirmed','provider_late_rejected']);
   const unresolved=ledger.filter(attempt=>{
     const job=jobById.get(attempt.generationId);
-    return ['dispatched','unknown'].includes(attempt.status)&&job?.exhibition_release?.reason!=='provider_terminal_reviewed';
+    return ['dispatched','unknown'].includes(attempt.status)
+      && !occupancyReleased.has(job?.exhibition_release?.reason);
   }).map(attempt=>({
     attemptId:attempt.id,generationId:attempt.generationId,experienceId:attempt.experienceId,
     jobUpdatedAt:jobById.get(attempt.generationId)?.updated_at??null,

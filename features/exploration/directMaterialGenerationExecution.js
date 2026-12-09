@@ -307,6 +307,20 @@ export async function executeDirectMaterialGeneration(request, dependencies) {
     if (audit) providerReadyAt=performance.now();
     console.info('spaceee.timing',JSON.stringify({generationId,event:'qwen_complete',at:Date.now()}));
     generationSpan.complete({metadata:{result_state:'provider_image_ready'}});
+    if (dependencies.exhibitionDeadlineExceeded?.()) {
+      // Provider evidence may already be finished as completed. Never publish after
+      // the visible deadline; free occupancy without clearing reserved unknown/estimated cost.
+      if (dependencies.releaseExhibitionOccupancy) {
+        await dependencies.releaseExhibitionOccupancy({generationId,reason:'provider_late_rejected'});
+      }
+      jobStatus = jobRepository ? 'needs_review' : null;
+      jobErrorCode = 'EXHIBITION_DEADLINE_EXCEEDED';
+      record('generation','generation.needs_review','failed',{errorCode:'EXHIBITION_DEADLINE_EXCEEDED'});
+      return await response({
+        error:'The exhibition generation timed out before the result could be shown.',
+        needsReview:true,
+      },504);
+    }
     if (dependencies.publishExhibitionPreview) {
       const span=audit ? trace.span('image','latency.preview_asset_ready') : null;
       try {

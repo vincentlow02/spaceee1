@@ -1,6 +1,10 @@
 # Exhibition generation recovery
 
-For a Guardian installation with `202611250007_exhibition_runtime_recovery.sql`, use the [guarded operator recovery runbook](./architecture/EXHIBITION_OPERATIONS_RUNBOOK.md#人工审核释放). The procedure below applies to legacy reservations.
+For a Guardian installation with `202611250007_exhibition_runtime_recovery.sql`, `202612090001_exhibition_unconfirmed_settle.sql`, and `202612090002_exhibition_manual_runtime_admission.sql`, settled `unknown` attempts receive `exhibition_release.reason=provider_unconfirmed` automatically and no longer block the next generation while keeping reserved unknown cost. Admission follows Owner Start/Pause/Stop only; `starts_at`/`ends_at` do not gate generation. Use the [guarded operator recovery runbook](./architecture/EXHIBITION_OPERATIONS_RUNBOOK.md#人工审核释放) only for crash leftovers still in `dispatched`. The procedure below applies to legacy reservations.
+
+### Rollback note for `202612090001_exhibition_unconfirmed_settle.sql`
+
+The pre-04B `exhibition_has_unresolved_dispatch` (from `202611250007`) treats any attempt with `status in ('dispatched','unknown')` as unresolved unless `exhibition_release->>'reason' is not distinct from 'provider_terminal_reviewed'`. Therefore restoring only that older function definition makes existing rows with `provider_unconfirmed` or `provider_late_rejected` **unresolved again** and will re-block new reservations. A safe rollback must either keep the occupancy-released predicate that recognizes those reasons, or leave the release JSON in place and accept that replaying the old function alone is **not** a no-impact rollback. Do not delete attempt ledger rows to “clear” the block.
 
 The exhibition reservation permits one active generation per database. Confirmed failures release the reservation through their terminal status. While a result is unknown, the browser checks the original generation ID. On Return to Home, the paired controller clears the visible selection and records dismissal. If acknowledgement is unavailable, it retains the ID locally and retries the dismissal before submitting a new generation.
 
