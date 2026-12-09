@@ -1,7 +1,25 @@
--- SPACEEE Phase 04E — SELECT-only production preflight
+-- SPACEEE Phase 05A — SELECT-only production preflight (Owner)
+--
+-- Where to run:
+--   1) Open https://supabase.com/dashboard
+--   2) Select project ref tjtiwumzsjeozqbzyzef (verify the ref in the URL)
+--   3) Left nav → SQL → SQL Editor → New query
+--   4) Paste THIS ENTIRE FILE and click Run
+--
+-- Rules:
+--   SELECT-only. Do not INSERT/UPDATE/DELETE/CREATE/ALTER/DROP.
+--   Do not paste service_role keys, DB passwords, JWTs, or connection strings into chat.
+--
+-- Paste back for review:
+--   - postgres_version
+--   - migration version/name list
+--   - which of admit/finish/has_unresolved/release_* functions exist
+--   - admit + has_unresolved + finish definition text (ok to paste; no secrets)
+--   - runtime mode + daily/exhibition/attempt micros
+--   - attempt status counts + unresolved_occupied + billable_micros
+--
 -- Project ref expected: tjtiwumzsjeozqbzyzef
--- Run in Supabase SQL Editor. Do not INSERT/UPDATE/DELETE/CREATE/ALTER/DROP.
--- Do not paste credentials into chat logs.
+
 
 -- 1) PostgreSQL version
 select version() as postgres_version;
