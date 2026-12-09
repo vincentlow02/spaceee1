@@ -366,7 +366,9 @@ test('controller and display remain synchronized across reload and a mocked gene
   } finally {await controller.close();await screen.close();}
 });
 
-test('a refreshed controller recovers an unknown generation without a new paid request',async({browser,baseURL})=>{
+test('a refreshed controller keeps the shared error fence and never starts a new paid request',async({browser,baseURL})=>{
+  // Session already in generationStatus=error (visible-timeout fence). A later saved
+  // status must not republish the result image; visitor can only return home.
   const owner='11111111-1111-4111-8111-111111111111';
   const id='22222222-2222-4222-8222-222222222222';
   let state={stage:'generation',spaceType:'studio',materialIds:['jute','cork','wool-felt-01'],generationStatus:'error',generationId:id};
@@ -394,11 +396,11 @@ test('a refreshed controller recovers an unknown generation without a new paid r
   try {
     const page=await context.newPage();
     await page.goto('/control');
-    const photo=page.getByRole('img',{name:'生成された空間'});
-    await expect(photo).toBeVisible({timeout:10000});
-    await expect(photo).toHaveAttribute('src',/^blob:/);
-    await expect.poll(()=>photo.evaluate(image=>image.naturalWidth)).toBeGreaterThan(0);
-    expect(state.stage).toBe('result');
+    await expect(page.getByRole('heading',{name:'生成結果を確認しています'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'最初に戻る'})).toBeVisible();
+    await expect(page.getByRole('img',{name:'生成された空間'})).toHaveCount(0);
+    expect(state.stage).toBe('generation');
+    expect(state.generationStatus).toBe('error');
     expect(requests).toBe(0);
   } finally {await context.close();}
 });

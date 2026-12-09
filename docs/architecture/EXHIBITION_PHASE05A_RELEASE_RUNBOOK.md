@@ -1,10 +1,19 @@
 # Phase 05A — Final Pre-production Release Runbook
 
-Candidate: `893f90dc93420a9ebbd1366d20d3b18d563127b7` on `fix/exhibition-generation-recovery`  
+Candidate branch: `fix/exhibition-generation-recovery`  
+Feature commit: `893f90dc93420a9ebbd1366d20d3b18d563127b7`  
 Production Supabase ref: `tjtiwumzsjeozqbzyzef`  
-Baseline tag (immutable this phase): `spaceee-production-baseline-v1.1`
+Baseline tag (immutable): `spaceee-production-baseline-v1.1` → `99398b1`
 
-This runbook does **not** authorize production writes by itself. Each write step needs an explicit Owner approval after Phase 05A verification.
+**Owner simplifications (accepted):**
+
+| Item | Status |
+|---|---|
+| Isolated PostgreSQL concurrency / transaction proof | **NOT RUN — Owner Accepted Risk** (not PASS) |
+| Non-exhibition workspace timeout E2E | **KNOWN** — skipped; exhibition 90s path covered separately |
+| Docker / new test DB / paid infra | Not used |
+
+This runbook does **not** authorize production writes by itself. Use the one-shot authorization checklist; only then Pause → migrate → budget → deploy → smoke.
 
 ## 0. Deploy trigger safety (candidate push)
 

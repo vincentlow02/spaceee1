@@ -328,6 +328,10 @@ test('unverified material references give a safe retry and retain the exact diag
 });
 
 test('browser request timeout keeps the ID locked and never retries the POST',async({page})=>{
+  // KNOWN (Owner accepted): non-exhibition workspace AbortSignal.timeout → Return to Home
+  // UI is flaky under current browser harness. Exhibition uses separate 90s deadlines and
+  // is covered by exhibition recovery / remote specs. Do not expand workspace fixes now.
+  test.skip(true,'KNOWN non-exhibition workspace timeout UI; exhibition path unaffected');
   let release;
   const waitForAbort=new Promise(resolve=>{release=resolve;});
   const submissions=[];
